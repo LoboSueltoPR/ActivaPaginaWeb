@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensayo · Activá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-transition>
+        <img src="assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" data-transition>Inicio</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <img src="assets/img/redes/instagram.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          </a>
+          <a href="https://www.youtube.com/@Activajuventudesymilitancia/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <img src="assets/img/redes/youtube.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          </a>
+          <a href="https://open.spotify.com/show/717oRm9XiQDB330LuiVbcp?si=c660e9a9f1cc4072&nd=1&dlsi=d0f16c37107148d9" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
+            <img src="assets/img/redes/spotify.png" alt="" loading="lazy" onerror="this.style.display='none'">
+          </a>
+        </div>
+      </nav>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  </header>
+
+  <div id="ep-loading" class="ep-loading">Cargando ensayo…</div>
+
+  <div id="ep-error" class="ep-error" style="display:none;">
+    <p>No se encontró el ensayo.</p>
+    <a class="ep-back-link" href="index.html" data-transition data-return-hash="#ensayos">← Volver a Ensayos</a>
+  </div>
+
+  <article id="ep-article" style="display:none;">
+
+    <div class="ep-back-bar">
+      <div class="container">
+        <a class="ep-back-link" href="index.html" data-transition data-return-hash="#ensayos">← Volver a Ensayos</a>
+      </div>
+    </div>
+
+    <div id="ep-hero" class="ep-hero">
+      <img id="ep-img" src="" alt="">
+      <div class="ep-hero__overlay">
+        <h1 id="ep-title"></h1>
+        <div class="ep-meta">
+          <span id="ep-author" class="ep-meta__author"></span>
+          <span id="ep-date"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ep-body">
+      <div id="ep-content" class="ep-prose"></div>
+    </div>
+
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Activá. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    if (!id) {
+      showError();
+    } else {
+      db.collection(ENSAYOS_COL).doc(id).get()
+        .then(doc => { if (!doc.exists) { showError(); return; } render(doc.data()); })
+        .catch(err => { console.error(err); showError(); });
+    }
+
+    function showError() {
+      document.getElementById('ep-loading').style.display = 'none';
+      document.getElementById('ep-error').style.display  = 'block';
+    }
+
+    function render(note) {
+      const title = note.title || '';
+      document.title = (title || 'Ensayo') + ' · Activá';
+
+      document.getElementById('ep-title').textContent  = title;
+      document.getElementById('ep-author').textContent = note.authorName || 'Activá';
+
+      if (note.createdAt) {
+        const d = note.createdAt.toDate();
+        document.getElementById('ep-date').textContent = d.toLocaleDateString('es-AR', {
+          year: 'numeric', month: 'long', day: 'numeric'
+        });
+      }
+
+      const hero = document.getElementById('ep-hero');
+      if (note.imageUrl) {
+        const img = document.getElementById('ep-img');
+        img.src = note.imageUrl;
+        img.alt = title;
+      } else {
+        hero.classList.add('no-image');
+      }
+
+      document.getElementById('ep-content').innerHTML = note.text || '';
+
+      document.getElementById('ep-loading').style.display = 'none';
+      document.getElementById('ep-article').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

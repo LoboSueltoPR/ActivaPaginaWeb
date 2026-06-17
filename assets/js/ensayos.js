@@ -1,4 +1,4 @@
-// === Ensayos Activá — carga pública + modal de lectura ===
+// === Ensayos Activá — carga pública ===
 
 document.addEventListener('DOMContentLoaded', loadEnsayos);
 
@@ -20,17 +20,18 @@ async function loadEnsayos() {
             return;
         }
 
-        snapshot.forEach(doc => grid.appendChild(createEnsayoCard(doc.data())));
+        snapshot.forEach(doc => grid.appendChild(createEnsayoCard(doc.id, doc.data())));
     } catch (error) {
         if (loading) loading.textContent = 'No se pudieron cargar los ensayos.';
         console.error('Error cargando ensayos:', error);
     }
 }
 
-function createEnsayoCard(note) {
-    const card = document.createElement('article');
+function createEnsayoCard(id, note) {
+    const card = document.createElement('a');
     card.className = 'ensayo-card';
-    card.addEventListener('click', () => openEnsayo(note));
+    card.href = `ensayo.html?id=${id}`;
+    card.setAttribute('data-transition', '');
 
     const date = note.createdAt ? formatDate(note.createdAt.toDate()) : '';
 
@@ -41,45 +42,19 @@ function createEnsayoCard(note) {
 
     card.innerHTML = `
         <div class="ensayo-card__img">
-            <img src="${note.imageUrl}" alt="${escapeHtml(note.title)}" loading="lazy">
+            <img src="${note.imageUrl || ''}" alt="${escapeHtml(note.title || '')}" loading="lazy">
         </div>
         <div class="ensayo-card__body">
             <div class="ensayo-card__meta">
                 <span class="ensayo-card__author">${escapeHtml(note.authorName || 'Activá')}</span>
                 ${date ? `<span class="ensayo-card__date">${date}</span>` : ''}
             </div>
-            <h3>${escapeHtml(note.title)}</h3>
+            ${note.title ? `<h3>${escapeHtml(note.title)}</h3>` : ''}
             <p>${escapeHtml(preview)}</p>
         </div>`;
     return card;
 }
 
-// === Modal ===
-function openEnsayo(note) {
-    const modal = document.getElementById('ensayo-modal');
-    if (!modal) return;
-    document.getElementById('ensayo-modal-img').src        = note.imageUrl || '';
-    document.getElementById('ensayo-modal-title').textContent  = note.title || '';
-    document.getElementById('ensayo-modal-author').textContent = note.authorName || 'Activá';
-    document.getElementById('ensayo-modal-date').textContent   = note.createdAt ? formatDate(note.createdAt.toDate()) : '';
-    document.getElementById('ensayo-modal-text').innerHTML     = note.text || '';
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeEnsayo() {
-    document.getElementById('ensayo-modal')?.classList.remove('active');
-    document.body.style.overflow = '';
-}
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEnsayo(); });
-document.addEventListener('DOMContentLoaded', () => {
-    const modal = document.getElementById('ensayo-modal');
-    modal?.addEventListener('click', e => { if (e.target === modal) closeEnsayo(); });
-    document.getElementById('ensayo-modal-close')?.addEventListener('click', closeEnsayo);
-});
-
-// === Utils ===
 function formatDate(date) {
     return date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
 }

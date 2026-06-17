@@ -136,9 +136,9 @@
           <img src="assets/img/proyectos/cover.jpg" alt="Proyectos" />
           <span>Proyectos</span>
         </a>
-        <a class="card" href="#blog">
-          <img src="assets/img/blog/cover.jpg" alt="Blog / Substack" />
-          <span>Blog · Substack</span>
+        <a class="card page-link" data-transition href="#ensayos">
+          <img src="assets/img/blog/cover.jpg" alt="Ensayos" />
+          <span>Ensayos</span>
         </a>
         <a class="card page-link" data-transition href="coberturas/index.html">
           <img src="assets/img/coberturas/cover.jpg" alt="Coberturas" />
@@ -184,18 +184,6 @@
     </section>
 
 
-    <section id="blog" class="section section--surface">
-      <div class="container two-col">
-        <div>
-          <h2>Blog · Substack</h2>
-          <div class="substack-post-embed"><p lang="es">La pregunta de Mayo sigue abierta por Activá</p><p></p><a data-post-link href="https://activaav.substack.com/p/la-pregunta-de-mayo-sigue-abierta">Leer en Substack</a></div><script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
-        </div>
-        <div class="photo-box">
-          <img src="assets/img/blog/cover.jpg" alt="Imagen del Blog / Substack">
-        </div>
-      </div>
-    </section>
-
     <!-- Ensayos (se cargan desde Firebase) -->
     <section id="ensayos" class="section section--surface">
       <div class="container">
@@ -231,20 +219,6 @@
       </div>
     </section> -->
   </main>
-
-  <!-- Modal de lectura de ensayo -->
-  <div id="ensayo-modal" class="ensayo-modal">
-    <div class="ensayo-modal__content">
-      <button id="ensayo-modal-close" class="ensayo-modal__close" aria-label="Cerrar">&times;</button>
-      <img id="ensayo-modal-img" src="" alt="">
-      <h2 id="ensayo-modal-title" class="ensayo-modal__title"></h2>
-      <div class="ensayo-modal__meta">
-        <span id="ensayo-modal-author" class="modal-author"></span>
-        <span id="ensayo-modal-date" class="modal-date"></span>
-      </div>
-      <div id="ensayo-modal-text" class="ensayo-modal__text"></div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
