@@ -1,0 +1,6 @@
+{
+  "_nota": "Datos que corrigen a los ensayos cargados en el panel (Firebase), por id de documento. La fecha es la de publicación, no la de carga.",
+  "cQegQIzK12UOOsVGEFPK": { "fecha": "2026-05-27", "area": "educacion", "authorName": "Luca Petrelli" },
+  "DBQbjLfeyLMNJCkI8Nuf": { "area": "genero" },
+  "OnY2W8hp71b67DJI6Vxg": { "area": "genero" }
+}

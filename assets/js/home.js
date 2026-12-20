@@ -17,7 +17,7 @@
   lista.sort((a, b) => (b.hasta - a.hasta) || (a.desde - b.desde) || a.nombre.localeCompare(b.nombre));
 
   grilla.innerHTML = lista.map((p, i) => {
-    const href = p.pagina || `proyecto.html?id=${encodeURIComponent(p.id)}`;
+    const href = `proyecto.html?id=${encodeURIComponent(p.id)}`;
     return `<a class="m-pj m-aparece" style="--retraso:${(i % 3) * 70}ms" href="${escHTML(href)}" data-transition data-return-hash="#proyectos" data-areas="${escHTML((p.areas || []).join(' '))}">
       <div class="m-pj__foto">
         ${p.portada ? `<img src="${escHTML(p.portada)}" alt="" loading="lazy">` : ''}

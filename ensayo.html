@@ -21,20 +21,10 @@
       </a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html" data-transition>Inicio</a>
-        <a href="index.html#proyectos">Proyectos</a>
+        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
         <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <div class="socials">
-          <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-            <img src="assets/img/redes/instagram.png" alt="" loading="lazy" onerror="this.style.display='none'">
-          </a>
-          <a href="https://www.youtube.com/@Activajuventudesymilitancia/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-            <img src="assets/img/redes/youtube.png" alt="" loading="lazy" onerror="this.style.display='none'">
-          </a>
-          <a href="https://open.spotify.com/show/717oRm9XiQDB330LuiVbcp?si=c660e9a9f1cc4072&nd=1&dlsi=d0f16c37107148d9" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-            <img src="assets/img/redes/spotify.png" alt="" loading="lazy" onerror="this.style.display='none'">
-          </a>
-        </div>
+        <a href="coberturas/index.html" data-transition>Coberturas</a>
+        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
@@ -100,8 +90,18 @@
         })
         .catch(err => { console.error(err); showError(); });
     } else {
-      db.collection(ENSAYOS_COL).doc(id).get()
-        .then(doc => { if (!doc.exists) { showError(); return; } render(doc.data()); })
+      Promise.all([
+        db.collection(ENSAYOS_COL).doc(id).get(),
+        fetch('assets/data/ensayos-datos.json').then(r => r.json()).catch(() => ({}))
+      ])
+        .then(([doc, datos]) => {
+          if (!doc.exists) { showError(); return; }
+          const note = { ...doc.data() };
+          const extra = datos[id] || {};
+          if (extra.authorName) note.authorName = extra.authorName;
+          if (extra.fecha) { const [a, m, d] = extra.fecha.split('-').map(Number); note.createdAt = { toDate: () => new Date(a, m - 1, d) }; }
+          render(note);
+        })
         .catch(err => { console.error(err); showError(); });
     }
 

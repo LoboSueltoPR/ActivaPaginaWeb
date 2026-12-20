@@ -2,248 +2,479 @@
   {
     "id": "foro-debate-joven",
     "nombre": "Foro de Debate Joven",
-    "areas": ["educacion"],
-    "desde": 2023, "hasta": 2026,
+    "areas": [
+      "educacion"
+    ],
+    "desde": 2023,
+    "hasta": 2026,
     "resumen": "Jóvenes de Bahía Blanca debaten con especialistas los temas que los atraviesan.",
     "portada": "assets/img/proyectos/foro.jpg",
     "pagina": "proyectos/foro.html",
     "ediciones": [
-      { "anio": 2026, "titulo": "4ª edición · 4 de julio", "texto": "Vínculos en la era digital, finanzas juveniles y oficios, con Romina Cavallo, Belén Klundt y Valentina Segurado. Participaron 100 personas, 31 de entre 15 y 18 años.", "ig": "https://www.instagram.com/p/Dai4peBmRUw/" },
-      { "anio": 2025, "titulo": "3ª edición · 18 de julio", "texto": "Consumos problemáticos, responsabilidad penal juvenil e inteligencia artificial en la educación, con Valeria Drach, Héctor Quirilao, Cristian Roitort y Axel Soto.", "ig": "https://www.instagram.com/p/DMYnmlAvBSk/" },
-      { "anio": 2024, "titulo": "2ª edición · 12 de julio · Biblioteca Rivadavia", "texto": "Salud mental y educación emocional, empleabilidad y derechos, redes sociales y acceso a la vivienda.", "ig": "https://www.instagram.com/p/C9PhAZSx-AN/" },
-      { "anio": 2023, "titulo": "1ª edición" }
+      {
+        "anio": 2026,
+        "titulo": "4ª edición · 4 de julio",
+        "texto": "Vínculos en la era digital, finanzas juveniles y oficios, con Romina Cavallo, Belén Klundt y Valentina Segurado. Participaron 100 personas, 31 de entre 15 y 18 años.",
+        "ig": "https://www.instagram.com/p/Dai4peBmRUw/"
+      },
+      {
+        "anio": 2025,
+        "titulo": "3ª edición · 18 de julio",
+        "texto": "Consumos problemáticos, inteligencia artificial y educación, y sistema de responsabilidad judicial juvenil, con Valeria Drach, Héctor Quirilao, Cristian Roitort y Axel Soto.",
+        "ig": "https://www.instagram.com/p/DMYnmlAvBSk/"
+      },
+      {
+        "anio": 2024,
+        "titulo": "2ª edición · 12 de julio · Av. Colón 31",
+        "texto": "Cuatro tópicos elegidos según los intereses de quienes se inscribieron.",
+        "ig": "https://www.instagram.com/p/C9PhAZSx-AN/"
+      },
+      {
+        "anio": 2023,
+        "titulo": "1ª edición"
+      }
     ]
   },
   {
     "id": "activa-tu-palabra",
     "nombre": "Activá tu Palabra",
-    "areas": ["educacion", "territorio"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "educacion",
+      "territorio"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Alfabetización para infancias de 4 a 13 años en merenderos y centros comunitarios.",
     "portada": "assets/img/proyectos/2026/palabra.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Suma un segundo territorial: además de Sembrando Sonrisas (9 de Noviembre), el PEC y El Meren de Villa Talleres, con una actividad por mes. Educación emocional, ambiente y efemérides." },
-      { "anio": 2025, "texto": "Jornadas en Sembrando Sonrisas, \"Todo sobre mí\" y educación emocional con el cuento \"El monstruo de colores\".", "ig": "https://www.instagram.com/reel/DJ92u2-v59e/" },
-      { "anio": 2024, "texto": "Empieza en Sembrando Sonrisas, con estudiantes de Primaria, Psicología, Psicopedagogía e Inicial.", "ig": "https://www.instagram.com/reel/C_rLAT2ydgl/" }
+      {
+        "anio": 2026,
+        "texto": "Suma un segundo territorial: además de Sembrando Sonrisas (9 de Noviembre), el PEC y El Meren de Villa Talleres, con una actividad por mes. Educación emocional, ambiente y efemérides."
+      },
+      {
+        "anio": 2025,
+        "texto": "Primera jornada del año en el merendero Sembrando Sonrisas, con Educación y Territorio.",
+        "ig": "https://www.instagram.com/reel/DJ92u2-v59e/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Proyecto de alfabetización para infancias, a cargo de estudiantes de Psicopedagogía, Psicología y Educación Inicial.",
+        "ig": "https://www.instagram.com/reel/C_rLAT2ydgl/"
+      }
     ]
   },
   {
     "id": "activa-tu-barrio",
     "nombre": "Activá tu barrio",
-    "areas": ["territorio"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "territorio"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Trabajo con merenderos, centros comunitarios e instituciones de cuatro barrios de Bahía Blanca.",
     "portada": "assets/img/proyectos/2026/barrio.jpg",
     "pagina": "proyectos/activa-barrio.html",
     "ediciones": [
-      { "anio": 2026, "texto": "Se suma el territorial Norte, con diagnóstico propio y el merendero Darnos una Mano. Sigue el trabajo en 9 de Noviembre, Villa Talleres y Tierras Argentinas." },
-      { "anio": 2025, "texto": "Taller de salud menstrual en Tierras Argentinas (7 de junio), mural colectivo en APFE (21 de junio) y talleres sobre dengue en Tierras Argentinas y El Meren." },
-      { "anio": 2024, "texto": "Sembrando Sonrisas (9 de Noviembre), apoyo escolar en El Meren (Villa Talleres) y el Oratorio Tierras de Don Bosco (Tierras Argentinas).", "ig": "https://www.instagram.com/reel/C7pxDpaSe-X/" }
+      {
+        "anio": 2026,
+        "texto": "Se suma el territorial Norte, con diagnóstico propio y el merendero Darnos una Mano. Sigue el trabajo en 9 de Noviembre, Villa Talleres y Tierras Argentinas."
+      },
+      {
+        "anio": 2024,
+        "texto": "Actividades en Tierras Argentinas y 9 de Noviembre."
+      }
     ]
   },
   {
-    "id": "el-juego-nos-encuentra",
-    "nombre": "El juego nos encuentra",
-    "areas": ["territorio", "cultura"],
-    "desde": 2024, "hasta": 2026,
-    "resumen": "Día de las Infancias en los barrios, con juguetes juntados en noches solidarias con música en vivo.",
+    "id": "dia-de-las-infancias",
+    "nombre": "Día de las Infancias",
+    "areas": [
+      "territorio",
+      "cultura"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
+    "resumen": "Festejos del Día de las Infancias en los barrios, con juguetes juntados en noches solidarias con música en vivo.",
     "portada": "assets/img/proyectos/2026/infancias.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Tres noches solidarias en el Espacio Cultural Lisboa y Las Tías: unos 220 juguetes. Festejos en Darnos una Mano, Villa Talleres, Sembrando Sonrisas y Tierras Argentinas.", "ig": "https://www.instagram.com/p/DcPVSbhGScG/" },
-      { "anio": 2025, "texto": "Noches solidarias en Las Tías, con Ill Fran y Jeremías Vibración. Los juguetes fueron a Tierras Argentinas, Villa Talleres y 9 de Noviembre." },
-      { "anio": 2024, "texto": "Festejos en el Centro Cultural Las Flores, Tierras Argentinas y 9 de Noviembre, y salida al teatro el 31 de agosto.", "ig": "https://www.instagram.com/reel/C_5uZzUxUBz/" }
+      {
+        "anio": 2026,
+        "titulo": "El juego nos encuentra",
+        "texto": "Tres noches solidarias en el Espacio Cultural Lisboa y Las Tías: unos 220 juguetes. Festejos en Darnos una Mano, Villa Talleres, Sembrando Sonrisas y Tierras Argentinas.",
+        "ig": "https://www.instagram.com/p/DcPVSbhGScG/"
+      },
+      {
+        "anio": 2025,
+        "texto": "Noches solidarias en Las Tías con Ill Fran y Jeremías Vibración, artistas de Activá Videoclips. Los juguetes fueron para Tierras Argentinas, Villa Talleres y 9 de Noviembre."
+      },
+      {
+        "anio": 2024,
+        "texto": "Festejos en el Centro Cultural Las Flores, Tierras Argentinas y 9 de Noviembre, con murga, acrobacia, danza y juegos.",
+        "ig": "https://www.instagram.com/reel/C_5uZzUxUBz/"
+      }
     ]
   },
   {
     "id": "construir-saberes",
     "nombre": "Construir Saberes",
-    "areas": ["educacion"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "educacion"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Ciclo de formación interna con especialistas invitados.",
     "portada": "assets/img/proyectos/2026/saberes.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Claudio Carucci y el funcionamiento del Concejo Deliberante: cada integrante escribió una ordenanza. De agosto a diciembre, ciclo de capacitación para coordinadores de área.", "ig": "https://www.instagram.com/p/DhGCbLVmuuv/" },
-      { "anio": 2025, "texto": "Formación con la ONG Bahía contra la Trata (11 de mayo) y jornada con Yamila Pérez y Guillermo Garay Semper (2 de noviembre).", "ig": "https://www.instagram.com/reel/DQo9O_jADhl/" },
-      { "anio": 2024, "texto": "Segunda capacitación del ciclo, sobre educación ambiental (6 de octubre).", "ig": "https://www.instagram.com/reel/DA6x83MSbAt/" }
+      {
+        "anio": 2026,
+        "texto": "Claudio Carucci y el funcionamiento del Concejo Deliberante: cada integrante escribió una ordenanza. De agosto a diciembre, ciclo de capacitación para coordinadores de área.",
+        "ig": "https://www.instagram.com/p/DhGCbLVmuuv/"
+      },
+      {
+        "anio": 2025,
+        "texto": "Primera jornada del año con Marina Rolla y Florencia Gómez, de la ONG Bahía contra la Trata. En noviembre, Yamila Pérez y Guillermo Garay Semper sobre territorio y vulneración de derechos.",
+        "ig": "https://www.instagram.com/reel/DJnEkF5yFFU/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Segunda capacitación del ciclo: taller sobre cuidado del ambiente con Candela Alenka.",
+        "ig": "https://www.instagram.com/reel/DA6x83MSbAt/"
+      }
     ]
   },
   {
     "id": "activa-45",
     "nombre": "Activá 45'",
-    "areas": ["comunicacion"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "comunicacion"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Podcast en video: 45 minutos de conversación sobre un tema por episodio.",
     "portada": "assets/img/proyectos/activa-45.jpg",
     "pagina": "proyectos/activa-45.html",
     "ediciones": [
-      { "anio": 2026, "titulo": "Tercera temporada", "texto": "Escuela técnica y oficios. Salud mental y prevención del suicidio, con Marcela Arzuaga, Marcelo Feliú y Paula Panero." },
-      { "anio": 2025, "titulo": "Segunda temporada", "texto": "Salud pública, trabajo social e instituciones educativas." },
-      { "anio": 2024, "titulo": "Primera temporada", "texto": "17 de octubre, 25 de noviembre y 10 de diciembre." }
+      {
+        "anio": 2026,
+        "titulo": "Tercera temporada",
+        "texto": "Escuela técnica y oficios. Salud mental y prevención del suicidio, con Marcela Arzuaga, Marcelo Feliú y Paula Panero."
+      },
+      {
+        "anio": 2025,
+        "titulo": "Segunda temporada",
+        "texto": "Salud pública, trabajo social e instituciones educativas."
+      },
+      {
+        "anio": 2024,
+        "titulo": "Primera temporada",
+        "texto": "17 de octubre, 25 de noviembre y 10 de diciembre."
+      }
     ]
   },
   {
     "id": "activa-videoclips",
     "nombre": "Activá Videoclips",
-    "areas": ["cultura", "comunicacion"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "cultura",
+      "comunicacion"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Videoclips gratuitos para artistas de Bahía Blanca con temas propios.",
     "portada": "assets/img/videoclips/01.jpg",
     "pagina": "proyectos/videoclips.html",
     "ediciones": [
-      { "anio": 2026, "titulo": "Segunda convocatoria", "texto": "Variados, \"No es él\", y Logar, \"Dark Winter\". El tercero, Pebete Sonder, queda para 2027.", "ig": "https://www.instagram.com/reel/DcjNzOwyFLl/" },
-      { "anio": 2025, "titulo": "Primera convocatoria", "texto": "Estrenos de Ataraxia (Serafín Rap y Tomás Salinas), Visionario (Grover) y A la mañana (Andro)." },
-      { "anio": 2024, "titulo": "Lanzamiento", "texto": "Convocatoria para artistas bahienses y presentación de los participantes.", "ig": "https://www.instagram.com/reel/C93LZ1BSsnS/" }
+      {
+        "anio": 2026,
+        "titulo": "Segunda convocatoria",
+        "texto": "Variados, \"No es él\", y Logar, \"Dark Winter\". El tercero, Pebete Sonder, queda para 2027.",
+        "ig": "https://www.instagram.com/reel/DcjNzOwyFLl/"
+      },
+      {
+        "anio": 2025,
+        "titulo": "Primera convocatoria",
+        "texto": "Estrenos de Ataraxia (Serafín Rap), Visionario (Grover) y A la mañana (ANDR0).",
+        "ig": "https://www.instagram.com/reel/DNBzpn_v907/"
+      },
+      {
+        "anio": 2024,
+        "titulo": "Lanzamiento",
+        "texto": "Convocatoria para artistas bahienses y presentación de los participantes.",
+        "ig": "https://www.instagram.com/reel/C93LZ1BSsnS/"
+      }
     ]
   },
   {
     "id": "word",
     "nombre": "Word, el hip hop de Bahía",
-    "areas": ["cultura"],
-    "desde": 2025, "hasta": 2025,
+    "areas": [
+      "cultura"
+    ],
+    "desde": 2025,
+    "hasta": 2025,
     "resumen": "Festival del hip hop de Bahía Blanca, con artistas locales en vivo.",
     "portada": "assets/img/proyectos/2026/word.jpg",
     "ediciones": [
-      { "anio": 2025, "titulo": "Word: Cypher · 12 de julio · Babilonia", "texto": "Con OjoxOjo, LilWenDD, Grover, Ill Fran y más artistas.", "ig": "https://www.instagram.com/p/DL3S6yipqEE/" },
-      { "anio": 2025, "titulo": "Word II · 22 de febrero · Motor Colectivo", "texto": "Segunda edición del festival, bajo techo en el Espacio Cultural Motor Colectivo.", "ig": "https://www.instagram.com/p/DGlpOJ8Jtjv/" }
+      {
+        "anio": 2025,
+        "titulo": "Word: Cypher · 12 de julio · Babilonia",
+        "texto": "Shows de Ill Fran, LilWenDD, Ojo por Ojo y más artistas, y un cypher filmado. Con un juguete para donar a los festejos del Día de las Infancias.",
+        "ig": "https://www.instagram.com/p/DL3S6yipqEE/"
+      },
+      {
+        "anio": 2025,
+        "titulo": "Word II · 22 de febrero · Motor Colectivo",
+        "texto": "Segunda edición del festival, bajo techo en el Espacio Cultural Motor Colectivo.",
+        "ig": "https://www.instagram.com/p/DGlpOJ8Jtjv/"
+      }
     ]
   },
   {
     "id": "club-de-espectadores",
     "nombre": "Club de Espectadores",
-    "areas": ["cultura"],
-    "desde": 2024, "hasta": 2025,
+    "areas": [
+      "cultura"
+    ],
+    "desde": 2024,
+    "hasta": 2025,
     "resumen": "Encuentros para ver, pensar y conversar sobre teatro con la escena bahiense.",
     "portada": "assets/img/proyectos/club-espectadores.jpg",
     "pagina": "proyectos/club-espectadores.html",
     "ediciones": [
-      { "anio": 2025, "texto": "Conversatorios en el Aula Magna de la UNS: Mariela Rígano y Vicky Pezzutti (23 de abril) y Matías Márquez (13 de agosto).", "ig": "https://www.instagram.com/p/DIhl4CGgvQR/" },
-      { "anio": 2024, "texto": "Primer encuentro el 12 de septiembre en el Centro Cultural de La Coope. Jornadas de crítica teatral con Nora Lía Sormani.", "ig": "https://www.instagram.com/p/C_l4m8NSm-X/" }
+      {
+        "anio": 2025,
+        "texto": "Conversatorios en el Aula Magna de la UNS: Mariela Rígano y Vicky Pezzutti (23 de abril) y Matías Márquez (13 de agosto).",
+        "ig": "https://www.instagram.com/p/DIhl4CGgvQR/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Primer encuentro el 12 de septiembre en el Centro Cultural de la Cooperativa Obrera, con una entrevista a Mirta Anún.",
+        "ig": "https://www.instagram.com/p/C_l4m8NSm-X/"
+      }
     ]
   },
   {
     "id": "festivales-homenaje",
     "nombre": "Festivales homenaje",
-    "areas": ["cultura"],
-    "desde": 2025, "hasta": 2026,
+    "areas": [
+      "cultura"
+    ],
+    "desde": 2025,
+    "hasta": 2026,
     "resumen": "Festivales gratuitos para escuchar la obra de un referente del rock nacional, con feria y arte en vivo.",
     "portada": "assets/img/proyectos/2026/homenajes.jpg",
     "ediciones": [
-      { "anio": 2026, "titulo": "De Regreso al Indio · 18 de octubre · Parque Boronat", "texto": "Scaramanzia tocó Oktubre completo, a 40 años de su primera presentación en vivo. Cerca de 950 personas al mismo tiempo, feria y serigrafía en vivo.", "ig": "https://www.instagram.com/p/Deu5DydmVZa/" },
-      { "anio": 2025, "titulo": "Chipi Chipi · 30 de octubre · Casa de la Cultura UNS", "texto": "Homenaje a Charly García con música en vivo y 14 emprendimientos.", "link": "proyectos/chipi-chipi.html" }
+      {
+        "anio": 2026,
+        "titulo": "De Regreso al Indio · 18 de octubre · Parque Boronat",
+        "texto": "Scaramanzia tocó Oktubre completo, a 40 años de su primera presentación en vivo. Cerca de 950 personas al mismo tiempo, feria y serigrafía en vivo.",
+        "ig": "https://www.instagram.com/p/Deu5DydmVZa/"
+      },
+      {
+        "anio": 2025,
+        "titulo": "Chipi Chipi · 30 de octubre · Casa de la Cultura UNS",
+        "texto": "Homenaje a Charly García con música en vivo y feria de emprendimientos.",
+        "link": "proyectos/chipi-chipi.html"
+      }
     ]
   },
   {
     "id": "activa-esi",
     "nombre": "Activá ESI y gestión menstrual",
-    "areas": ["genero", "salud"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "genero",
+      "salud"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Educación sexual integral y salud menstrual en los territoriales.",
     "portada": "assets/img/proyectos/2026/esi.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Actividades de ESI en los territoriales." },
-      { "anio": 2025, "texto": "Taller de salud menstrual en Tierras Argentinas (7 de junio) y jornadas de gestión menstrual en noviembre.", "ig": "https://www.instagram.com/p/DKNrajwgYJ_/" },
-      { "anio": 2024, "texto": "Conversatorio de ESI en la Alianza Francesa (31 de octubre) y Día de la Salud Menstrual con Endohermanas.", "ig": "https://www.instagram.com/p/DBZcaSeyllr/" }
+      {
+        "anio": 2026,
+        "texto": "Actividades de ESI en los territoriales."
+      },
+      {
+        "anio": 2025,
+        "texto": "Campaña del Día de la Salud Menstrual sobre el costo de menstruar en Argentina.",
+        "ig": "https://www.instagram.com/p/DKNrajwgYJ_/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Conversatorio de ESI en la Alianza Francesa (31 de octubre) y Día de la Salud Menstrual junto a Endohermanas.",
+        "ig": "https://www.instagram.com/p/DBZcaSeyllr/"
+      }
     ]
   },
   {
     "id": "encuentros-de-genero",
     "nombre": "Encuentros de Género y Diversidades",
-    "areas": ["genero"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "genero"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Talleres y encuentros de reflexión hacia adentro y con la comunidad.",
     "portada": "assets/img/proyectos/2026/genero.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Espacio de varones sobre masculinidades y feminismo, con cierre junto a Lala Pasquinelli y Sol Despeinada.", "ig": "https://www.instagram.com/p/Df3AfATGReB/" },
-      { "anio": 2024, "texto": "Proyecto 8 Derechos, con la Subsecretaría de Hábitat (primer taller el 23 de agosto en el Club Vista Alegre), y taller sobre cuota alimentaria (23 de noviembre).", "ig": "https://www.instagram.com/p/DCmtIsZP6Us/" }
+      {
+        "anio": 2026,
+        "texto": "Encuentros para pensar el rol de las masculinidades en la lucha feminista, con cierre junto a Lala Pasquinelli y Sol Despeinada.",
+        "ig": "https://www.instagram.com/p/Df3AfATGReB/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Taller sobre cuota alimentaria para orientar a las familias (23 de noviembre).",
+        "ig": "https://www.instagram.com/p/DCmtIsZP6Us/"
+      }
     ]
   },
   {
     "id": "congreso-igualdad",
     "nombre": "Congreso de Políticas para la Igualdad",
-    "areas": ["genero"],
-    "desde": 2026, "hasta": 2026,
+    "areas": [
+      "genero"
+    ],
+    "desde": 2026,
+    "hasta": 2026,
     "resumen": "Dos trabajos del área, seleccionados para el V Congreso y para su libro.",
     "portada": "assets/img/proyectos/2026/congreso.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Aylen Bitti Díaz, Agustina de la Fuente y Marina Rolla presentaron \"Cuerpos, territorios y derechos\" y \"Entre derechos y resistencias\". De ahí, la participación en la Mesa Consultiva de la sexta sección.", "ig": "https://www.instagram.com/p/DZnq-uGSZdF/" }
+      {
+        "anio": 2026,
+        "texto": "Aylen Bitti Díaz, Agustina de la Fuente y Marina Rolla presentaron \"Cuerpos, territorios y derechos\" y \"Entre derechos y resistencias\". De ahí, la participación en la Mesa Consultiva de la sexta sección.",
+        "ig": "https://www.instagram.com/p/DZnq-uGSZdF/"
+      }
     ]
   },
   {
     "id": "salud-en-los-barrios",
     "nombre": "Salud en los barrios",
-    "areas": ["salud", "territorio"],
-    "desde": 2024, "hasta": 2026,
+    "areas": [
+      "salud",
+      "territorio"
+    ],
+    "desde": 2024,
+    "hasta": 2026,
     "resumen": "Talleres de prevención y campañas de salud en los territoriales.",
     "portada": "assets/img/proyectos/2026/salud.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Talleres de RCP, primeros auxilios y botiquines, jornada de salud mental en Tierras Argentinas y prevención de caídas para adultos mayores." },
-      { "anio": 2025, "texto": "Talleres de dengue, jornada de salud y ambiente en APFE (29 de noviembre) y campaña de sífilis con testeo gratuito.", "ig": "https://www.instagram.com/p/DRiGyvrjzDs/" },
-      { "anio": 2024, "texto": "Campañas de donación de sangre, suelo pélvico y cáncer de mama." }
+      {
+        "anio": 2026,
+        "texto": "Taller de RCP con las infancias de 9 de Noviembre y actividades por el Mes del Deporte."
+      },
+      {
+        "anio": 2025,
+        "texto": "Jornada de salud y ambiente en APFE (29 de noviembre): prevención del dengue y compostaje. Campaña sobre sífilis y testeos gratuitos.",
+        "ig": "https://www.instagram.com/p/DRiGyvrjzDs/"
+      },
+      {
+        "anio": 2024,
+        "texto": "Campañas de donación de sangre (con El Club de los Peladitos), salud del suelo pélvico y cáncer de mama.",
+        "ig": "https://www.instagram.com/p/C8NY8TOvedw/"
+      }
     ]
   },
   {
     "id": "deporte",
     "nombre": "Deporte",
-    "areas": ["salud"],
-    "desde": 2025, "hasta": 2026,
+    "areas": [
+      "salud"
+    ],
+    "desde": 2026,
+    "hasta": 2026,
     "resumen": "Torneos, olimpíadas y juego en los barrios.",
     "portada": "assets/img/proyectos/2026/deporte.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Torneo interno de fútbol (6 de septiembre) y Olimpíadas en 9 de Noviembre.", "ig": "https://www.instagram.com/p/DdFIUlKn4is/" },
-      { "anio": 2025, "texto": "Torneo de fútbol (20 de junio)." }
+      {
+        "anio": 2026,
+        "texto": "Torneo interno de fútbol (6 de septiembre) y Olimpíadas en 9 de Noviembre.",
+        "ig": "https://www.instagram.com/p/DdFIUlKn4is/"
+      }
     ]
   },
   {
     "id": "mi-ciudad-mi-lugar",
     "nombre": "Mi ciudad, mi lugar",
-    "areas": ["territorio"],
-    "desde": 2026, "hasta": 2026,
+    "areas": [
+      "territorio"
+    ],
+    "desde": 2026,
+    "hasta": 2026,
     "resumen": "Salidas para que las infancias de Villa Talleres conozcan los espacios culturales y educativos de la ciudad.",
     "portada": "assets/img/proyectos/2026/mi-ciudad.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Primera salida: el Museo de Tecnología Espacio TEC.", "ig": "https://www.instagram.com/reel/DgbBeV7y2CY/" }
+      {
+        "anio": 2026,
+        "texto": "Primera salida: el Museo de Tecnología Espacio TEC.",
+        "ig": "https://www.instagram.com/reel/DgbBeV7y2CY/"
+      }
     ]
   },
   {
     "id": "impulsar",
     "nombre": "Impulsar",
-    "areas": ["territorio"],
-    "desde": 2026, "hasta": 2026,
+    "areas": [
+      "territorio"
+    ],
+    "desde": 2026,
+    "hasta": 2026,
     "resumen": "Conecta a vecinos de Tierras Argentinas que ofrecen un oficio o servicio con quienes lo necesitan, para que la plata circule en el barrio.",
     "portada": "assets/img/proyectos/2026/impulsar.jpg"
   },
   {
     "id": "producir-comunidad",
     "nombre": "Producir Comunidad y Saberes Esenciales",
-    "areas": ["territorio", "salud"],
-    "desde": 2026, "hasta": 2026,
+    "areas": [
+      "territorio",
+      "salud"
+    ],
+    "desde": 2026,
+    "hasta": 2026,
     "resumen": "Ferias y encuentros en el territorial Norte para fortalecer las instituciones del barrio.",
     "portada": "assets/img/proyectos/2026/norte.jpg",
     "ediciones": [
-      { "anio": 2026, "texto": "Feria de la Plaza en Villa Irupé, con 122 feriantes. Saberes Esenciales: prevención de caídas para adultos mayores.", "ig": "https://www.instagram.com/reel/DZ8VbrtSiux/" }
+      {
+        "anio": 2026,
+        "texto": "Feria de La Plaza, del programa Producir Comunidad, y Saberes Esenciales, en el territorial Norte.",
+        "ig": "https://www.instagram.com/reel/DZ8VbrtSiux/"
+      }
     ]
   },
   {
     "id": "temporal-2025",
     "nombre": "Voluntariado por el temporal",
-    "areas": ["territorio"],
-    "desde": 2025, "hasta": 2025,
-    "resumen": "Después del temporal del 7 de marzo de 2025, voluntariado en roperos, depósitos de donaciones y centros de evacuados.",
+    "areas": [
+      "territorio"
+    ],
+    "desde": 2025,
+    "hasta": 2025,
+    "resumen": "Voluntariado en distintos puntos de la ciudad después del temporal del 7 de marzo de 2025.",
     "portada": "assets/img/proyectos/2026/temporal.jpg",
     "ediciones": [
-      { "anio": 2025, "texto": "Voluntariado en roperos y depósitos de donaciones, y cena y colecta con APFE (28 de marzo).", "ig": "https://www.instagram.com/p/DHUe5cgvyXR/" }
+      {
+        "anio": 2025,
+        "texto": "Voluntarias y voluntarios de Activá cuentan los días de trabajo después de la tormenta.",
+        "ig": "https://www.instagram.com/p/DHUe5cgvyXR/"
+      }
     ]
   },
   {
     "id": "activa-ambiente",
     "nombre": "Activá Ambiente",
-    "areas": ["ambiente"],
-    "desde": 2024, "hasta": 2025,
-    "resumen": "Educación ambiental, compost y cuidado del arroyo.",
+    "areas": [
+      "ambiente"
+    ],
+    "desde": 2024,
+    "hasta": 2024,
+    "resumen": "Una de las cinco áreas de Activá en 2024, dedicada a la defensa de los derechos ambientales.",
     "portada": "assets/img/proyectos/2026/ambiente.jpg",
     "ediciones": [
-      { "anio": 2025, "texto": "Encuentro Camino a la LCOY 2025 (12 de julio) y jornada L-COY (14 de agosto)." },
-      { "anio": 2024, "texto": "Compost en El Meren, limpieza de arroyo con la Asociación Tellus y la Subsecretaría de Gestión Ambiental, y Día del Ambiente.", "ig": "https://www.instagram.com/p/C59nB24riHG/" }
+      {
+        "anio": 2024,
+        "texto": "Presentación del área: involucrarnos en la defensa de los derechos ambientales, para vivir en un entorno justo, digno y sano.",
+        "ig": "https://www.instagram.com/p/C59nB24riHG/"
+      }
     ]
   }
 ]

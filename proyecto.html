@@ -81,6 +81,7 @@
           <h1>${escHTML(p.nombre)}</h1>
           <span class="m-pp__anios">${escHTML(aniosTexto(p))}</span>
           ${p.resumen ? `<p>${escHTML(p.resumen)}</p>` : ''}
+          ${p.pagina ? `<a class="m-link" href="${escHTML(p.pagina)}" data-transition>Ver la página del proyecto <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
         </div>
         ${p.portada ? `<div class="m-pp__foto m-aparece" style="--retraso:70ms"><img src="${escHTML(p.portada)}" alt=""></div>` : ''}
       </div>

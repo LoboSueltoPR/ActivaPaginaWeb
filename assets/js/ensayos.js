@@ -8,6 +8,9 @@ async function cargarEnsayos() {
     archivo.forEach(e => fuera.push({ ...e, fecha: e.date }));
   } catch (err) { console.error('Archivo de ensayos:', err); }
 
+  let datos = {};
+  try { datos = await fetch('assets/data/ensayos-datos.json').then(r => r.json()); } catch (err) { console.error('Datos de ensayos:', err); }
+
   try {
     if (typeof db !== 'undefined') {
       const snap = await db.collection(ENSAYOS_COL).orderBy('createdAt', 'desc').get();
@@ -20,7 +23,8 @@ async function cargarEnsayos() {
           authorName: autorDe(n),
           imageUrl: n.imageUrl || '',
           text: n.text || '',
-          fecha: d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : ''
+          fecha: d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : '',
+          ...(datos[doc.id] || {})
         });
       });
     }
