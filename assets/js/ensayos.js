@@ -57,11 +57,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   lista.innerHTML = ensayos.map((e, i) => {
     const f = e.fecha ? partesFecha(e.fecha) : null;
     const area = e.area && AREAS[e.area] ? ` · <b style="color:${AREAS[e.area].color}">${escHTML(AREAS[e.area].corto)}</b>` : '';
-    return `<li class="m-aparece" style="--retraso:${i * 70}ms">
-      <time${e.fecha ? ` datetime="${escHTML(e.fecha)}"` : ''}>${f ? `<b>${f.dia}</b>${f.mes} ${f.anio}` : ''}</time>
-      <div><a href="ensayo.html?id=${encodeURIComponent(e.id)}" data-transition data-return-hash="#ensayos">${escHTML(e.title || 'Sin título')}</a>
-      <span>${escHTML(e.authorName || 'Activá')}${area}</span></div>
-    </li>`;
+    return `<a class="m-en m-aparece" style="--retraso:${(i % 4) * 70}ms" href="ensayo.html?id=${encodeURIComponent(e.id)}" data-transition data-return-hash="#ensayos">
+      ${e.imageUrl ? `<div class="m-en__portada"><img src="${escHTML(e.imageUrl)}" alt="Portada del ensayo" loading="lazy"></div>` : ''}
+      ${f ? `<time datetime="${escHTML(e.fecha)}">${f.dia} de ${MESES_LARGOS[f.mesN - 1]} de ${f.anio}</time>` : ''}
+      <h3>${escHTML(e.title || 'Sin título')}</h3>
+      <span>${escHTML(e.authorName || 'Activá')}${area}</span>
+    </a>`;
   }).join('');
   activarAparece(lista);
 });

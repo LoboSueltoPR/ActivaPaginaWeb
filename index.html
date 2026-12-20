@@ -26,28 +26,89 @@
     <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.6c3-1 6.6-.7 9.2.8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.4c1.9-.5 3.9-.3 5.5.6"/></symbol>
   </svg>
 
+  <section class="welcome-hero" id="bienvenida">
+    <img class="welcome-hero__photo" src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes con las remeras de la agrupación" fetchpriority="high">
+    <div class="welcome-hero__content">
+      <h1 class="m-motto" id="bienvenida-titulo"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
+      <a class="welcome-hero__cta" href="#contenido">Entrar <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <p class="welcome-hero__hint">Conocé todo lo que hacemos desde Activá Juventudes</p>
+  </section>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#bienvenida">
         <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
       </a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
       <nav class="main-nav" id="mainNav">
+        <a href="#quienes">Quiénes somos</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#ensayos">Ensayos</a>
         <a href="#coberturas">Coberturas</a>
-        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
   </header>
 
   <main id="contenido">
-    <section class="m-hero" aria-labelledby="lema">
-      <img src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes con las remeras azules de la agrupación" fetchpriority="high">
-      <div class="m-hero__bloque">
-        <h1 class="m-motto" id="lema"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
-        <p class="m-hero__bajada">Activá Juventudes y Militancia · Bahía Blanca</p>
+    <section class="hero m-destacados" id="novedades" aria-label="Destacados">
+      <div class="container">
+        <div class="carousel" id="heroCarousel" aria-roledescription="carrusel" data-autoplay="7000">
+          <div class="carousel-track">
+            <article class="slide is-active">
+              <a class="slide-link" href="proyecto.html?id=festivales-homenaje" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/de-regreso-al-indio.jpg" alt="" fetchpriority="high">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--area-cultura-txt)">Cultura</span><h2>De Regreso al Indio</h2><p>Cerca de 950 personas escucharon Oktubre completo en el Parque Boronat</p></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link" href="proyecto.html?id=foro-debate-joven" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/foro-2026.jpg" alt="" loading="lazy">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--area-educacion-txt)">Educación</span><h2>Foro de Debate Joven 2026</h2><p>Cuarta edición: 100 participantes, 31 de entre 15 y 18 años</p></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link" href="proyectos/activa-45.html" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/activa-45-t3e2.jpg" alt="" loading="lazy">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--area-comunicacion-txt)">Comunicación</span><h2>Activá 45' · Salud mental</h2><p>Con Marcela Arzuaga, Marcelo Feliú y Paula Panero</p></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link" href="cobertura.html?id=2026-5ta-marcha-universitaria" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/5ta-marcha.jpg" alt="" loading="lazy">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--activa-midnight)">Cobertura</span><h2>5ª Marcha Federal Universitaria</h2><p>15 de octubre de 2026 · Bahía Blanca</p></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link" href="proyecto.html?id=mi-ciudad-mi-lugar" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/mi-ciudad-mi-lugar.jpg" alt="" loading="lazy">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--area-territorio-txt)">Territorio</span><h2>Mi ciudad, mi lugar</h2><p>Primera salida con las infancias de Villa Talleres: el Espacio TEC</p></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link" href="proyecto.html?id=activa-videoclips" data-transition data-return-hash="#novedades">
+                <img src="assets/img/destacados/videoclips-2026.jpg" alt="" loading="lazy">
+                <div class="slide-caption"><span class="m-sol" style="--c:var(--area-cultura-txt)">Cultura</span><h2>Activá Videoclips</h2><p>Segunda convocatoria: Variados y Logar</p></div>
+              </a>
+            </article>
+          </div>
+          <button class="carousel-btn prev" data-dir="-1" type="button" aria-label="Anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="carousel-btn next" data-dir="1" type="button" aria-label="Siguiente"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="carousel-dots" id="heroDots" aria-label="Elegir destacado"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec m-sec--niebla" id="quienes" aria-labelledby="quienes-titulo">
+      <div class="container m-somos">
+        <img class="m-aparece" src="assets/img/activa/equipo.jpg" alt="Integrantes de Activá en una reunión" loading="lazy">
+        <div class="m-aparece" style="--retraso:70ms">
+          <h2 id="quienes-titulo">Quiénes somos</h2>
+          <p>Activá – juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia, en sus demandas originales y en la refundación de una política al servicio de las personas, transformando desde la acción y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.</p>
+          <p>Trabajamos en seis áreas: Educación, Territorio y Desarrollo Social, Cultura y Sector Urbano, Género y Diversidades, Salud y Deporte, y Comunicación.</p>
+          <a class="m-btn" href="quienes-somos.html" data-transition>Conocé Activá <svg class="ic"><use href="#i-flecha"/></svg></a>
+        </div>
       </div>
     </section>
 
@@ -66,7 +127,7 @@
       </div>
     </section>
 
-    <section class="m-sec m-sec--niebla" id="ensayos" aria-labelledby="ensayos-titulo">
+    <section class="m-sec" id="ensayos" aria-labelledby="ensayos-titulo">
       <div class="container">
         <div class="m-sec__cab m-aparece">
           <div>
@@ -75,11 +136,11 @@
           </div>
         </div>
         <p class="m-cargando" id="ensayos-cargando">Cargando ensayos…</p>
-        <ol class="m-idx" id="ensayos-lista"></ol>
+        <div class="m-ensayos" id="ensayos-lista"></div>
       </div>
     </section>
 
-    <section class="m-sec" id="coberturas" aria-labelledby="coberturas-titulo">
+    <section class="m-sec m-sec--niebla" id="coberturas" aria-labelledby="coberturas-titulo">
       <div class="container">
         <div class="m-sec__cab m-aparece">
           <div>
@@ -92,16 +153,6 @@
       </div>
     </section>
 
-    <section class="m-sec m-sec--niebla" id="quienes" aria-labelledby="quienes-titulo">
-      <div class="container m-somos">
-        <img class="m-aparece" src="assets/img/activa/equipo.jpg" alt="Integrantes de Activá en una reunión" loading="lazy">
-        <div class="m-aparece" style="--retraso:70ms">
-          <h2 id="quienes-titulo">Quiénes somos</h2>
-          <p>Activá – juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia, en sus demandas originales y en la refundación de una política al servicio de las personas, transformando desde la acción y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.</p>
-          <a class="m-btn" href="quienes-somos.html" data-transition>Conocé Activá <svg class="ic"><use href="#i-flecha"/></svg></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer m-pie">

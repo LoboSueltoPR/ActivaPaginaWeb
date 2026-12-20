@@ -18,6 +18,9 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
     <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
   </svg>
 
@@ -28,10 +31,10 @@
       </a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
       <nav class="main-nav" id="mainNav">
+        <a href="index.html" data-transition data-return-hash="#quienes">Quiénes somos</a>
         <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
         <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a>
-        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
+        <a href="coberturas/index.html" data-transition>Coberturas</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
@@ -43,6 +46,14 @@
       <div id="proyecto"><p class="m-cargando">Cargando proyecto…</p></div>
     </div>
   </main>
+
+  <div class="m-visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="m-visor__cerrar" type="button" id="visor-cerrar" aria-label="Cerrar"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+    <button class="m-visor__nav m-visor__prev" type="button" id="visor-prev" aria-label="Foto anterior"><svg class="ic"><use href="#i-izq"/></svg></button>
+    <img id="visor-img" alt="">
+    <button class="m-visor__nav m-visor__next" type="button" id="visor-next" aria-label="Foto siguiente"><svg class="ic"><use href="#i-der"/></svg></button>
+    <p class="m-visor__cuenta" id="visor-cuenta"></p>
+  </div>
 
   <footer class="site-footer m-pie">
     <div class="container">
@@ -59,6 +70,7 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/areas.js"></script>
+  <script src="assets/js/galeria.js"></script>
   <script>
   (async function () {
     const cont = document.getElementById('proyecto');
@@ -74,6 +86,12 @@
     }
     document.title = `${p.nombre} · Activá`;
     const ed = (p.ediciones || []).slice().sort((a, b) => b.anio - a.anio);
+    // todas las fotos del proyecto, para el visor: galería general + fotos de cada edición
+    const galeria = p.galeria || [];
+    const todas = galeria.slice();
+    ed.forEach(e => (e.fotos || []).forEach(f => todas.push(f)));
+    const idx = u => todas.indexOf(u);
+    const yt = v => `<div><div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${escHTML(v.id)}" title="${escHTML(v.titulo)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="m-video-titulo">${escHTML(v.titulo)}</p></div>`;
     cont.innerHTML = `
       <div class="m-pp__cab">
         <div class="m-aparece">
@@ -81,20 +99,26 @@
           <h1>${escHTML(p.nombre)}</h1>
           <span class="m-pp__anios">${escHTML(aniosTexto(p))}</span>
           ${p.resumen ? `<p>${escHTML(p.resumen)}</p>` : ''}
-          ${p.pagina ? `<a class="m-link" href="${escHTML(p.pagina)}" data-transition>Ver la página del proyecto <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
         </div>
         ${p.portada ? `<div class="m-pp__foto m-aparece" style="--retraso:70ms"><img src="${escHTML(p.portada)}" alt=""></div>` : ''}
       </div>
-      ${ed.length ? `<ol class="m-ed">${ed.map((e, i) => `
+      ${(p.descripcion || []).length ? `<div class="m-pp__desc m-aparece">${p.descripcion.map(t => `<p>${escHTML(t)}</p>`).join('')}</div>` : ''}
+      ${(p.datos || []).length ? `<div class="m-datos m-aparece">${p.datos.map(d => `<div><b>${escHTML(d.n)}</b><span>${escHTML(d.t)}</span></div>`).join('')}</div>` : ''}
+      ${ed.length ? `<h2>${ed.length > 1 ? 'Año por año' : 'Qué hicimos'}</h2><ol class="m-ed">${ed.map((e, i) => `
         <li class="m-aparece" style="--retraso:${i * 70}ms">
           <b>${e.anio}</b>
           <div>
             ${e.titulo ? `<h3>${escHTML(e.titulo)}</h3>` : ''}
-            ${e.texto ? `<p>${escHTML(e.texto)}</p>` : ''}
-            ${e.link ? `<a class="m-link" href="${escHTML(e.link)}" data-transition>Ver la página <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
+            ${(e.textos || (e.texto ? [e.texto] : [])).map(t => `<p>${escHTML(t)}</p>`).join('')}
+            ${(e.fotos || []).length ? `<div class="m-ed__fotos">${e.fotos.map(f => `<button type="button" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+            ${e.link ? `<a class="m-link" href="${escHTML(e.link)}" data-transition>Ver la página <svg class="ic"><use href="#i-flecha"/></svg></a> ` : ''}
             ${e.ig ? `<a class="m-link" href="${escHTML(e.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
           </div>
-        </li>`).join('')}</ol>` : ''}`;
+        </li>`).join('')}</ol>` : ''}
+      ${(p.videos || []).length ? `<h2>Videos</h2><div class="m-videos m-aparece">${p.videos.map(yt).join('')}</div>` : ''}
+      ${galeria.length ? `<h2>Fotos</h2><div class="m-galeria">${galeria.map(f => `<button type="button" class="m-galeria__item m-aparece" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      ${p.pagina ? `<p style="margin-top:32px"><a class="m-link" href="${escHTML(p.pagina)}" data-transition>Ver la página anterior del proyecto <svg class="ic"><use href="#i-flecha"/></svg></a></p>` : ''}`;
+    if (todas.length) activarGaleria(cont, todas);
     activarAparece(cont);
   })();
   </script>

@@ -75,9 +75,7 @@
   lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
   cont.innerHTML = lista.slice(0, 8).map((c, i) => {
     const f = partesFecha(c.fecha);
-    const href = c.pagina || c.ig;
-    const externo = !c.pagina;
-    return `<a class="m-cb m-aparece" style="--retraso:${(i % 4) * 70}ms" href="${escHTML(href)}"${externo ? ' target="_blank" rel="noopener noreferrer"' : ' data-transition data-return-hash="#coberturas"'}>
+    return `<a class="m-cb m-aparece" style="--retraso:${(i % 4) * 70}ms" href="cobertura.html?id=${encodeURIComponent(c.id)}" data-transition data-return-hash="#coberturas">
       <img src="${escHTML(c.foto)}" alt="" loading="lazy">
       <div><time datetime="${escHTML(c.fecha)}"><b>${f.dia}</b>${f.mes} ${f.anio}</time><span><strong>${escHTML(c.titulo)}</strong>${escHTML(c.lugar || '')}</span></div>
     </a>`;

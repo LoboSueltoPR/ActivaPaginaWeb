@@ -5,8 +5,7 @@ const AREAS = {
   cultura:      { nombre: 'Cultura y Sector Urbano', corto: 'Cultura',      color: 'var(--area-cultura-txt)' },
   genero:       { nombre: 'Género y Diversidades',  corto: 'Género',       color: 'var(--area-genero-txt)' },
   salud:        { nombre: 'Salud y Deporte',        corto: 'Salud y Deporte', color: 'var(--area-salud-txt)' },
-  comunicacion: { nombre: 'Comunicación',           corto: 'Comunicación', color: 'var(--area-comunicacion-txt)' },
-  ambiente:     { nombre: 'Ambiente',               corto: 'Ambiente',     color: 'var(--area-ambiente-txt)' }
+  comunicacion: { nombre: 'Comunicación',           corto: 'Comunicación', color: 'var(--area-comunicacion-txt)' }
 };
 
 function escHTML(s) {
@@ -23,11 +22,12 @@ function aniosTexto(p) {
   return p.hasta && p.hasta !== p.desde ? `${p.desde}–${p.hasta}` : String(p.desde);
 }
 
+const MESES_LARGOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 // fecha "AAAA-MM-DD" sin pasar por UTC
 function partesFecha(iso) {
   const [a, m, d] = String(iso).split('-').map(Number);
-  return { anio: a, mes: MESES[(m || 1) - 1], dia: d };
+  return { anio: a, mes: MESES[(m || 1) - 1], mesN: m || 1, dia: d };
 }
 
 // Hace entrar los bloques al aparecer en pantalla. Sin JS, o si algo falla, se ven igual.

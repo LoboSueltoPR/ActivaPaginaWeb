@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobertura · Activá</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/marca.css" />
+  <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-transition>
+        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" data-transition data-return-hash="#quienes">Quiénes somos</a>
+        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
+        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
+        <a href="coberturas/index.html" data-transition>Coberturas</a>
+      </nav>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  </header>
+
+  <main class="m-pp">
+    <div class="container">
+      <a class="m-volver" href="coberturas/index.html" data-transition><svg class="ic"><use href="#i-volver"/></svg>Todas las coberturas</a>
+      <div id="cobertura"><p class="m-cargando">Cargando cobertura…</p></div>
+    </div>
+  </main>
+
+  <div class="m-visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="m-visor__cerrar" type="button" id="visor-cerrar" aria-label="Cerrar"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+    <button class="m-visor__nav m-visor__prev" type="button" id="visor-prev" aria-label="Foto anterior"><svg class="ic"><use href="#i-izq"/></svg></button>
+    <img id="visor-img" alt="">
+    <button class="m-visor__nav m-visor__next" type="button" id="visor-next" aria-label="Foto siguiente"><svg class="ic"><use href="#i-der"/></svg></button>
+    <p class="m-visor__cuenta" id="visor-cuenta"></p>
+  </div>
+
+  <footer class="site-footer m-pie">
+    <div class="container">
+      <img src="assets/img/logos/logo-negativo.png" alt="Activá">
+      <div>
+        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
+        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
+      </div>
+      <nav aria-label="Redes de Activá">
+        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/areas.js"></script>
+  <script src="assets/js/galeria.js"></script>
+  <script>
+  (async function () {
+    const cont = document.getElementById('cobertura');
+    const id = new URLSearchParams(location.search).get('id');
+    let c = null;
+    try {
+      const lista = await fetch('assets/data/coberturas.json').then(r => r.json());
+      c = lista.find(x => x.id === id);
+    } catch (err) { console.error(err); }
+    if (!c) { cont.innerHTML = '<p class="m-vacio">No encontramos esa cobertura.</p>'; return; }
+    document.title = `${c.titulo} · Coberturas · Activá`;
+    const f = partesFecha(c.fecha);
+    const fotos = Array.from({ length: c.fotos || 0 }, (_, i) => `assets/img/coberturas/${c.id}/${String(i + 1).padStart(2, '0')}.jpg`);
+    cont.innerHTML = `
+      <header class="m-cob__cab m-aparece">
+        <span class="m-sol" style="--c:var(--activa-midnight)">Cobertura</span>
+        <h1>${escHTML(c.titulo)}</h1>
+        <p class="m-pp__anios">${f.dia} de ${MESES_LARGOS[f.mesN - 1]} de ${f.anio}${c.lugar ? ` · ${escHTML(c.lugar)}` : ''}</p>
+        ${(c.texto || []).map(t => `<p class="m-cob__texto">${escHTML(t)}</p>`).join('')}
+      </header>
+      ${!fotos.length && c.foto ? `<div class="m-pp__foto m-aparece" style="max-width:760px;margin-bottom:24px"><img src="${escHTML(c.foto)}" alt=""></div>` : ''}
+      ${fotos.length ? `<div class="m-galeria" id="galeria">${fotos.map((u, i) => `<button type="button" class="m-galeria__item m-aparece" style="--retraso:${(i % 4) * 60}ms" data-i="${i}" aria-label="Ver foto ${i + 1} de ${fotos.length}"><img src="${u}" alt="" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`).join('')}</div>` : ''}
+      ${c.video ? `<section class="m-cob__video m-aparece"><h2>${escHTML(c.videoTitulo || 'Entrevistas en la marcha')}</h2>
+        <blockquote class="instagram-media" data-instgrm-permalink="${escHTML(c.video)}" data-instgrm-version="14"></blockquote></section>` : ''}`;
+    if (fotos.length) activarGaleria(document.getElementById('galeria'), fotos);
+    if (c.video) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+    activarAparece(cont);
+  })();
+  </script>
+</body>
+</html>

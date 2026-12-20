@@ -1,100 +1,192 @@
 [
  {
+  "id": "2026-5ta-marcha-universitaria",
   "fecha": "2026-10-15",
   "titulo": "5ª Marcha Federal Universitaria",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/univ5.jpg",
+  "fotos": 20,
+  "texto": [
+   "Bahía Blanca se movilizó en una nueva Marcha Federal Universitaria.",
+   "Seguimos defendiendo la educación pública y al sistema cientifico-tecnologico, reclamando el cumplimiento de la Ley de Financiamiento Universitario."
+  ],
+  "foto": "assets/img/coberturas/2026-5ta-marcha-universitaria/01.jpg",
   "ig": "https://www.instagram.com/p/DeiacH8gENC/"
  },
  {
+  "id": "2026-ley-de-tierras",
   "fecha": "2026-08-06",
   "titulo": "Contra la ley de tierras",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/tierras.jpg",
+  "fotos": 20,
+  "texto": [
+   "Bahía Blanca se movilizó este 6 de agosto en rechazo a la ley de inviolabilidad de la propiedad privada y a la ley de tierras.",
+   "Sostenemos que la soberanía no se negocia y nuestro territorio no se vende."
+  ],
+  "foto": "assets/img/coberturas/2026-ley-de-tierras/01.jpg",
   "ig": "https://www.instagram.com/p/DbuBNEmEe9e/"
  },
  {
+  "id": "2026-3j",
   "fecha": "2026-06-03",
   "titulo": "3J · Ni Una Menos",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/3j.jpg",
+  "fotos": 20,
+  "texto": [
+   "Bahía Blanca volvió a marchar en otro 3J, levantando el reclamo por Ni Una Menos.",
+   "En un contexto sumamente movilizante, a días de conocerse el femicidio de Agostina y Dulce María, las calles se hicieron eco de un pedido latente por justicia y en contra de la violencia de género en todas sus formas.",
+   "A 11 años del primer 3J: Por Mica, por Miriam y Mariana, por Rosario, por Luciana. Ni una menos, ni una muerta más."
+  ],
+  "foto": "assets/img/coberturas/2026-3j/01.jpg",
   "ig": "https://www.instagram.com/p/DZJUNoWkYve/"
  },
  {
+  "id": "2026-4ta-marcha-universitaria",
   "fecha": "2026-05-12",
   "titulo": "4ª Marcha Federal Universitaria",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/univ4.jpg",
+  "fotos": 19,
+  "video": "https://www.instagram.com/reel/DYVQKW8Sijb/",
+  "texto": [
+   "Miles de personas se movilizaron en Bahía Blanca y todo el país en defensa de la ciencia y la educación pública y en reclamo del cumplimiento de la Ley de Financiamiento Universitario.",
+   "Así se vivió la 4ta marcha federal universitaria."
+  ],
+  "foto": "assets/img/coberturas/2026-4ta-marcha-universitaria/01.jpg",
   "ig": "https://www.instagram.com/p/DYQpfF1kSeu/"
  },
  {
+  "id": "2026-malvinas",
   "fecha": "2026-04-02",
   "titulo": "Acto por Malvinas",
   "lugar": "BIM 2 y Base Naval Puerto Belgrano",
-  "foto": "assets/img/coberturas/2026/malvinas.jpg",
+  "fotos": 20,
+  "texto": [
+   "El 2 de abril tuvo lugar el acto en homenaje a los Veteranos y Caídos en la Guerra de Malvinas. Se realizó un primer acto en el cuartel del BIM 2 y una ceremonia central en la Base Naval Puerto Belgrano, donde participaron distintas autoridades gubernamentales, la Armada, y el Ejército.",
+   "A 44 años de la guerra, la memoria continúa intacta como el reclamo: las Malvinas son Argentinas."
+  ],
+  "foto": "assets/img/coberturas/2026-malvinas/01.jpg",
   "ig": "https://www.instagram.com/p/DWr1KuuGXK4/"
  },
  {
+  "id": "2026-24m",
   "fecha": "2026-03-24",
   "titulo": "24M · 50 años del golpe",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/24m.jpg",
-  "pagina": "coberturas/marcha-24m.html"
+  "fotos": 19,
+  "video": "https://www.instagram.com/reel/DWZ81NwkrMU/",
+  "videoTitulo": "¿Por qué marchamos?",
+  "texto": [
+   "A 50 años del golpe de Estado de 1976, seguimos pidiendo Memoria, Verdad y Justicia.",
+   "Así se movilizó Bahía en un 24 de marzo especial.",
+   "Nunca Más es Nunca Más."
+  ],
+  "foto": "assets/img/coberturas/2026-24m/01.jpg",
+  "ig": "https://www.instagram.com/p/DWSbvxAl4E_/"
  },
  {
+  "id": "2026-la-escuelita",
   "fecha": "2026-03-24",
   "titulo": "Acto en La Escuelita",
   "lugar": "V Cuerpo del Ejército",
-  "foto": "assets/img/coberturas/2026/escuelita.jpg",
+  "fotos": 16,
+  "texto": [
+   "Como cada 24 de marzo, se realizó el histórico acto oficial en el Centro Clandestino de Detención y Exterminio \"La Escuelita\", ubicado en el predio del V Cuerpo del Ejército de Bahía Blanca y señalizado como Sitio de Memoria.",
+   "Por La Escuelita pasaron cientos de personas que fueron secuestradas clandestinamente y al día de hoy, muchas de ellas continúan desaparecidas.",
+   "El acto, coordinado por los organismos de Derechos Humanos (Red X el Derecho a la Identidad e H.I.J.O.S) contó con la participación de La Banda del Susurro, Alejandra Pupio, Alicia Partnoy en mensaje de voz.",
+   "Hoy más que nunca, reafirmamos la importancia del ejercicio de la memoria. En un lugar donde se cometieron las más viles atrocidades, hoy se sostiene la lucha por la Memoria, la Verdad y la Justicia."
+  ],
+  "foto": "assets/img/coberturas/2026-la-escuelita/01.jpg",
   "ig": "https://www.instagram.com/p/DWUwmVRDzxR/"
  },
  {
+  "id": "2026-8m",
   "fecha": "2026-03-09",
   "titulo": "8M",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2026/8m.jpg",
-  "pagina": "coberturas/marcha-8m.html"
+  "fotos": 18,
+  "video": "https://www.instagram.com/reel/DVv6fw2gPOM/",
+  "texto": [
+   "En la tarde del 9 de marzo, la ciudad se movilizó en conmemoración del Día Internacional de la Mujer.",
+   "La lluvia cesó y la marcha se desarrolló con normalidad, entre cantos, carteles y abrazos."
+  ],
+  "foto": "assets/img/coberturas/2026-8m/01.jpg",
+  "ig": "https://www.instagram.com/p/DVr9nFTANBx/"
  },
  {
+  "id": "2025-brenda-lara-morena",
   "fecha": "2025-09-27",
   "titulo": "Por Brenda, Lara y Morena",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2025/triple-femicidio.jpg",
+  "fotos": 10,
+  "texto": [
+   "Bahía Blanca se movilizó el 27 de septiembre levantando el reclamo de todo un país: justicia por Brenda, Lara y Morena.",
+   "Porque hay un femicidio cada 36 horas. Porque los discursos de odio tienen consecuencias letales. Porque fue femicidio."
+  ],
+  "foto": "assets/img/coberturas/2025-brenda-lara-morena/01.jpg",
   "ig": "https://www.instagram.com/p/DPH1GVYEpDS/"
  },
  {
+  "id": "2025-marcha-universitaria",
   "fecha": "2025-09-17",
   "titulo": "Marcha Federal Universitaria",
   "lugar": "Bahía Blanca",
-  "foto": "assets/img/coberturas/2025/univ.jpg",
+  "fotos": 10,
+  "video": "https://www.instagram.com/reel/DOwxSgUgBss/",
+  "texto": [
+   "La Marcha Federal Universitaria recorrió las calles de Bahía Blanca y todo el país. Cientos de bahienses le dijeron no a los vetos y marcharon en defensa de la educación, la ciencia y la salud pública."
+  ],
+  "foto": "assets/img/coberturas/2025-marcha-universitaria/01.jpg",
   "ig": "https://www.instagram.com/p/DOuaiUlAKfT/"
  },
  {
+  "id": "2025-juventudes",
   "fecha": "2025-08-12",
   "titulo": "Día de las Juventudes en la Plaza Rivadavia",
   "lugar": "Bahía Blanca",
   "foto": "assets/img/coberturas/2025/juventudes.jpg",
-  "ig": "https://www.instagram.com/reel/DNRPxhrPKIX/"
+  "video": "https://www.instagram.com/reel/DNRPxhrPKIX/",
+  "videoTitulo": "Qué piensan los jóvenes de la política",
+  "texto": [
+   "En el día de las juventudes, nos acercamos a la Plaza Rivadavia para preguntarle a los jóvenes qué piensan de la política y cómo se vinculan con ella."
+  ],
+  "ig": "https://www.instagram.com/p/DNRPxhrPKIX/"
  },
  {
+  "id": "2025-ni-una-menos",
   "fecha": "2025-06-03",
   "titulo": "Ni Una Menos, a 10 años",
   "lugar": "Bahía Blanca",
   "foto": "assets/img/coberturas/2025/ni-una-menos.jpg",
-  "ig": "https://www.instagram.com/reel/DKiN4XXPqss/"
+  "video": "https://www.instagram.com/reel/DKiN4XXPqss/",
+  "videoTitulo": "¿Por qué y por quién marchamos?",
+  "texto": [
+   "¿Por qué y por quién marchamos?",
+   "A 10 años de la primera movilización de Ni Una Menos, acompañamos una nueva movilización en nuestra ciudad."
+  ],
+  "ig": "https://www.instagram.com/p/DKiN4XXPqss/"
  },
  {
+  "id": "2024-marcha-universitaria-octubre",
   "fecha": "2024-10-02",
   "titulo": "Marcha Federal Universitaria",
   "lugar": "Bahía Blanca",
   "foto": "assets/img/coberturas/2024/univ-octubre.jpg",
-  "ig": "https://www.instagram.com/reel/DAqxUDARsDJ/"
+  "video": "https://www.instagram.com/reel/DAqxUDARsDJ/",
+  "texto": [
+   "EDUCACIÓN PÚBLICA SÍ",
+   "Desde Activá acompañamos la Marcha Nacional Universitaria y charlamos con quienes asistieron: docentes, estudiantes de todos los niveles, egresados y jubilados."
+  ],
+  "ig": "https://www.instagram.com/p/DAqxUDARsDJ/"
  },
  {
+  "id": "2024-marcha-universitaria-abril",
   "fecha": "2024-04-23",
   "titulo": "Marcha Federal Universitaria",
   "lugar": "Bahía Blanca",
   "foto": "assets/img/coberturas/2024/univ-abril.jpg",
-  "ig": "https://www.instagram.com/reel/C6IISIrLqvS/"
+  "video": "https://www.instagram.com/reel/C6IISIrLqvS/",
+  "texto": [
+   "Marchamos en defensa de la universidad pública, porque entendemos que defenderla es luchar para que continúe siendo un derecho y no se convierta en privilegio."
+  ],
+  "ig": "https://www.instagram.com/p/C6IISIrLqvS/"
  }
 ]
