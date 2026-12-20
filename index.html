@@ -3,233 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activá - Inicio</title>
+  <title>Activá · Juventudes y militancia</title>
+  <meta name="description" content="Activá Juventudes y Militancia, Bahía Blanca. Proyectos, ensayos y coberturas de cada área: Educación, Territorio, Cultura, Género, Salud y Deporte y Comunicación.">
+  <meta property="og:title" content="Activá · Juventudes y militancia">
+  <meta property="og:description" content="Mejor que decir es hacer. Proyectos, ensayos y coberturas de Activá Juventudes, Bahía Blanca.">
+  <meta property="og:image" content="assets/img/inicio/activa-2026.jpg">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/marca.css" />
   <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
 </head>
 <body>
-  <section class="welcome-hero" id="bienvenida">
-    <img class="welcome-hero__photo" src="assets/img/activa/grupo.jpg" alt="Integrantes de Activá reunidos" />
-    <div class="welcome-hero__content">
-      <h1 id="bienvenida-titulo">MEJOR QUE DECIR <span class="welcome-hero__highlight">ES HACER</span></h1>
-      <a class="welcome-hero__cta" href="#contenido" aria-describedby="bienvenida-titulo">Entrar</a>
-    </div>
-    <div class="welcome-hero__hint" aria-hidden="true">
-      Conocé todo lo que hacemos desde Activá juventudes
-      <span></span>
-    </div>
-  </section>
-  <!-- Header -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8.2a3 3 0 0 0-2.1-2.1C17 5.6 12 5.6 12 5.6s-5 0-6.9.5A3 3 0 0 0 3 8.2 31 31 0 0 0 2.6 12 31 31 0 0 0 3 15.8a3 3 0 0 0 2.1 2.1c1.9.5 6.9.5 6.9.5s5 0 6.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z"/><path d="M10 9.3v5.4l4.6-2.7z"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.6c3-1 6.6-.7 9.2.8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.4c1.9-.5 3.9-.3 5.5.6"/></symbol>
+  </svg>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#bienvenida">
-        <img src="assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
       <nav class="main-nav" id="mainNav">
-        <a href="#quienes">Quiénes somos</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#ensayos">Ensayos</a>
-        <div class="socials">
-          <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-            <img src="assets/img/redes/instagram.png" alt="" loading="lazy" onerror="this.style.display='none'" />
-          </a>
-          <a href="https://www.youtube.com/@Activajuventudesymilitancia/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-            <img src="assets/img/redes/youtube.png" alt="" loading="lazy" onerror="this.style.display='none'" />
-          </a>
-          <a href="https://open.spotify.com/show/717oRm9XiQDB330LuiVbcp?si=c660e9a9f1cc4072&nd=1&dlsi=d0f16c37107148d9" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify">
-            <img src="assets/img/redes/spotify.png" alt="" loading="lazy" onerror="this.style.display='none'" />
-          </a>
-        </div>
+        <a href="#coberturas">Coberturas</a>
+        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
   </header>
 
   <main id="contenido">
-    <!-- HERO / Noticias principales (carrusel) -->
-    <section class="hero" id="novedades">
-      <div class="container">
-        <div class="carousel" id="heroCarousel" aria-roledescription="carousel">
-          <div class="carousel-track">
-            <article class="slide is-active">
-              <a class="slide-link page-link" data-transition data-return-hash="#novedades" href="proyectos/chipi-chipi.html" title="Chipi Chipi - Festival homenaje a Charly García">
-              <img src="assets/img/noticias/04.jpg" alt="Noticia destacada 2" />
-              <div class="slide-caption">
-                <h2>Chipi Chipi - Festival homenaje a Charly García</h2>
-                <p>Mirá todas las fotos del festival</p>
-              </div>
-              </a>
-            </article>
+    <section class="m-hero" aria-labelledby="lema">
+      <img src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes con las remeras azules de la agrupación" fetchpriority="high">
+      <div class="m-hero__bloque">
+        <h1 class="m-motto" id="lema"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
+        <p class="m-hero__bajada">Activá Juventudes y Militancia · Bahía Blanca</p>
+      </div>
+    </section>
 
-            <article class="slide is-active">
-               <a class="slide-link page-link" data-transition data-return-hash="#novedades" href="#ensayos" title="Ensayos Activá">
-                  <img src="assets/img/noticias/05.jpg" alt="Noticia destacada 1" />
-                  <div class="slide-caption">
-                  <h2>"A 80 años del 17 de octubre..."</h2>
-                  <p>Leé el ensayo de Antonia Romano</p>
-                  </div>
-              </a>
-            </article>
-            
-            
-            <article class="slide is-active">
-              <a class="slide-link page-link" data-transition data-return-hash="#novedades" href="https://youtu.be/a3AHw2XESXA?si=HLF-uaM73BB6Wdrq " title="Activá Entrevistas">
-              <img src="assets/img/noticias/01.jpg" alt="Noticia destacada 3"/>
-              <div class="slide-caption">
-                <h2>Entrevista Lala Pasquinelli</h2>
-                <p>¡Clickeá acá para ir a ver la entrevista!</p>
-              </div>
-              </a>
-            </article>
-            <article class="slide">
-              <a class="slide-link page-link" data-transition data-return-hash="#novedades" href="coberturas/index.html" title="Coberturas Activá">
-                <img src="assets/img/noticias/02.jpg" alt="Noticia destacada 4" />
-                <div class="slide-caption">
-                  <h2>Cobertura marcha por el triple femicidio</h2>
-                  <p>Mirá las fotos de la cobertura</p>
-                </div>
-              </a>
-            </article>
-            <article class="slide">
-              <a class="slide-link page-link" data-transition data-return-hash="#novedades" href="proyectos/activa-45.html" title="Activá 45’ · Último capítulo">
-                <img src="assets/img/noticias/03.jpg" alt="Último capítulo de Activá 45’" />
-                <div class="slide-caption">
-                  <h2>Activá 45' - Nuevo episodio</h2>
-                  <p>Junto a Claudio Carucci y Diego Fonseca</p>
-                </div>
-              </a>
-            </article>
+    <section class="m-sec" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece">
+          <div>
+            <h2 id="proyectos-titulo">Proyectos</h2>
+            <p>Lo que hacemos en cada área, desde 2023.</p>
           </div>
-          <button class="carousel-btn prev" data-dir="-1" aria-label="Anterior">‹</button>
-          <button class="carousel-btn next" data-dir="1" aria-label="Siguiente">›</button>
-          <div class="carousel-dots" id="heroDots" aria-label="Indicadores del carrusel"></div>
         </div>
+        <ul class="m-filtro" id="proyectos-filtro" aria-label="Filtrar proyectos por área"></ul>
+        <p class="m-filtro__cuenta" id="proyectos-cuenta" aria-live="polite"></p>
+        <div class="m-grilla" id="proyectos-grilla"></div>
+        <noscript><p><a class="m-link" href="proyectos/index.html">Ver la lista de proyectos</a></p></noscript>
       </div>
     </section>
 
-    <!-- Bloque Activá (foto + resumen + Ver más) -->
-    <section id="quienes" class="intro section--surface">
-      <div class="container intro-grid">
-        <div class="intro-photo">
-          <img src="assets/img/activa/equipo.jpg" alt="Foto grupal de Activá" />
-        </div>
-        <div class="intro-text">
-          <h3>¿Quiénes somos?</h3>
-          <p>
-            Activá - juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia,
-            en sus demandas originales y en la refundación de una política al servicio de las personas, 
-            transformando desde la acción y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.
-          </p>
-          <a class="btn page-link" data-transition href="quienes-somos.html">Leer más</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tarjetas principales (como en el wireframe) -->
-    <section class="home-cards section--surface">
-      <div class="container cards-grid">
-        <a class="card page-link" data-transition href="#proyectos">
-          <img src="assets/img/proyectos/cover.jpg" alt="Proyectos" />
-          <span>Proyectos</span>
-        </a>
-        <a class="card page-link" data-transition href="#ensayos">
-          <img src="assets/img/noticias/05.jpg" alt="Ensayos" />
-          <span>Ensayos</span>
-        </a>
-        <a class="card page-link" data-transition href="coberturas/index.html">
-          <img src="assets/img/coberturas/cover.jpg" alt="Coberturas" />
-          <span>Coberturas</span>
-        </a>
-      </div>
-    </section>
-
-
-    <section id="proyectos" class="section section--muted">
+    <section class="m-sec m-sec--niebla" id="ensayos" aria-labelledby="ensayos-titulo">
       <div class="container">
-        <h2>Proyectos</h2>
-        <div class="projects-gallery" role="list">
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/activa-45.html" title="Activá 45’">
-            <img src="assets/img/proyectos/activa-45.jpg" alt="Activá 45’" loading="lazy" />
-            <span>Activá 45’</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/activa-barrio.html" title="Activá tu barrio">
-            <img src="assets/img/proyectos/activa-barrio.jpg" alt="Activá tu barrio" loading="lazy" />
-            <span>Activá tu barrio</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/club-espectadores.html" title="Club de espectadores">
-            <img src="assets/img/proyectos/club-espectadores.jpg" alt="Club de espectadores" loading="lazy" />
-            <span>Club de Espectadores</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/festival-word.html" title="Festival de rap - Word">
-            <img src="assets/img/proyectos/festival-word.jpg" alt="Festival de rap - Word" loading="lazy" />
-            <span>Word - El rap de Bahía</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/videoclips.html" title="Activá videoclips">
-            <img src="assets/img/videoclips/01.jpg" alt="Activá videoclips" loading="lazy" />
-            <span>Activá videoclips</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/chipi-chipi.html" title="Chipi Chipi - Festival homenaje a Charly García">
-            <img src="assets/img/proyectos/chipi-chipi/CHIPICHIPI20.jpg" alt="Chipi Chipi - Festival homenaje a Charly García" loading="lazy" />
-            <span>Chipi Chipi</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition data-return-hash="#proyectos" href="proyectos/foro.html" title="Foro de debate joven">
-            <img src="assets/img/proyectos/foro.jpg" alt="Foro de debate joven" loading="lazy" />
-            <span>⁠Foro de Debate Joven</span>
-          </a>
+        <div class="m-sec__cab m-aparece">
+          <div>
+            <h2 id="ensayos-titulo">Ensayos</h2>
+            <p>Textos firmados por integrantes de Activá.</p>
+          </div>
+        </div>
+        <p class="m-cargando" id="ensayos-cargando">Cargando ensayos…</p>
+        <ol class="m-idx" id="ensayos-lista"></ol>
+      </div>
+    </section>
+
+    <section class="m-sec" id="coberturas" aria-labelledby="coberturas-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece">
+          <div>
+            <h2 id="coberturas-titulo">Coberturas</h2>
+            <p>Marchas y actos a los que fuimos, con fotos y entrevistas.</p>
+          </div>
+          <a class="m-link" href="coberturas/index.html" data-transition data-return-hash="#coberturas">Ver todas <svg class="ic"><use href="#i-flecha"/></svg></a>
+        </div>
+        <div class="m-cobs" id="coberturas-lista"></div>
+      </div>
+    </section>
+
+    <section class="m-sec m-sec--niebla" id="quienes" aria-labelledby="quienes-titulo">
+      <div class="container m-somos">
+        <img class="m-aparece" src="assets/img/activa/equipo.jpg" alt="Integrantes de Activá en una reunión" loading="lazy">
+        <div class="m-aparece" style="--retraso:70ms">
+          <h2 id="quienes-titulo">Quiénes somos</h2>
+          <p>Activá – juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia, en sus demandas originales y en la refundación de una política al servicio de las personas, transformando desde la acción y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.</p>
+          <a class="m-btn" href="quienes-somos.html" data-transition>Conocé Activá <svg class="ic"><use href="#i-flecha"/></svg></a>
         </div>
       </div>
     </section>
-
-
-    <!-- Ensayos (se cargan desde Firebase) -->
-    <section id="ensayos" class="section section--surface">
-      <div class="container">
-        <h2>Ensayos</h2>
-        <p class="section-intro">Lecturas y reflexiones escritas por el equipo de Activá.</p>
-        <div id="ensayos-loading" class="ensayos-loading">Cargando ensayos…</div>
-        <div id="ensayos-empty" class="ensayos-empty" style="display:none;">Todavía no hay ensayos publicados.</div>
-        <div id="ensayos-grid" class="ensayos-grid"></div>
-      </div>
-    </section>
-
-    <section id="coberturas" class="section section--muted">
-      <div class="container">
-        <h2>Coberturas</h2>
-        <p>Galería de fotos de actividades, marchas y eventos.</p>
-        <a class="btn page-link" data-transition href="coberturas/index.html">Ver coberturas completas</a>
-      </div>
-    </section>
-
-
-    <!-- <section id="contacto" class="section section--surface">
-      <div class="container two-col">
-        <div>
-          <h2>Contacto</h2>
-          <p>Correo: <a href="mailto:activajuventudesymilitancia@gmail.com">activajuventudesymilitancia@gmail.com</a></p>
-        </div>
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Mensaje enviado');">
-          <input type="text" placeholder="Nombre" required>
-          <input type="email" placeholder="Email" required>
-          <textarea rows="4" placeholder="Mensaje" required></textarea>
-          <button class="btn" type="submit">Enviar</button>
-        </form>
-      </div>
-    </section> -->
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer m-pie">
     <div class="container">
-      <small>© <span id="year"></span> Activá. Todos los derechos reservados.</small>
+      <img src="assets/img/logos/logo-negativo.png" alt="Activá">
+      <div>
+        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
+        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
+      </div>
+      <nav aria-label="Redes de Activá">
+        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+        <a href="https://www.youtube.com/@Activajuventudesymilitancia/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ic"><use href="#i-youtube"/></svg></a>
+        <a href="https://open.spotify.com/show/717oRm9XiQDB330LuiVbcp" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg class="ic"><use href="#i-spotify"/></svg></a>
+      </nav>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
-
-  <!-- Ensayos desde Firebase -->
+  <script src="assets/js/areas.js"></script>
+  <script src="assets/js/home.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="assets/js/firebase-config.js"></script>

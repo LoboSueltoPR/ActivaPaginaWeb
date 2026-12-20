@@ -6,8 +6,10 @@
   <title>Activá · Coberturas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/marca.css" />
   <link rel="icon" type="image/png" href="../assets/img/logos/activa.png">
 </head>
 <body>
@@ -16,7 +18,7 @@
       <a class="brand page-link" data-transition data-return-hash="#coberturas" href="../index.html">
         <img src="../assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <nav class="main-nav" id="mainNav">
         <a class="page-link" data-transition data-return-hash="#quienes" href="../index.html#quienes">Quiénes somos</a>
         <a class="page-link" data-transition data-return-hash="#proyectos" href="../index.html#proyectos">Proyectos</a>
@@ -30,31 +32,23 @@
     <section class="section section--surface">
       <div class="container two-col">
         <div>
-          <h2>Coberturas de marchas</h2>
+          <h2>Coberturas</h2>
           <p>
-            En esta sección subimos registros de las marchas y actividades en las que participamos.
-            Elegí una cobertura para ver su página con fotos en carrusel.
+            Marchas y actos a los que fuimos, con fotos y entrevistas.
           </p>
           <a class="btn page-link" data-transition data-return-hash="#coberturas" href="../index.html">Volver al inicio</a>
         </div>
         <div class="photo-box">
-          <img src="../assets/img/coberturas/cover.jpg" alt="Portada de coberturas" />
+          <img src="../assets/img/coberturas/2026/3j.jpg" alt="Marcha Ni Una Menos del 3 de junio de 2026 en Bahía Blanca" />
         </div>
       </div>
     </section>
 
-    <section class="section section--muted">
+    <section class="m-sec m-sec--niebla">
       <div class="container">
-        <h3>Marchas</h3>
-        <div class="projects-gallery" role="list">
-          <a class="project-card page-link" role="listitem" data-transition href="marcha-8m.html" title="Cobertura 8 de Marzo">
-            <img src="../assets/img/coberturas/8m/marcha (1).jpg" alt="Cobertura de la marcha del 8 de marzo" loading="lazy" />
-            <span>8 de Marzo</span>
-          </a>
-          <a class="project-card page-link" role="listitem" data-transition href="marcha-24m.html" title="Cobertura 24 de Marzo">
-            <img src="../assets/img/coberturas/24m/Copia de 24MAAAAA.jpg" alt="Cobertura de la marcha del 24 de marzo" loading="lazy" />
-            <span>24 de Marzo</span>
-          </a>
+        <div class="m-cobs" id="coberturas-todas">
+          <a class="m-cb" href="marcha-24m.html" data-transition><img src="../assets/img/coberturas/2026/24m.jpg" alt=""><div><time><b>24</b>mar 2026</time><span><strong>24M · 50 años del golpe</strong>Bahía Blanca</span></div></a>
+          <a class="m-cb" href="marcha-8m.html" data-transition><img src="../assets/img/coberturas/2026/8m.jpg" alt=""><div><time><b>9</b>mar 2026</time><span><strong>8M</strong>Bahía Blanca</span></div></a>
         </div>
       </div>
     </section>
@@ -67,5 +61,20 @@
   </footer>
 
   <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/areas.js"></script>
+  <script>
+  // todas las coberturas, desde assets/data/coberturas.json
+  fetch('../assets/data/coberturas.json').then(r => r.json()).then(lista => {
+    lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const pre = u => /^https?:/.test(u) ? u : '../' + u;
+    document.getElementById('coberturas-todas').innerHTML = lista.map(c => {
+      const f = partesFecha(c.fecha);
+      const href = c.pagina ? pre(c.pagina).replace('../coberturas/', '') : c.ig;
+      return `<a class="m-cb" href="${escHTML(href)}"${c.pagina ? ' data-transition' : ' target="_blank" rel="noopener noreferrer"'}>
+        <img src="${escHTML(pre(c.foto))}" alt="" loading="lazy">
+        <div><time datetime="${escHTML(c.fecha)}"><b>${f.dia}</b>${f.mes} ${f.anio}</time><span><strong>${escHTML(c.titulo)}</strong>${escHTML(c.lugar || '')}</span></div></a>`;
+    }).join('');
+  }).catch(err => console.error(err));
+  </script>
 </body>
 </html>

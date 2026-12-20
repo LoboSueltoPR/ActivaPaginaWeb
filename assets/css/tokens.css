@@ -1,0 +1,40 @@
+/* Sistema de diseño Activá · tokens
+   Fuente: manual de identidad (2023-2025). Ver docs/sistema-de-diseno.html. */
+:root{
+  /* marca */
+  --activa-midnight:#024489;
+  --activa-midnight-900:#013a75;
+  --activa-electric:#0998D6;
+  --activa-electric-700:#0679AD;   /* texto chico sobre blanco */
+
+  /* áreas: fondo y solapa / texto chico sobre blanco */
+  --area-territorio:#024489;   --area-territorio-txt:#024489;
+  --area-educacion:#EB595D;    --area-educacion-txt:#C8383D;
+  --area-cultura:#0998D6;      --area-cultura-txt:#0679AD;
+  --area-genero:#9B4191;       --area-genero-txt:#9B4191;
+  --area-salud:#95C23B;        --area-salud-txt:#47701A;
+  --area-comunicacion:#B67511; --area-comunicacion-txt:#8F5A0A;
+  --area-ambiente:#95C23B;     --area-ambiente-txt:#47701A; /* el sello de Ambiente del manual usa el mismo verde */
+
+  /* neutros */
+  --ink:#14213D;
+  --soft:#4B5672;
+  --line:#D9E1EE;
+  --paper:#FFFFFF;
+  --mist:#EEF4FB;
+
+  /* tipografía */
+  --font-display:"League Spartan", Futura, "Century Gothic", sans-serif;
+  --font-text:Roboto, system-ui, sans-serif;
+  --font-slab:"Roboto Slab", Georgia, serif;
+
+  /* medidas */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+  --radius-s:8px; --radius-l:16px;
+  --shadow:0 1px 2px #14213d14, 0 8px 24px #14213d0f;
+
+  /* movimiento */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-entrada:600ms; --paso-entrada:70ms; --dist-entrada:14px;
+}

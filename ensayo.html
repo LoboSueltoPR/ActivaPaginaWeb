@@ -6,8 +6,10 @@
   <title>Ensayo · Activá</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/marca.css" />
   <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
 </head>
 <body>
@@ -17,7 +19,7 @@
       <a class="brand" href="index.html" data-transition>
         <img src="assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <nav class="main-nav" id="mainNav">
         <a href="index.html" data-transition>Inicio</a>
         <a href="index.html#proyectos">Proyectos</a>
@@ -87,6 +89,16 @@
 
     if (!id) {
       showError();
+    } else if (id.startsWith('archivo-')) {
+      // ensayos que estaban en Substack (assets/data/ensayos-archivo.json)
+      fetch('assets/data/ensayos-archivo.json').then(r => r.json())
+        .then(lista => {
+          const e = lista.find(x => x.id === id);
+          if (!e) { showError(); return; }
+          const [a, m, d] = e.date.split('-').map(Number);
+          render({ ...e, createdAt: { toDate: () => new Date(a, m - 1, d) } });
+        })
+        .catch(err => { console.error(err); showError(); });
     } else {
       db.collection(ENSAYOS_COL).doc(id).get()
         .then(doc => { if (!doc.exists) { showError(); return; } render(doc.data()); })
@@ -104,6 +116,7 @@
 
       document.getElementById('ep-title').textContent  = title;
       document.getElementById('ep-author').textContent = note.authorName || 'Activá';
+      if (note.subtitle) { const sub = document.createElement('p'); sub.className = 'ep-subtitle'; sub.textContent = note.subtitle; document.getElementById('ep-title').after(sub); }
 
       if (note.createdAt) {
         const d = note.createdAt.toDate();

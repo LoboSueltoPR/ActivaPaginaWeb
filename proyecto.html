@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto · Activá</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/marca.css" />
+  <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-transition>
+        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
+        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
+        <a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a>
+        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
+      </nav>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  </header>
+
+  <main class="m-pp">
+    <div class="container">
+      <a class="m-volver" href="index.html" data-transition data-return-hash="#proyectos"><svg class="ic"><use href="#i-volver"/></svg>Todos los proyectos</a>
+      <div id="proyecto"><p class="m-cargando">Cargando proyecto…</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer m-pie">
+    <div class="container">
+      <img src="assets/img/logos/logo-negativo.png" alt="Activá">
+      <div>
+        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
+        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
+      </div>
+      <nav aria-label="Redes de Activá">
+        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/areas.js"></script>
+  <script>
+  (async function () {
+    const cont = document.getElementById('proyecto');
+    const id = new URLSearchParams(location.search).get('id');
+    let p = null;
+    try {
+      const lista = await fetch('assets/data/proyectos.json').then(r => r.json());
+      p = lista.find(x => x.id === id);
+    } catch (err) { console.error(err); }
+    if (!p) {
+      cont.innerHTML = '<p class="m-vacio">No encontramos ese proyecto.</p>';
+      return;
+    }
+    document.title = `${p.nombre} · Activá`;
+    const ed = (p.ediciones || []).slice().sort((a, b) => b.anio - a.anio);
+    cont.innerHTML = `
+      <div class="m-pp__cab">
+        <div class="m-aparece">
+          <div class="m-pp__sols">${solapasHTML(p.areas)}</div>
+          <h1>${escHTML(p.nombre)}</h1>
+          <span class="m-pp__anios">${escHTML(aniosTexto(p))}</span>
+          ${p.resumen ? `<p>${escHTML(p.resumen)}</p>` : ''}
+        </div>
+        ${p.portada ? `<div class="m-pp__foto m-aparece" style="--retraso:70ms"><img src="${escHTML(p.portada)}" alt=""></div>` : ''}
+      </div>
+      ${ed.length ? `<ol class="m-ed">${ed.map((e, i) => `
+        <li class="m-aparece" style="--retraso:${i * 70}ms">
+          <b>${e.anio}</b>
+          <div>
+            ${e.titulo ? `<h3>${escHTML(e.titulo)}</h3>` : ''}
+            ${e.texto ? `<p>${escHTML(e.texto)}</p>` : ''}
+            ${e.link ? `<a class="m-link" href="${escHTML(e.link)}" data-transition>Ver la página <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
+            ${e.ig ? `<a class="m-link" href="${escHTML(e.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
+          </div>
+        </li>`).join('')}</ol>` : ''}`;
+    activarAparece(cont);
+  })();
+  </script>
+</body>
+</html>

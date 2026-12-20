@@ -34,7 +34,9 @@ function setMenuState(open){
   if(hamburger){
     hamburger.classList.toggle('is-active', open);
     hamburger.setAttribute('aria-expanded', String(open));
-    hamburger.textContent = open ? '×' : '☰';
+    hamburger.innerHTML = open
+      ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+      : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   }
   navBackdrop?.classList.toggle('is-active', open);
@@ -174,7 +176,8 @@ makeCarousel('coverageCarousel2','coverageDots2');
 makeCarousel('coverageCarousel3','coverageDots3');
 
 // year
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 
 // --- Simple page fade transition ---

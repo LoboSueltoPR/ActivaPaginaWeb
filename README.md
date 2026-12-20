@@ -47,3 +47,20 @@ El sitio incluye accesos directos a:
 - Coberturas.
 
 > El botón **“Ver más”** del bloque Activá lleva a la sección “Quiénes somos”. Ajustá los enlaces según las páginas internas que tengas publicadas.
+
+## Sistema de diseño
+
+La referencia completa está en `docs/sistema-de-diseno.html`. Lo que hay que respetar en cualquier cambio:
+
+- Colores y medidas, solo con las variables de `assets/css/tokens.css`. La marca va en `assets/css/marca.css`, que se carga después de `styles.css`.
+- Títulos en League Spartan, texto en Roboto, ensayos y la frase "Mejor que decir, es hacer." en Roboto Slab.
+- Cada área tiene su color y su solapa (`.m-sol`). Los sellos de área están en `assets/img/sellos/`.
+- Nada de emojis: íconos SVG de línea.
+- Nada de textos de relleno: cada texto da un dato (fecha, lugar, nombre o cifra).
+- Revisar cada cambio a 375, 768, 1366×768 y 1440 px: nada se corta, tampoco al filtrar por área.
+
+## Contenido
+
+- Proyectos: `assets/data/proyectos.json`. El inicio y `proyecto.html?id=` se arman desde ahí.
+- Coberturas: `assets/data/coberturas.json`.
+- Ensayos: los del panel (Firebase) más los de Substack en `assets/data/ensayos-archivo.json`.
