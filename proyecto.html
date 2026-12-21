@@ -86,38 +86,52 @@
     }
     document.title = `${p.nombre} · Activá`;
     const ed = (p.ediciones || []).slice().sort((a, b) => b.anio - a.anio);
-    // todas las fotos del proyecto, para el visor: galería general + fotos de cada edición
-    const galeria = p.galeria || [];
-    const todas = galeria.slice();
-    ed.forEach(e => (e.fotos || []).forEach(f => todas.push(f)));
-    const idx = u => todas.indexOf(u);
+    // Orden del relato: la portada y el resumen presentan el proyecto; cada párrafo de la
+    // descripción va con un grupo de fotos de la galería; después cada año con sus propias
+    // fotos; lo que sobra de la galería cierra en una grilla pareja.
+    const galeria = (p.galeria || []).filter(f => f !== p.portada);
+    const todas = [];
+    const idx = u => { let k = todas.indexOf(u); if (k < 0) { todas.push(u); k = todas.length - 1; } return k; };
+    const desc = p.descripcion || [];
+    const porParrafo = desc.length ? Math.min(3, Math.floor(galeria.length / Math.max(desc.length, 1))) : 0;
+    const grupos = desc.map((_, k) => galeria.slice(k * porParrafo, (k + 1) * porParrafo));
+    const resto = galeria.slice(desc.length * porParrafo);
+    const mosaico = (fotos, extra = '') => fotos.length ? `<div class="m-mosaico m-mosaico--${Math.min(fotos.length, 4)} ${extra}">${fotos.slice(0, 4).map((f, k) => `<button type="button" class="m-revela" style="--retraso:${k * 90}ms" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy">${k === 3 && fotos.length > 4 ? `<span class="m-mosaico__mas">+${fotos.length - 4}</span>` : ''}</button>`).join('')}</div>` : '';
     const yt = v => `<div><div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${escHTML(v.id)}" title="${escHTML(v.titulo)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="m-video-titulo">${escHTML(v.titulo)}</p></div>`;
+    const datos = (p.datos || []).length ? `<div class="m-datos m-aparece">${p.datos.map(d => `<div><b>${escHTML(d.n)}</b><span>${escHTML(d.t)}</span></div>`).join('')}</div>` : '';
     cont.innerHTML = `
-      <div class="m-pp__cab">
-        <div class="m-aparece">
+      <header class="m-pjh">
+        <div class="m-pjh__texto m-aparece">
           <div class="m-pp__sols">${solapasHTML(p.areas)}</div>
           <h1>${escHTML(p.nombre)}</h1>
           <span class="m-pp__anios">${escHTML(aniosTexto(p))}</span>
           ${p.resumen ? `<p>${escHTML(p.resumen)}</p>` : ''}
         </div>
-        ${p.portada ? `<div class="m-pp__foto m-aparece" style="--retraso:70ms"><img src="${escHTML(p.portada)}" alt=""></div>` : ''}
-      </div>
-      ${(p.descripcion || []).length ? `<div class="m-pp__desc m-aparece">${p.descripcion.map(t => `<p>${escHTML(t)}</p>`).join('')}</div>` : ''}
-      ${(p.datos || []).length ? `<div class="m-datos m-aparece">${p.datos.map(d => `<div><b>${escHTML(d.n)}</b><span>${escHTML(d.t)}</span></div>`).join('')}</div>` : ''}
-      ${ed.length ? `<h2>${ed.length > 1 ? 'Año por año' : 'Qué hicimos'}</h2><ol class="m-ed">${ed.map((e, i) => `
-        <li class="m-aparece" style="--retraso:${i * 70}ms">
-          <b>${e.anio}</b>
-          <div>
-            ${e.titulo ? `<h3>${escHTML(e.titulo)}</h3>` : ''}
-            ${(e.textos || (e.texto ? [e.texto] : [])).map(t => `<p>${escHTML(t)}</p>`).join('')}
-            ${(e.fotos || []).length ? `<div class="m-ed__fotos">${e.fotos.map(f => `<button type="button" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
-            ${e.link ? `<a class="m-link" href="${escHTML(e.link)}" data-transition>Ver la página <svg class="ic"><use href="#i-flecha"/></svg></a> ` : ''}
-            ${e.ig ? `<a class="m-link" href="${escHTML(e.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}
+        ${p.portada ? `<button type="button" class="m-pjh__foto m-revela" data-i="${idx(p.portada)}" aria-label="Ver foto"><img src="${escHTML(p.portada)}" alt="" fetchpriority="high"></button>` : ''}
+      </header>
+      ${desc.length ? `<div class="m-relato">${desc.map((t, k) => `
+        <section class="m-relato__paso${grupos[k].length ? '' : ' m-relato__paso--solo'}">
+          <div class="m-relato__texto m-aparece"><p${k === 0 ? ' class="m-relato__lead"' : ''}>${escHTML(t)}</p>${k === 0 ? datos : ''}</div>
+          ${mosaico(grupos[k])}
+        </section>`).join('')}</div>` : datos}
+      ${ed.length ? `<h2 class="m-aparece">${ed.length > 1 ? 'Año por año' : 'Qué hicimos'}</h2><ol class="m-anios-pj">${ed.map(e => `
+        <li class="m-anio-pj${(e.fotos || []).length ? '' : ' m-anio-pj--solo'}">
+          <b class="m-anio-pj__n m-aparece">${e.anio}</b>
+          <div class="m-anio-pj__cuerpo">
+            <div class="m-aparece">
+              ${e.titulo ? `<h3>${escHTML(e.titulo)}</h3>` : ''}
+              ${(e.textos || (e.texto ? [e.texto] : [])).map(t => `<p>${escHTML(t)}</p>`).join('')}
+              <p class="m-anio-pj__links">${e.link ? `<a class="m-link" href="${escHTML(e.link)}" data-transition>Ver la página <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}${e.ig ? `<a class="m-link" href="${escHTML(e.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a>` : ''}</p>
+            </div>
+            ${mosaico(e.fotos || [])}
           </div>
         </li>`).join('')}</ol>` : ''}
-      ${(p.videos || []).length ? `<h2>Videos</h2><div class="m-videos m-aparece">${p.videos.map(yt).join('')}</div>` : ''}
-      ${galeria.length ? `<h2>Fotos</h2><div class="m-galeria">${galeria.map(f => `<button type="button" class="m-galeria__item m-aparece" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      ${(p.videos || []).length ? `<h2 class="m-aparece">Videos</h2><div class="m-videos m-aparece">${p.videos.map(yt).join('')}</div>` : ''}
+      ${resto.length ? `<h2 class="m-aparece">Más fotos</h2><div class="m-grilla-fotos">${resto.map((f, k) => `<button type="button" class="m-revela" style="--retraso:${(k % 4) * 70}ms" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      ${p.ig && !ed.length ? `<p style="margin-top:28px"><a class="m-link" href="${escHTML(p.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a></p>` : ''}
       ${p.pagina ? `<p style="margin-top:32px"><a class="m-link" href="${escHTML(p.pagina)}" data-transition>Ver la página anterior del proyecto <svg class="ic"><use href="#i-flecha"/></svg></a></p>` : ''}`;
+    // las ediciones que tienen más fotos de las que entran en el mosaico las suman al visor
+    ed.forEach(e => (e.fotos || []).slice(4).forEach(idx));
     if (todas.length) activarGaleria(cont, todas);
     activarAparece(cont);
   })();

@@ -342,3 +342,149 @@ html.js .m-aparece.is-in{opacity:1;transform:none}
 /* proyecto sin foto en buena calidad: bloque del color del área */
 .m-pj__foto--sin{background:var(--c);display:flex;align-items:flex-end;padding:20px}
 .m-pj__foto--sin span{font:800 clamp(26px,2.6vw,34px)/1 var(--font-display);color:#fff;letter-spacing:-.01em;max-width:12ch}
+
+/* ---------- página de proyecto: un relato, foto y texto juntos ---------- */
+.m-pjh{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end;margin:18px 0 clamp(40px,6vw,80px)}
+.m-pjh__texto h1{font-size:clamp(40px,6vw,76px);margin:16px 0 10px;letter-spacing:-.02em;line-height:.95}
+.m-pjh__texto p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin:16px 0 0;max-width:42ch}
+.m-pjh__foto{display:block;width:100%;padding:0;border:0;background:var(--mist);border-radius:var(--radius-l);overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
+.m-pjh__foto img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform 1.2s var(--ease)}
+.m-pjh__foto:hover img{transform:scale(1.03)}
+@media (max-width:820px){.m-pjh{grid-template-columns:1fr;align-items:start}.m-pjh__foto{order:-1}}
+
+.m-relato{display:grid;gap:clamp(40px,6vw,88px);margin-bottom:clamp(40px,6vw,80px)}
+.m-relato__paso{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.m-relato__paso:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.m-relato__paso:nth-child(even) .m-relato__texto{order:2}
+.m-relato__paso--solo{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
+.m-relato__texto p{font-size:18px;line-height:1.7;margin:0}
+.m-relato__texto .m-relato__lead{font:400 clamp(22px,2.3vw,30px)/1.4 var(--font-slab);color:var(--ink)}
+.m-relato__texto .m-datos{margin:28px 0 0}
+@media (max-width:820px){.m-relato__paso,.m-relato__paso:nth-child(even){grid-template-columns:1fr}.m-relato__paso:nth-child(even) .m-relato__texto{order:0}}
+
+/* mosaico: la primera foto manda, las demás acompañan; todas recortadas parejo */
+.m-mosaico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(80px,11vw,160px);gap:8px}
+.m-mosaico button{position:relative;display:block;padding:0;border:0;background:var(--mist);border-radius:var(--radius-s);overflow:hidden;cursor:zoom-in;grid-column:span 2}
+.m-mosaico img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .8s var(--ease)}
+.m-mosaico button:hover img{transform:scale(1.04)}
+.m-mosaico--1 button{grid-column:span 6;grid-row:span 3}
+.m-mosaico--2 button{grid-column:span 3;grid-row:span 3}
+.m-mosaico--3 button:first-child,.m-mosaico--4 button:first-child{grid-column:span 4;grid-row:span 2}
+.m-mosaico--3 button:not(:first-child){grid-column:span 2;grid-row:span 1}
+.m-mosaico--4 button:first-child{grid-row:span 3}
+.m-mosaico--4 button:not(:first-child){grid-column:span 2;grid-row:span 1}
+.m-mosaico__mas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,40,85,.62);color:#fff;font:800 28px/1 var(--font-display)}
+
+/* año por año: el año grande a la izquierda, texto y fotos del año a la derecha */
+.m-anios-pj{list-style:none;margin:0 0 clamp(40px,6vw,72px);padding:0}
+.m-anio-pj{display:grid;grid-template-columns:clamp(84px,11vw,150px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(24px,4vw,44px) 0;border-top:1px solid var(--line)}
+.m-anio-pj__n{font:800 clamp(40px,5.6vw,76px)/.9 var(--font-display);color:var(--activa-midnight);letter-spacing:-.03em;position:sticky;top:96px;align-self:start}
+.m-anio-pj__cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.m-anio-pj--solo .m-anio-pj__cuerpo{grid-template-columns:minmax(0,1fr);max-width:72ch}
+.m-anio-pj h3{font-size:clamp(20px,2vw,24px);margin:0 0 10px}
+.m-anio-pj p{margin:0 0 10px;line-height:1.6}
+.m-anio-pj__links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.m-anio-pj__links:empty{display:none}
+.m-anio-pj .m-mosaico{grid-auto-rows:clamp(64px,7vw,110px)}
+@media (max-width:980px){.m-anio-pj__cuerpo{grid-template-columns:1fr}}
+@media (max-width:560px){.m-anio-pj{grid-template-columns:1fr;gap:8px}.m-anio-pj__n{position:static}}
+
+/* lo que sobra de la galería: grilla pareja, no desperdigada */
+.m-grilla-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.m-grilla-fotos button{display:block;padding:0;border:0;aspect-ratio:4/3;border-radius:var(--radius-s);overflow:hidden;background:var(--mist);cursor:zoom-in}
+.m-grilla-fotos img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .6s var(--ease)}
+.m-grilla-fotos button:hover img{transform:scale(1.04)}
+
+/* fotos que se descubren al aparecer: una cortina que sube */
+html.js .m-revela{clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease);transition-delay:var(--retraso,0ms)}
+html.js .m-revela img{transform:scale(1.12);transition:transform 1.4s var(--ease);transition-delay:var(--retraso,0ms)}
+html.js .m-revela.is-in{clip-path:inset(0 0 0 0)}
+html.js .m-revela.is-in img{transform:none}
+html.js .m-revela.is-in:hover img{transform:scale(1.04);transition-delay:0ms;transition-duration:.8s}
+@media (prefers-reduced-motion:reduce){html.js .m-revela{clip-path:none}html.js .m-revela img{transform:none}}
+
+/* ---------- Conocé Activá, segunda vuelta: relato sin encabezado ---------- */
+.m-flota{position:absolute;top:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--activa-midnight);color:#fff;border-radius:var(--radius-s);text-decoration:none;font:500 15px var(--font-text);animation:m-sube var(--dur-entrada) var(--ease) .3s both}
+.m-flota--logo{left:16px;padding:8px 14px}
+.m-flota--logo img{height:30px;width:auto;border-radius:0}
+.m-flota--volver{right:16px}
+.m-flota--volver .ic{width:18px;height:18px;transition:transform .25s var(--ease)}
+.m-flota--volver:hover .ic{transform:translateX(-3px)}
+.m-qs-hero{position:relative;background:var(--activa-midnight);overflow:hidden}
+.m-qs-hero img{display:block;width:100%;height:min(88vh,980px);min-height:420px;object-fit:cover;object-position:50% 45%}
+.m-qs-hero__pie{position:absolute;left:0;bottom:0;background:var(--activa-midnight);padding:20px clamp(18px,4vw,44px) 22px}
+.m-qs-hero__pie .m-motto span{animation:m-sube var(--dur-entrada) var(--ease) .45s both}
+.m-qs-hero__pie .m-motto b{animation:m-sube var(--dur-entrada) var(--ease) .6s both}
+/* el manifiesto se enciende palabra por palabra al bajar */
+.m-manif-sec{padding:clamp(72px,12vw,160px) 0}
+.m-manif{margin:0;max-width:24ch;font:400 clamp(28px,4.2vw,58px)/1.22 var(--font-slab);color:var(--activa-midnight);letter-spacing:-.01em}
+.m-manif--chico{max-width:none;font-size:clamp(21px,2.2vw,28px);line-height:1.4}
+@supports (animation-timeline:view()){
+  .m-manif span{opacity:.16;animation:m-luz linear both;animation-timeline:view();animation-range:entry 90% cover 42%}
+}
+@keyframes m-luz{to{opacity:1}}
+/* franja de foto sin texto, con un leve desplazamiento al bajar */
+.m-franja{height:clamp(220px,38vw,520px);overflow:hidden;background:var(--activa-midnight)}
+.m-franja img{width:100%;height:100%;object-fit:cover;border-radius:0}
+@supports (animation-timeline:view()){
+  .m-franja img,.m-dest__foto img{animation:m-paralaje linear both;animation-timeline:view()}
+}
+@keyframes m-paralaje{from{transform:translateY(-6%) scale(1.14)}to{transform:translateY(6%) scale(1.14)}}
+.m-qs-area h3{margin-top:18px}
+
+/* mapa de los barrios */
+.m-mapa-sec{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.m-mapa-sec h2{font-size:clamp(30px,4vw,46px);margin:0 0 10px}
+.m-mapa-sec__bajada{color:var(--soft);margin:0 0 22px}
+.m-barrios{list-style:none;margin:0;padding:0;counter-reset:b}
+.m-barrios li{counter-increment:b;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;transition:background .2s var(--ease)}
+.m-barrios li::before{content:counter(b);grid-row:span 2;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--activa-midnight);color:#fff;font:700 16px/1 var(--font-display);transition:background .2s var(--ease),transform .25s var(--ease)}
+.m-barrios b{font:700 21px/1.15 var(--font-display)}
+.m-barrios span{color:var(--soft);font-size:15px}
+.m-barrios li.is-on::before{background:var(--activa-electric);transform:scale(1.1)}
+.m-mapa{position:relative;margin:0;border-radius:var(--radius-l);overflow:hidden;background:#EEF4FB;aspect-ratio:2200/1770}
+.m-mapa img{display:block;width:100%;height:100%;border-radius:0}
+.m-mapa figcaption{position:absolute;right:8px;bottom:6px;font-size:11px;color:var(--soft)}
+.m-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.m-pin i{display:block;width:22px;height:22px;background:var(--activa-midnight);border:3px solid #fff;transform:rotate(45deg) scale(0);transition:transform .6s var(--ease) calc(var(--d,0ms) + 500ms),background .2s var(--ease)}
+.m-pin em{position:absolute;top:calc(100% + 6px);white-space:nowrap;font:700 14px/1 var(--font-display);font-style:normal;color:var(--activa-midnight);background:#fff;padding:6px 8px 4px;opacity:0;transform:translateY(-6px);transition:opacity .5s var(--ease) calc(var(--d,0ms) + 800ms),transform .5s var(--ease) calc(var(--d,0ms) + 800ms),background .2s,color .2s}
+.m-pin--arriba em{top:auto;bottom:calc(100% + 6px)}
+.m-mapa.is-in .m-pin i{transform:rotate(45deg) scale(1)}
+.m-mapa.is-in .m-pin em{opacity:1;transform:none}
+.m-pin--centro i{width:12px;height:12px;border-width:2px;background:var(--soft)}
+.m-pin--centro em{font:500 12px/1 var(--font-text);color:var(--soft);background:none}
+.m-pin.is-on i{background:var(--activa-electric);transform:rotate(45deg) scale(1.3);transition-delay:0ms}
+.m-pin.is-on em{background:var(--activa-midnight);color:#fff;transition-delay:0ms}
+@media (max-width:860px){.m-mapa-sec{grid-template-columns:1fr}.m-pin em{font-size:12px;padding:4px 6px 3px}}
+
+/* pilares: tipografía y número, sin íconos ni tarjetas */
+.m-pilares-sec{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.m-pilares-sec h2{font-size:clamp(40px,5.4vw,72px);position:sticky;top:40px}
+.m-pilares{list-style:none;margin:0;padding:0}
+.m-pilares li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;padding:26px 0;border-top:1px solid #ffffff33}
+.m-pilar__n{grid-row:span 2;font:800 28px/1 var(--font-display);color:var(--activa-electric)}
+.m-pilares h3{margin:0 0 8px;color:#fff;font-size:clamp(24px,2.6vw,34px)}
+.m-pilares p{margin:0;color:#cfe3ff;font-size:17px;line-height:1.6;max-width:62ch}
+@media (max-width:820px){.m-pilares-sec{grid-template-columns:1fr}.m-pilares-sec h2{position:static}.m-pilares li{grid-template-columns:44px minmax(0,1fr)}}
+
+/* organigrama chico, al lado del texto */
+.m-org{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,56px);align-items:center}
+.m-org h2{font-size:clamp(30px,4vw,46px);margin:0 0 14px}
+.m-org p{font-size:17px;line-height:1.6;max-width:52ch}
+.m-org__img{width:100%;height:auto;border-radius:0}
+@media (max-width:820px){.m-org{grid-template-columns:1fr}.m-org__img{max-width:360px}}
+
+/* ---------- motion en todo el sitio ---------- */
+/* títulos de sección: suben desde una máscara */
+html.js .m-sec__cab.m-aparece h2,html.js h2.m-aparece{clip-path:inset(0 0 100% 0);transform:translateY(.4em);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+html.js .m-sec__cab.m-aparece.is-in h2,html.js h2.m-aparece.is-in{clip-path:inset(0 0 -10% 0);transform:none}
+/* las fotos de tarjetas se descubren cuando entra la tarjeta */
+html.js .m-pj.m-aparece .m-pj__foto,html.js .m-cobs .m-cb img{clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease) calc(var(--retraso,0ms) + 80ms)}
+html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-path:inset(0 0 0 0)}
+/* el encabezado se esconde al bajar y vuelve al subir */
+.site-header{transition:transform .35s var(--ease)}
+.site-header.is-oculto{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){
+  .m-manif span{opacity:1!important}
+  html.js .m-sec__cab.m-aparece h2,html.js h2.m-aparece,html.js .m-pj.m-aparece .m-pj__foto,html.js .m-cobs .m-cb img{clip-path:none;transform:none}
+}

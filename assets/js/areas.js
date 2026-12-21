@@ -32,15 +32,14 @@ function partesFecha(iso) {
 
 // Hace entrar los bloques al aparecer en pantalla. Sin JS, o si algo falla, se ven igual.
 function activarAparece(root = document) {
-  const els = [...root.querySelectorAll('.m-aparece:not(.is-in)')];
+  const els = [...root.querySelectorAll('.m-aparece:not(.is-in), .m-revela:not(.is-in)')];
   if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach(e => io.observe(e));
-  setTimeout(() => els.forEach(e => e.classList.add('is-in')), 2500);
 }
-window.addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.m-aparece').forEach(el => el.classList.add('is-in')); });
+window.addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.m-aparece, .m-revela').forEach(el => el.classList.add('is-in')); });
 
 // Coberturas agrupadas por año, de la más nueva a la más vieja. pre: prefijo de ruta ('' o '../').
 function coberturasPorAnio(lista, pre, volver) {

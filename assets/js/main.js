@@ -226,3 +226,20 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
     exit(href);
   });
 })();
+
+// El encabezado se esconde al bajar y aparece al subir: deja ver el relato.
+(function(){
+  const header = document.querySelector('.site-header');
+  if(!header) return;
+  let ultimo = window.scrollY, pedido = false;
+  window.addEventListener('scroll', () => {
+    if(pedido) return;
+    pedido = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const abierto = document.body.classList.contains('menu-open');
+      header.classList.toggle('is-oculto', !abierto && y > ultimo && y > 160);
+      ultimo = y; pedido = false;
+    });
+  }, { passive: true });
+})();

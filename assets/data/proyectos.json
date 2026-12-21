@@ -21,6 +21,7 @@
    }
   ],
   "galeria": [
+   "assets/img/destacados/de-regreso-al-indio.jpg",
    "assets/img/proyectos/festivales-homenaje/indio/01.jpg",
    "assets/img/proyectos/festivales-homenaje/indio/02.jpg",
    "assets/img/proyectos/festivales-homenaje/indio/03.jpg",
@@ -422,7 +423,7 @@
   "areas": [
    "cultura"
   ],
-  "desde": 2025,
+  "desde": 2023,
   "hasta": 2025,
   "resumen": "Un festival que celebra el hip hop autóctono de Bahía Blanca.",
   "portada": "assets/img/proyectos/word/portada.jpg",
@@ -446,6 +447,15 @@
      "La segunda edición estaba anunciada para el 1 de diciembre de 2024 en la Plaza del Sol y se hizo el 22 de febrero, bajo techo en el Espacio Cultural Motor Colectivo, con catering de Babilonia. Acompañó Marcelo Feliú."
     ],
     "ig": "https://www.instagram.com/p/DGlpOJ8Jtjv/"
+   },
+   {
+    "anio": 2023,
+    "titulo": "Word I · 27 de octubre · Aula Magna de la UNS",
+    "textos": [
+     "Primera edición, con entrada libre: Natanael Báez, Cronopio, Illuztres, Kawe J, Ziva, Serafín, LilWenDD, Ojo x Ojo y Slow.",
+     "Con la entrada se juntaron alimentos para tres merenderos del Noroeste: Juntos por los más Necesitados, Casa Maranathá y Ayudando a Puro Corazón."
+    ],
+    "ig": "https://www.instagram.com/p/Cy41Es7M2XH/"
    }
   ],
   "galeria": [
@@ -460,7 +470,8 @@
    "assets/img/proyectos/word/09.jpg",
    "assets/img/proyectos/word/10.jpg"
   ],
-  "orden": 7
+  "orden": 7,
+  "ig_cuenta": "https://www.instagram.com/wordfestivalbb/"
  },
  {
   "id": "activa-videoclips",

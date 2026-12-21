@@ -24,110 +24,77 @@
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
   </svg>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" data-transition>
-        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
-      </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
-      <nav class="main-nav" id="mainNav">
-        <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
-        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
-        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="coberturas/index.html" data-transition>Coberturas</a>
-      </nav>
-    </div>
-    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
-  </header>
+  <a class="m-flota m-flota--logo" href="index.html" data-transition aria-label="Ir al inicio"><img src="assets/img/logos/logo-negativo.png" alt="Activá"></a>
+  <a class="m-flota m-flota--volver" href="index.html" data-transition data-return-hash="#quienes"><svg class="ic"><use href="#i-volver"/></svg>Volver al inicio</a>
 
   <main>
-    <section class="m-qs-hero">
+    <section class="m-qs-hero" aria-label="Activá Juventudes">
       <img src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes en una foto grupal" fetchpriority="high">
-    </section>
-
-    <section class="m-sec">
-      <div class="container m-qs-intro">
-        <div class="m-aparece">
-          <span class="m-sol" style="--c:var(--activa-midnight)">Activá · Juventudes y militancia</span>
-          <h1>Conocé Activá</h1>
-          <p class="m-motto-azul">Mejor que decir, <b>es hacer.</b></p>
-        </div>
-        <div class="m-aparece" style="--retraso:70ms">
-          <p>Activá – juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia, en sus demandas originales y en la refundación de una política al servicio de las personas.</p>
-          <p>Transformamos desde la acción, en diálogo constante con los barrios y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.</p>
-          <p>Nos organizamos en seis áreas, cada una con sus proyectos, y nos encontramos todos los meses en una reunión general.</p>
-        </div>
+      <div class="m-qs-hero__pie">
+        <h1 class="m-motto"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
       </div>
     </section>
 
-    <section class="m-sec m-sec--niebla" aria-labelledby="recorrido-titulo">
+    <section class="m-sec m-manif-sec">
       <div class="container">
-        <div class="m-sec__cab m-aparece"><div><h2 id="recorrido-titulo">Nuestro recorrido</h2></div></div>
-        <ol class="m-qs-linea">
-          <li class="m-aparece"><b>2020–2023</b><p>Campaña solidaria en la pandemia, con 200 bolsones. Primera Mesa de Mujeres, en agosto de 2022. Voluntariado tras el temporal de diciembre de 2023 y primer Foro de Debate Joven.</p></li>
-          <li class="m-aparece" style="--retraso:70ms"><b>2024</b><p>El 6 de abril, presentación oficial de Activá Juventudes. Cinco áreas de trabajo y los primeros territoriales. El 21 de diciembre cerramos el año con más de 50 personas.</p></li>
-          <li class="m-aparece" style="--retraso:140ms"><b>2025</b><p>Se suma el área de Salud y Deporte. Voluntariado tras el temporal del 7 de marzo. El 5 de octubre votamos por unanimidad el estatuto organizacional, en Escalada 30.</p></li>
-          <li class="m-aparece" style="--retraso:210ms"><b>2026</b><p>Coordinación general votada según el estatuto: Rocío Pellegrino y Valentino Klun. Abrimos un territorial en Norte e hicimos De Regreso al Indio, la actividad más grande del año.</p></li>
-        </ol>
+        <p class="m-manif"><span>Activá</span> <span>–</span> <span>juventudes</span> <span>y</span> <span>militancia</span> <span>busca</span> <span>ser</span> <span>una</span> <span>prueba</span> <span>de</span> <span>que</span> <span>la</span> <span>juventud</span> <span>aún</span> <span>cree</span> <span>en</span> <span>su</span> <span>propia</span> <span>agencia,</span> <span>en</span> <span>sus</span> <span>demandas</span> <span>originales</span> <span>y</span> <span>en</span> <span>la</span> <span>refundación</span> <span>de</span> <span>una</span> <span>política</span> <span>al</span> <span>servicio</span> <span>de</span> <span>las</span> <span>personas,</span> <span>transformando</span> <span>desde</span> <span>la</span> <span>acción</span> <span>y</span> <span>con</span> <span>dos</span> <span>direcciones</span> <span>claras:</span> <span>desde</span> <span>atrás</span> <span>hacia</span> <span>adelante,</span> <span>y</span> <span>desde</span> <span>abajo</span> <span>hacia</span> <span>arriba.</span></p>
       </div>
     </section>
 
-    <section class="m-sec" aria-labelledby="areas-titulo">
+    <section class="m-sec m-sec--niebla" aria-labelledby="areas-titulo">
       <div class="container">
-        <div class="m-sec__cab m-aparece"><div><h2 id="areas-titulo">Seis áreas</h2></div></div>
+        <div class="m-sec__cab m-aparece"><div><h2 id="areas-titulo">Seis áreas, un mismo equipo</h2><p>Cada área planifica sus proyectos y comparte recursos con las demás. Todos los meses nos encontramos en una reunión general.</p></div></div>
         <div class="m-qs-areas" id="qs-areas"></div>
       </div>
     </section>
 
-    <section class="m-sec m-sec--azul" aria-labelledby="barrios-titulo">
-      <div class="container">
-        <div class="m-sec__cab m-aparece"><div><h2 id="barrios-titulo">Dónde trabajamos</h2><p>Equipos territoriales con una presencia sostenida en cuatro barrios de Bahía Blanca.</p></div></div>
-        <ul class="m-qs-barrios">
-          <li class="m-aparece"><b>9 de Noviembre</b><span>Merendero Sembrando Sonrisas, desde 2024</span></li>
-          <li class="m-aparece" style="--retraso:70ms"><b>Villa Talleres</b><span>Merendero El Meren y el Centro Comunitario y PEC Talleres</span></li>
-          <li class="m-aparece" style="--retraso:140ms"><b>Tierras Argentinas</b><span>Sociedad de Fomento y Oratorio Tierras de Don Bosco, desde 2024</span></li>
-          <li class="m-aparece" style="--retraso:210ms"><b>Norte</b><span>Merendero Darnos una Mano, desde 2026</span></li>
-        </ul>
+    <div class="m-franja" aria-hidden="true"><img src="assets/img/destacados/4ta-marcha.jpg" alt="" loading="lazy"></div>
+
+    <section class="m-sec" aria-labelledby="barrios-titulo">
+      <div class="container m-mapa-sec">
+        <div class="m-aparece">
+          <h2 id="barrios-titulo">Dónde trabajamos</h2>
+          <p class="m-mapa-sec__bajada">Equipos territoriales con presencia sostenida en cuatro barrios de Bahía Blanca.</p>
+          <ol class="m-barrios" id="barrios">
+            <li data-b="9-de-noviembre"><b>9 de Noviembre</b><span>Merendero Sembrando Sonrisas, desde 2024</span></li>
+            <li data-b="villa-talleres"><b>Villa Talleres</b><span>Merendero El Meren y Centro Comunitario y PEC Talleres</span></li>
+            <li data-b="tierras-argentinas"><b>Tierras Argentinas</b><span>Centro Comunitario Tierras de Don Bosco, desde 2024</span></li>
+            <li data-b="norte"><b>Norte</b><span>Merendero Darnos una Mano y la Feria de la Plaza de Villa Irupé, desde 2026</span></li>
+          </ol>
+        </div>
+        <figure class="m-mapa m-revela" id="mapa">
+          <img src="assets/img/mapa-bahia.png" alt="Mapa de Bahía Blanca con los cuatro barrios donde trabaja Activá" loading="lazy" width="2200" height="1770">
+          <span class="m-pin m-pin--centro" style="--x:59.2%;--y:40.4%"><i></i><em>Centro</em></span>
+          <span class="m-pin" data-b="9-de-noviembre" style="--x:81.3%;--y:37.7%;--d:0ms"><i></i><em>9 de Noviembre</em></span>
+          <span class="m-pin" data-b="villa-talleres" style="--x:71.6%;--y:76.8%;--d:120ms"><i></i><em>Villa Talleres</em></span>
+          <span class="m-pin" data-b="tierras-argentinas" style="--x:22.5%;--y:26.6%;--d:240ms"><i></i><em>Tierras Argentinas</em></span>
+          <span class="m-pin m-pin--arriba" data-b="norte" style="--x:35.5%;--y:21.6%;--d:360ms"><i></i><em>Norte</em></span>
+          <figcaption>Mapa: © colaboradores de OpenStreetMap</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="m-sec" id="pilares" aria-labelledby="pilares-titulo">
-      <div class="container">
-        <div class="m-sec__cab m-aparece"><div><h2 id="pilares-titulo">Pilares</h2></div></div>
-        <ul class="pillars">
-          <li>
-            <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>
-            <h3>Construcción colectiva</h3>
-            <p>En presente y con los pies en la realidad que habitamos. En relación y constante contacto con otros —nosotros y todos los actores de los espacios en los que nos movemos—, quienes nos comparten y nos hacen parte de sus experiencias para nutrir y adecuar nuevos proyectos</p>
-          </li>
-          <li>
-            <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
-            <h3>Escucha activa</h3>
-            <p>El cuidado de la palabra para abordar los problemas respetuosamente y con seriedad profesional. Sin escucha, la construcción se reduce a una imposición arbitraria. Creemos en ponderar el valor de las voces de las personas y su conocimiento acerca de la realidad</p>
-          </li>
-          <li>
-            <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-            <h3>Formación</h3>
-            <p>El abordaje de la realidad que queremos transformar debe estar sustentado por las herramientas propias de un equipo de trabajo que se constituye desde un enfoque integral de las personas, con el objetivo de poder proporcionar respuestas concretas</p>
-          </li>
-          <li>
-            <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
-            <h3>La política como herramienta</h3>
-            <p>Como un medio para alcanzar el bienestar social y los consensos necesarios para la vida en comunidad. Nunca debe confundirse con su verdadero fin, las personas, a cuyo servicio siempre debe supeditarse</p>
-          </li>
-          <li>
-            <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5 3 3 0 0 0 5 3zM13 4a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1-1 5 3 3 0 0 1-5 3zM12 4v16"/></svg></span>
-            <h3>Pensamiento crítico</h3>
-            <p>Frente a la pasividad de los fanatismos y la fe ciega, proponemos un rol activo de la racionalidad, la concepción crítica como una herramienta para construir</p>
-          </li>
-        </ul>
+    <section class="m-sec m-sec--azul" aria-labelledby="pilares-titulo">
+      <div class="container m-pilares-sec">
+        <h2 id="pilares-titulo" class="m-aparece">Pilares</h2>
+        <ol class="m-pilares">
+          <li class="m-aparece" style="--retraso:0ms"><span class="m-pilar__n">01</span><h3>Construcción colectiva</h3><p>En presente y con los pies en la realidad que habitamos. En relación y constante contacto con otros —nosotros y todos los actores de los espacios en los que nos movemos—, quienes nos comparten y nos hacen parte de sus experiencias para nutrir y adecuar nuevos proyectos.</p></li>
+          <li class="m-aparece" style="--retraso:70ms"><span class="m-pilar__n">02</span><h3>Escucha activa</h3><p>El cuidado de la palabra para abordar los problemas respetuosamente y con seriedad profesional. Sin escucha, la construcción se reduce a una imposición arbitraria. Creemos en ponderar el valor de las voces de las personas y su conocimiento acerca de la realidad.</p></li>
+          <li class="m-aparece" style="--retraso:0ms"><span class="m-pilar__n">03</span><h3>Formación</h3><p>El abordaje de la realidad que queremos transformar debe estar sustentado por las herramientas propias de un equipo de trabajo que se constituye desde un enfoque integral de las personas, con el objetivo de poder proporcionar respuestas concretas.</p></li>
+          <li class="m-aparece" style="--retraso:70ms"><span class="m-pilar__n">04</span><h3>La política como herramienta</h3><p>Como un medio para alcanzar el bienestar social y los consensos necesarios para la vida en comunidad. Nunca debe confundirse con su verdadero fin, las personas, a cuyo servicio siempre debe supeditarse.</p></li>
+          <li class="m-aparece" style="--retraso:0ms"><span class="m-pilar__n">05</span><h3>Pensamiento crítico</h3><p>Frente a la pasividad de los fanatismos y la fe ciega, proponemos un rol activo de la racionalidad, la concepción crítica como una herramienta para construir.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="m-sec m-sec--niebla" aria-labelledby="organigrama-titulo">
-      <div class="container">
-        <div class="m-sec__cab m-aparece"><div><h2 id="organigrama-titulo">Cómo nos organizamos</h2><p>Coordinación general compartida, reuniones generales, de referentes y por áreas, y votación para que cada voz tenga el mismo peso.</p></div></div>
-        <img class="m-qs-organigrama m-aparece" src="assets/img/activa/organigrama.png" alt="Organigrama de Activá Juventudes" loading="lazy">
+    <section class="m-sec" aria-labelledby="organigrama-titulo">
+      <div class="container m-org">
+        <div class="m-aparece">
+          <h2 id="organigrama-titulo">Cómo nos organizamos</h2>
+          <p>Una coordinación general compartida, votada según el estatuto que aprobamos por unanimidad el 5 de octubre de 2025.</p>
+          <p>Reuniones generales, de referentes y por área, con mecanismos de votación para que cada voz tenga el mismo peso.</p>
+        </div>
+        <img class="m-org__img m-aparece" style="--retraso:70ms" src="assets/img/activa/organigrama.png" alt="Organigrama de Activá Juventudes" loading="lazy">
       </div>
     </section>
   </main>
@@ -166,13 +133,20 @@
       const pj = lista.filter(p => (p.areas || []).includes(k));
       const extra = k === 'comunicacion' ? `<li><a href="coberturas/index.html" data-transition>Coberturas</a></li>` : '';
       return `<article class="m-qs-area m-aparece" style="--c:${a.color};--retraso:${(i % 3) * 70}ms">
-        <span class="m-sol" style="--c:${a.color}">${escHTML(a.corto)}</span>
         <h3>${escHTML(a.nombre)}</h3>
         <p>${escHTML(que[k])}</p>
         <ul>${pj.map(p => `<li><a href="proyecto.html?id=${encodeURIComponent(p.id)}" data-transition>${escHTML(p.nombre)}</a></li>`).join('')}${extra}</ul>
       </article>`;
     }).join('');
     activarAparece(document);
+    // tocar un barrio en la lista lo marca en el mapa
+    const mapa = document.getElementById('mapa');
+    document.querySelectorAll('#barrios li').forEach(li => {
+      const marcar = on => { const pin = mapa.querySelector(`.m-pin[data-b="${li.dataset.b}"]`); if (pin) pin.classList.toggle('is-on', on); li.classList.toggle('is-on', on); };
+      li.addEventListener('mouseenter', () => marcar(true));
+      li.addEventListener('mouseleave', () => marcar(false));
+      li.addEventListener('click', () => { document.querySelectorAll('#barrios li.is-on').forEach(o => o !== li && o.dispatchEvent(new Event('mouseleave'))); marcar(!li.classList.contains('is-on')); });
+    });
   })();
   </script>
 </body>
