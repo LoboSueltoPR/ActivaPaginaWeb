@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activá · Quiénes somos</title>
+  <title>Conocé Activá · Juventudes y militancia</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
@@ -13,14 +14,24 @@
   <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  </svg>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand page-link" data-transition data-return-hash="#bienvenida" href="index.html">
-        <img src="assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
+      <a class="brand" href="index.html" data-transition>
+        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
       </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
       <nav class="main-nav" id="mainNav">
-        <a href="quienes-somos.html" data-transition>Quiénes somos</a>
+        <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
         <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
         <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
         <a href="coberturas/index.html" data-transition>Coberturas</a>
@@ -30,37 +41,59 @@
   </header>
 
   <main>
-    <section class="intro" id="quienes">
-      <div class="container intro-grid">
-        <div class="intro-photo intro-photo--team">
-          <img src="assets/img/activa/grupo.jpg" alt="Foto grupal de Activá">
+    <section class="m-qs-hero">
+      <img src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes en una foto grupal" fetchpriority="high">
+    </section>
+
+    <section class="m-sec">
+      <div class="container m-qs-intro">
+        <div class="m-aparece">
+          <span class="m-sol" style="--c:var(--activa-midnight)">Activá · Juventudes y militancia</span>
+          <h1>Conocé Activá</h1>
+          <p class="m-motto-azul">Mejor que decir, <b>es hacer.</b></p>
         </div>
-        <div class="intro-text">
-          <h3>Nuestra comunidad</h3>
-          <p>Activá - juventudes y militancia nace para demostrar que la juventud todavía cree en su propia agencia y en la refundación de la política al servicio de las personas.</p>
-          <p>Transformamos desde la acción, en diálogo constante con los territorios y con un horizonte colectivo que va desde atrás hacia adelante y desde abajo hacia arriba.</p>
+        <div class="m-aparece" style="--retraso:70ms">
+          <p>Activá – juventudes y militancia busca ser una prueba de que la juventud aún cree en su propia agencia, en sus demandas originales y en la refundación de una política al servicio de las personas.</p>
+          <p>Transformamos desde la acción, en diálogo constante con los barrios y con dos direcciones claras: desde atrás hacia adelante, y desde abajo hacia arriba.</p>
+          <p>Nos organizamos en seis áreas, cada una con sus proyectos, y nos encontramos todos los meses en una reunión general.</p>
         </div>
       </div>
     </section>
 
-    <section id="organigrama" class="section muted">
+    <section class="m-sec m-sec--niebla" aria-labelledby="recorrido-titulo">
       <div class="container">
-        <img class="wide organigrama-img" src="assets/img/activa/organigrama.png" alt="Organigrama">
+        <div class="m-sec__cab m-aparece"><div><h2 id="recorrido-titulo">Nuestro recorrido</h2></div></div>
+        <ol class="m-qs-linea">
+          <li class="m-aparece"><b>2020–2023</b><p>Campaña solidaria en la pandemia, con 200 bolsones. Primera Mesa de Mujeres, en agosto de 2022. Voluntariado tras el temporal de diciembre de 2023 y primer Foro de Debate Joven.</p></li>
+          <li class="m-aparece" style="--retraso:70ms"><b>2024</b><p>El 6 de abril, presentación oficial de Activá Juventudes. Cinco áreas de trabajo y los primeros territoriales. El 21 de diciembre cerramos el año con más de 50 personas.</p></li>
+          <li class="m-aparece" style="--retraso:140ms"><b>2025</b><p>Se suma el área de Salud y Deporte. Voluntariado tras el temporal del 7 de marzo. El 5 de octubre votamos por unanimidad el estatuto organizacional, en Escalada 30.</p></li>
+          <li class="m-aparece" style="--retraso:210ms"><b>2026</b><p>Coordinación general votada según el estatuto: Rocío Pellegrino y Valentino Klun. Abrimos un territorial en Norte y hicimos De Regreso al Indio, la actividad más grande del año.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section id="historia" class="section">
+    <section class="m-sec" aria-labelledby="areas-titulo">
       <div class="container">
-        <h2>Historia</h2>
-        <p>Activá nació con la convicción de que las juventudes pueden y deben conducir los procesos de transformación de sus territorios. El dia 5 de octubre de 2025 se voto por el Estatuto Organizacional, cuando las y los miembros aprobaron por unanimidad en la asamblea realizada en Escalada 30, Bahía Blanca.</p>
-        <p>Ese estatuto marcó un hito: fijó una coordinación general compartida, garantizó reuniones periódicas —generales, de referentes y por áreas— y estableció mecanismos claros de votación para que cada voz tenga el mismo peso. Desde entonces, el compromiso con la participación activa y la transparencia guía todas nuestras decisiones.</p>
-        <p>Hoy la organización se estructura en áreas que abarcan territorio, educación, género y diversidad, cultura, salud y deporte, y comunicación. Cada una planifica sus proyectos con autonomía, comparte recursos y convoca a equipos de co-gestión cuando los desafíos lo requieren. Así, crecemos manteniendo viva nuestra identidad colectiva y la capacidad de adaptarnos a los cambios.</p>
+        <div class="m-sec__cab m-aparece"><div><h2 id="areas-titulo">Seis áreas</h2></div></div>
+        <div class="m-qs-areas" id="qs-areas"></div>
       </div>
     </section>
 
-    <section id="pilares" class="section muted">
+    <section class="m-sec m-sec--azul" aria-labelledby="barrios-titulo">
       <div class="container">
-        <h2>Pilares fundamentales</h2>
+        <div class="m-sec__cab m-aparece"><div><h2 id="barrios-titulo">Dónde trabajamos</h2><p>Equipos territoriales con una presencia sostenida en cuatro barrios de Bahía Blanca.</p></div></div>
+        <ul class="m-qs-barrios">
+          <li class="m-aparece"><b>9 de Noviembre</b><span>Merendero Sembrando Sonrisas, desde 2024</span></li>
+          <li class="m-aparece" style="--retraso:70ms"><b>Villa Talleres</b><span>Merendero El Meren y el Centro Comunitario y PEC Talleres</span></li>
+          <li class="m-aparece" style="--retraso:140ms"><b>Tierras Argentinas</b><span>Sociedad de Fomento y Oratorio Tierras de Don Bosco, desde 2024</span></li>
+          <li class="m-aparece" style="--retraso:210ms"><b>Norte</b><span>Merendero Darnos una Mano, desde 2026</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="m-sec" id="pilares" aria-labelledby="pilares-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece"><div><h2 id="pilares-titulo">Pilares</h2></div></div>
         <ul class="pillars">
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/></svg></span>
@@ -80,7 +113,7 @@
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
             <h3>La política como herramienta</h3>
-            <p>Como un medio para alcanzar el bienestar social y los consensos necesarios para la vida en comunidad. Nunca debe confundirse con su verdadera fin, las personas, a cuyo servicio siempre debe supeditarse</p>
+            <p>Como un medio para alcanzar el bienestar social y los consensos necesarios para la vida en comunidad. Nunca debe confundirse con su verdadero fin, las personas, a cuyo servicio siempre debe supeditarse</p>
           </li>
           <li>
             <span class="pillar-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5 3 3 0 0 0 5 3zM13 4a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1-1 5 3 3 0 0 1-5 3zM12 4v16"/></svg></span>
@@ -91,19 +124,56 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="m-sec m-sec--niebla" aria-labelledby="organigrama-titulo">
       <div class="container">
-        <a class="btn page-link" data-transition data-return-hash="#quienes" href="index.html#quienes">Volver al inicio</a>
+        <div class="m-sec__cab m-aparece"><div><h2 id="organigrama-titulo">Cómo nos organizamos</h2><p>Coordinación general compartida, reuniones generales, de referentes y por áreas, y votación para que cada voz tenga el mismo peso.</p></div></div>
+        <img class="m-qs-organigrama m-aparece" src="assets/img/activa/organigrama.png" alt="Organigrama de Activá Juventudes" loading="lazy">
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer m-pie">
     <div class="container">
-      <small>© <span id="year"></span> Activá. Todos los derechos reservados.</small>
+      <img src="assets/img/logos/logo-negativo.png" alt="Activá">
+      <div>
+        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
+        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
+      </div>
+      <nav aria-label="Redes de Activá">
+        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+      </nav>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/areas.js"></script>
+  <script>
+  (async function () {
+    const que = {
+      educacion: 'Alfabetización de las infancias, formación política de las juventudes y espacios con adolescencias.',
+      territorio: 'Trabajo sostenido en los barrios, con merenderos, centros comunitarios y sociedades de fomento.',
+      cultura: 'Festivales, música y talleres de arte en los territoriales.',
+      genero: 'ESI en los barrios, encuentros de reflexión y participación en espacios de políticas para la igualdad.',
+      salud: 'Promoción y prevención de la salud en los barrios, talleres de RCP y primeros auxilios, y deporte. Desde 2025.',
+      comunicacion: "Coberturas de movilizaciones, el podcast Activá 45' y entrevistas."
+    };
+    let lista = [];
+    try { lista = await fetch('assets/data/proyectos.json').then(r => r.json()); } catch (err) { console.error(err); }
+    lista.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+    const cont = document.getElementById('qs-areas');
+    cont.innerHTML = Object.keys(que).map((k, i) => {
+      const a = AREAS[k];
+      const pj = lista.filter(p => (p.areas || []).includes(k));
+      const extra = k === 'comunicacion' ? `<li><a href="coberturas/index.html" data-transition>Coberturas</a></li>` : '';
+      return `<article class="m-qs-area m-aparece" style="--c:${a.color};--retraso:${(i % 3) * 70}ms">
+        <span class="m-sol" style="--c:${a.color}">${escHTML(a.corto)}</span>
+        <h3>${escHTML(a.nombre)}</h3>
+        <p>${escHTML(que[k])}</p>
+        <ul>${pj.map(p => `<li><a href="proyecto.html?id=${encodeURIComponent(p.id)}" data-transition>${escHTML(p.nombre)}</a></li>`).join('')}${extra}</ul>
+      </article>`;
+    }).join('');
+    activarAparece(document);
+  })();
+  </script>
 </body>
 </html>

@@ -41,3 +41,23 @@ function activarAparece(root = document) {
   setTimeout(() => els.forEach(e => e.classList.add('is-in')), 2500);
 }
 window.addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.m-aparece').forEach(el => el.classList.add('is-in')); });
+
+// Coberturas agrupadas por año, de la más nueva a la más vieja. pre: prefijo de ruta ('' o '../').
+function coberturasPorAnio(lista, pre, volver) {
+  const orden = lista.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const anios = [...new Set(orden.map(c => c.fecha.slice(0, 4)))];
+  const ruta = u => /^https?:/.test(u) ? u : pre + u;
+  return `<div class="m-anios">${anios.map(a => {
+    const del = orden.filter(c => c.fecha.startsWith(a));
+    return `<section class="m-anio m-aparece" aria-label="Coberturas de ${a}">
+      <div class="m-anio__cab"><b>${a}</b><span>${del.length} ${del.length === 1 ? 'cobertura' : 'coberturas'}</span></div>
+      <div class="m-cobs">${del.map(c => {
+        const f = partesFecha(c.fecha);
+        return `<a class="m-cb" href="${pre}cobertura.html?id=${encodeURIComponent(c.id)}" data-transition${volver ? ` data-return-hash="${volver}"` : ''}>
+          <img src="${escHTML(ruta(c.foto))}" alt="" loading="lazy">
+          <div><time datetime="${escHTML(c.fecha)}"><b>${f.dia}</b>${f.mes}</time><span><strong>${escHTML(c.titulo)}</strong>${escHTML(c.lugar || '')}</span></div>
+        </a>`;
+      }).join('')}</div>
+    </section>`;
+  }).join('')}</div>`;
+}

@@ -14,13 +14,13 @@
     grilla.innerHTML = '<p class="m-vacio">No se pudieron cargar los proyectos.</p>';
     return;
   }
-  lista.sort((a, b) => (b.hasta - a.hasta) || (a.desde - b.desde) || a.nombre.localeCompare(b.nombre));
+  lista.sort((a, b) => ((a.orden || 99) - (b.orden || 99)) || (b.hasta - a.hasta) || a.nombre.localeCompare(b.nombre));
 
   grilla.innerHTML = lista.map((p, i) => {
     const href = `proyecto.html?id=${encodeURIComponent(p.id)}`;
     return `<a class="m-pj m-aparece" style="--retraso:${(i % 3) * 70}ms" href="${escHTML(href)}" data-transition data-return-hash="#proyectos" data-areas="${escHTML((p.areas || []).join(' '))}">
-      <div class="m-pj__foto">
-        ${p.portada ? `<img src="${escHTML(p.portada)}" alt="" loading="lazy">` : ''}
+      <div class="m-pj__foto${p.portada ? '' : ' m-pj__foto--sin'}" style="--c:${AREAS[(p.areas || [])[0]] ? AREAS[p.areas[0]].color : 'var(--activa-midnight)'}">
+        ${p.portada ? `<img src="${escHTML(p.portada)}" alt="" loading="lazy">` : `<span aria-hidden="true">${escHTML(p.nombre)}</span>`}
         <div class="m-sols">${solapasHTML(p.areas)}</div>
       </div>
       <h3>${escHTML(p.nombre)}</h3>
@@ -72,14 +72,7 @@
     console.error(err);
     return;
   }
-  lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
-  cont.innerHTML = lista.slice(0, 8).map((c, i) => {
-    const f = partesFecha(c.fecha);
-    return `<a class="m-cb m-aparece" style="--retraso:${(i % 4) * 70}ms" href="cobertura.html?id=${encodeURIComponent(c.id)}" data-transition data-return-hash="#coberturas">
-      <img src="${escHTML(c.foto)}" alt="" loading="lazy">
-      <div><time datetime="${escHTML(c.fecha)}"><b>${f.dia}</b>${f.mes} ${f.anio}</time><span><strong>${escHTML(c.titulo)}</strong>${escHTML(c.lugar || '')}</span></div>
-    </a>`;
-  }).join('');
+  cont.innerHTML = coberturasPorAnio(lista, '', '#coberturas');
   activarAparece(cont);
 })();
 

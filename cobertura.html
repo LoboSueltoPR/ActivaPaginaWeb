@@ -90,9 +90,9 @@
         <p class="m-pp__anios">${f.dia} de ${MESES_LARGOS[f.mesN - 1]} de ${f.anio}${c.lugar ? ` · ${escHTML(c.lugar)}` : ''}</p>
         ${(c.texto || []).map(t => `<p class="m-cob__texto">${escHTML(t)}</p>`).join('')}
       </header>
-      ${!fotos.length && c.foto ? `<div class="m-pp__foto m-aparece" style="max-width:760px;margin-bottom:24px"><img src="${escHTML(c.foto)}" alt=""></div>` : ''}
+      ${!fotos.length && !c.video && c.foto ? `<div class="m-pp__foto m-aparece" style="max-width:560px;margin-bottom:24px"><img src="${escHTML(c.foto)}" alt=""></div>` : ''}
       ${fotos.length ? `<div class="m-galeria" id="galeria">${fotos.map((u, i) => `<button type="button" class="m-galeria__item m-aparece" style="--retraso:${(i % 4) * 60}ms" data-i="${i}" aria-label="Ver foto ${i + 1} de ${fotos.length}"><img src="${u}" alt="" loading="${i < 6 ? 'eager' : 'lazy'}"></button>`).join('')}</div>` : ''}
-      ${c.video ? `<section class="m-cob__video m-aparece"><h2>${escHTML(c.videoTitulo || 'Entrevistas en la marcha')}</h2>
+      ${c.video ? `<section class="m-cob__video m-aparece"><h2>${escHTML(c.videoTitulo || (fotos.length ? 'Entrevistas en la marcha' : 'Video'))}</h2>
         <blockquote class="instagram-media" data-instgrm-permalink="${escHTML(c.video)}" data-instgrm-version="14"></blockquote></section>` : ''}`;
     if (fotos.length) activarGaleria(document.getElementById('galeria'), fotos);
     if (c.video) { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }

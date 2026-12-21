@@ -66,14 +66,9 @@
   <script>
   // todas las coberturas, desde assets/data/coberturas.json
   fetch('../assets/data/coberturas.json').then(r => r.json()).then(lista => {
-    lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
-    const pre = u => /^https?:/.test(u) ? u : '../' + u;
-    document.getElementById('coberturas-todas').innerHTML = lista.map(c => {
-      const f = partesFecha(c.fecha);
-      return `<a class="m-cb" href="../cobertura.html?id=${encodeURIComponent(c.id)}" data-transition>
-        <img src="${escHTML(pre(c.foto))}" alt="" loading="lazy">
-        <div><time datetime="${escHTML(c.fecha)}"><b>${f.dia}</b>${f.mes} ${f.anio}</time><span><strong>${escHTML(c.titulo)}</strong>${escHTML(c.lugar || '')}</span></div></a>`;
-    }).join('');
+    const cont = document.getElementById('coberturas-todas');
+    cont.outerHTML = `<div id="coberturas-todas">${coberturasPorAnio(lista, '../', '')}</div>`;
+    activarAparece(document.getElementById('coberturas-todas'));
   }).catch(err => console.error(err));
   </script>
 </body>

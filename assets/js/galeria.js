@@ -7,6 +7,13 @@ function activarGaleria(grilla, fotos) {
 
   function mostrar(n) {
     i = (n + fotos.length) % fotos.length;
+    img.style.opacity = '0';
+    img.onload = () => {
+      // nunca más grande que la foto: agrandarla la pixela
+      img.style.maxWidth = `min(100%, ${img.naturalWidth}px)`;
+      img.style.maxHeight = `min(calc(100dvh - 120px), ${img.naturalHeight}px)`;
+      img.style.opacity = '1';
+    };
     img.src = fotos[i];
     cuenta.textContent = `${i + 1} / ${fotos.length}`;
   }

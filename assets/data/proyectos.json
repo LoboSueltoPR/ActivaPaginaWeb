@@ -1,5 +1,59 @@
 [
  {
+  "id": "de-regreso-al-indio",
+  "nombre": "De Regreso al Indio",
+  "areas": [
+   "cultura"
+  ],
+  "desde": 2026,
+  "hasta": 2026,
+  "resumen": "Festival gratuito en homenaje a la obra y memoria del Indio Solari, en el Parque Boronat.",
+  "portada": "assets/img/proyectos/festivales-homenaje/indio/portada.jpg",
+  "descripcion": [
+   "El domingo 18 de octubre de 2026, la banda bahiense Scaramanzia tocó en vivo Oktubre completo en el Parque Boronat. Fue la actividad más grande del año de Activá Juventudes.",
+   "Hubo feria de productos culturales, serigrafía en vivo de Perreando Paredes y una bandera homenaje pintada durante la tarde.",
+   "Es la segunda edición del ciclo de festivales homenaje que empezó con Chipi Chipi, en 2025."
+  ],
+  "datos": [
+   {
+    "n": "950",
+    "t": "personas al mismo tiempo en el parque"
+   }
+  ],
+  "galeria": [
+   "assets/img/proyectos/festivales-homenaje/indio/01.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/02.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/03.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/04.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/05.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/06.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/07.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/08.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/09.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/10.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/11.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/12.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/13.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/14.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/15.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/16.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/17.jpg",
+   "assets/img/proyectos/festivales-homenaje/indio/18.jpg",
+   "assets/img/proyectos/festivales-homenaje/01.jpg",
+   "assets/img/proyectos/festivales-homenaje/02.jpg",
+   "assets/img/proyectos/festivales-homenaje/03.jpg",
+   "assets/img/proyectos/festivales-homenaje/04.jpg",
+   "assets/img/proyectos/festivales-homenaje/05.jpg",
+   "assets/img/proyectos/festivales-homenaje/06.jpg",
+   "assets/img/proyectos/festivales-homenaje/07.jpg",
+   "assets/img/proyectos/festivales-homenaje/08.jpg",
+   "assets/img/proyectos/festivales-homenaje/09.jpg",
+   "assets/img/proyectos/festivales-homenaje/10.jpg"
+  ],
+  "ig": "https://www.instagram.com/p/Deu5DydmVZa/",
+  "orden": 1
+ },
+ {
   "id": "foro-debate-joven",
   "nombre": "Foro de Debate Joven",
   "areas": [
@@ -8,7 +62,7 @@
   "desde": 2023,
   "hasta": 2026,
   "resumen": "Jóvenes de Bahía Blanca debaten con especialistas los temas que los atraviesan.",
-  "portada": "assets/img/destacados/foro-2026.jpg",
+  "portada": "assets/img/proyectos/foro-debate-joven/portada.jpg",
   "pagina": "proyectos/foro.html",
   "descripcion": [
    "El Foro de Debate Joven es un encuentro organizado por el área de Educación para que jóvenes de la ciudad intercambien sobre los temas que les preocupan. Los tópicos se eligen cada año según los intereses de quienes se inscriben, y en cada eje participan especialistas.",
@@ -45,7 +99,13 @@
      "Consumos problemáticos, inteligencia artificial y educación, y sistema de responsabilidad judicial juvenil, con Valeria Drach, Héctor Quirilao, Cristian Roitort y Axel Soto.",
      "En la convocatoria, Ezequiel, Juana y Manu contaron cómo vivieron su participación en la edición anterior."
     ],
-    "ig": "https://www.instagram.com/p/DMYnmlAvBSk/"
+    "ig": "https://www.instagram.com/p/DMYnmlAvBSk/",
+    "fotos": [
+     "assets/img/proyectos/foro-debate-joven/2025/01.jpg",
+     "assets/img/proyectos/foro-debate-joven/2025/02.jpg",
+     "assets/img/proyectos/foro-debate-joven/2025/03.jpg",
+     "assets/img/proyectos/foro-debate-joven/2025/04.jpg"
+    ]
    },
    {
     "anio": 2024,
@@ -55,95 +115,104 @@
     ],
     "ig": "https://www.instagram.com/reel/C9YhMYCpcdz/",
     "fotos": [
-     "assets/img/proyectos/forodebate/ediciones/2024/01.JPG",
-     "assets/img/proyectos/forodebate/ediciones/2024/02.JPG"
+     "assets/img/proyectos/foro-debate-joven/2024/01.jpg",
+     "assets/img/proyectos/foro-debate-joven/2024/02.jpg",
+     "assets/img/proyectos/foro-debate-joven/2024/03.jpg",
+     "assets/img/proyectos/foro-debate-joven/2024/04.jpg"
     ]
    },
    {
     "anio": 2023,
     "titulo": "1ª edición",
     "fotos": [
-     "assets/img/proyectos/forodebate/ediciones/2023/01.jpg",
-     "assets/img/proyectos/forodebate/ediciones/2023/02.jpg"
-    ]
+     "assets/img/proyectos/foro-debate-joven/2023/01.jpg",
+     "assets/img/proyectos/foro-debate-joven/2023/02.jpg",
+     "assets/img/proyectos/foro-debate-joven/2023/03.jpg",
+     "assets/img/proyectos/foro-debate-joven/2023/04.jpg"
+    ],
+    "textos": []
    }
   ],
   "galeria": [
-   "assets/img/proyectos/foro-debate-joven/01.jpg",
-   "assets/img/proyectos/foro-debate-joven/02.jpg",
-   "assets/img/proyectos/foro-debate-joven/03.jpg",
-   "assets/img/proyectos/foro-debate-joven/04.jpg",
-   "assets/img/proyectos/foro-debate-joven/05.jpg",
-   "assets/img/proyectos/foro-debate-joven/06.jpg",
-   "assets/img/proyectos/foro-debate-joven/07.jpg",
-   "assets/img/proyectos/foro-debate-joven/08.jpg",
    "assets/img/proyectos/foro-debate-joven/09.jpg",
    "assets/img/proyectos/foro-debate-joven/10.jpg",
    "assets/img/proyectos/foro-debate-joven/11.jpg",
    "assets/img/proyectos/foro-debate-joven/12.jpg",
    "assets/img/proyectos/foro-debate-joven/13.jpg",
    "assets/img/proyectos/foro-debate-joven/14.jpg"
-  ]
+  ],
+  "orden": 2
  },
  {
-  "id": "activa-tu-palabra",
-  "nombre": "Activá tu Palabra",
+  "id": "dia-de-las-infancias",
+  "nombre": "Día de las Infancias",
   "areas": [
-   "educacion",
-   "territorio"
+   "territorio",
+   "cultura"
   ],
   "desde": 2024,
   "hasta": 2026,
-  "resumen": "Alfabetización para infancias de 4 a 13 años en merenderos y centros comunitarios.",
-  "portada": "assets/img/proyectos/2026/palabra.jpg",
+  "resumen": "Festejos en los barrios, con juguetes juntados en noches solidarias con música en vivo.",
+  "portada": "assets/img/proyectos/2026/infancias.jpg",
   "descripcion": [
-   "Un proyecto de alfabetización para acompañar a niños y niñas que enfrentan dificultades para aprender a leer y a escribir, en espacios no formales. Lo lleva adelante el área de Educación junto a Territorio, dentro de Activá tu barrio.",
-   "Adopta el paradigma de alfabetización psicogenético: la apropiación de la lectura y la escritura se construye de manera progresiva, a partir de propuestas contextualizadas y colectivas.",
-   "En 2026 se expandió a dos territoriales, con un equipo de dos o tres personas en cada uno, una actividad por mes y planificación anual. Trabaja también educación emocional, ambiente y efemérides."
+   "Cada agosto, Activá junta juguetes para los festejos del Día de las Infancias en los espacios comunitarios con los que trabaja. Desde 2025 la colecta se hace en noches solidarias con música en vivo de artistas locales, muchos de ellos de Activá Videoclips.",
+   "En 2026 el proyecto se llamó \"El juego nos encuentra\" y lo organizaron Territorio y Cultura, con un equipo de co-gestión para planificar las jornadas."
   ],
   "datos": [
    {
+    "n": "220",
+    "t": "juguetes juntados en 2026"
+   },
+   {
     "n": "3",
-    "t": "años de trabajo"
+    "t": "noches solidarias en 2026"
    },
    {
-    "n": "2",
-    "t": "territoriales en 2026"
-   },
-   {
-    "n": "4 a 13",
-    "t": "años tienen las infancias que participan"
+    "n": "5",
+    "t": "festejos en los barrios en 2026"
    }
   ],
   "ediciones": [
    {
     "anio": 2026,
+    "titulo": "El juego nos encuentra",
     "textos": [
-     "Además del merendero Sembrando Sonrisas (9 de Noviembre), suma el PEC y el merendero El Meren de Villa Talleres.",
-     "En una jornada especial en Sembrando Sonrisas, los chicos plasmaron en un afiche las palabras que sanan y las que pueden herir."
+     "Noches solidarias el 25 de julio en el Espacio Cultural Lisboa (Jeremías Vibración y su banda) y el 13 y 14 de agosto en Las Tías (Amparo, de Data en Viaje, y Aurikkulares). También se recibieron juguetes en el local de Vieytes y Rondeau.",
+     "Festejos: 17 de agosto en Darnos una Mano (Norte), 13 de septiembre en el CC y PEC de Villa Talleres, 19 de septiembre en Sembrando Sonrisas y 26 de septiembre en Tierras Argentinas y 9 de Noviembre, con la red de instituciones."
     ],
-    "ig": "https://www.instagram.com/reel/DfDRkOlSw0X/"
+    "ig": "https://www.instagram.com/p/DcPVSbhGScG/"
    },
    {
     "anio": 2025,
     "textos": [
-     "Primera jornada del año en el merendero Sembrando Sonrisas. Luca, Joaco, Cami y Marti contaron de qué se trata la propuesta."
+     "Noches solidarias en Las Tías con Ill Fran y Jeremías Vibración, y colecta en el Word: Cypher. Los juguetes fueron para la Sociedad de Fomento Tierras Argentinas, el merendero Sembrando Sonrisas y el Centro Comunitario Talleres."
     ],
-    "ig": "https://www.instagram.com/reel/DJ92u2-v59e/"
+    "ig": "https://www.instagram.com/p/DOecL_TD5H1/"
    },
    {
     "anio": 2024,
     "textos": [
-     "Empieza el proyecto, a cargo de estudiantes de Psicopedagogía, Psicología y Educación Inicial. Luca, Rope y Neri lo contaron por el Día Internacional de la Alfabetización."
+     "Festejos en el Centro Cultural Las Flores, Tierras Argentinas y 9 de Noviembre: murga, acrobacia, danza, canto, juegos sustentables y rompecabezas con flora y fauna autóctona."
     ],
-    "ig": "https://www.instagram.com/reel/C_rLAT2ydgl/"
+    "ig": "https://www.instagram.com/reel/C_5uZzUxUBz/"
    }
   ],
   "galeria": [
-   "assets/img/proyectos/activa-tu-palabra/01.jpg",
-   "assets/img/proyectos/activa-tu-palabra/02.jpg",
-   "assets/img/proyectos/activa-tu-palabra/03.jpg"
-  ]
+   "assets/img/proyectos/dia-de-las-infancias/01.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/02.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/03.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/04.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/05.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/06.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/07.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/08.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/09.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/10.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/11.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/12.jpg",
+   "assets/img/proyectos/dia-de-las-infancias/13.jpg"
+  ],
+  "orden": 3
  },
  {
   "id": "activa-tu-barrio",
@@ -154,7 +223,7 @@
   "desde": 2024,
   "hasta": 2026,
   "resumen": "Trabajo con merenderos, centros comunitarios e instituciones de cuatro barrios de Bahía Blanca.",
-  "portada": "assets/img/proyectos/2026/barrio.jpg",
+  "portada": "assets/img/proyectos/activa-tu-barrio/portada.jpg",
   "pagina": "proyectos/activa-barrio.html",
   "descripcion": [
    "El proyecto surge del diagnóstico realizado en 2024 en distintos barrios de Bahía Blanca. Es un marco para trabajar de manera coordinada entre las áreas de Activá, con Territorio y Desarrollo Social como área transversal.",
@@ -165,10 +234,6 @@
    {
     "n": "4",
     "t": "territoriales: 9 de Noviembre, Villa Talleres, Tierras Argentinas y Norte"
-   },
-   {
-    "n": "10.000",
-    "t": "bahienses cayeron en la pobreza en un año (INDEC)"
    }
   ],
   "ediciones": [
@@ -211,127 +276,8 @@
    "assets/img/proyectos/activa-tu-barrio/10.jpg",
    "assets/img/proyectos/activa-tu-barrio/11.jpg",
    "assets/img/proyectos/activa-tu-barrio/12.jpg"
-  ]
- },
- {
-  "id": "dia-de-las-infancias",
-  "nombre": "Día de las Infancias",
-  "areas": [
-   "territorio",
-   "cultura"
   ],
-  "desde": 2024,
-  "hasta": 2026,
-  "resumen": "Festejos en los barrios, con juguetes juntados en noches solidarias con música en vivo.",
-  "portada": "assets/img/proyectos/2026/infancias.jpg",
-  "descripcion": [
-   "Cada agosto, Activá junta juguetes para los festejos del Día de las Infancias en los espacios comunitarios con los que trabaja. Desde 2025 la colecta se hace en noches solidarias con música en vivo de artistas locales, muchos de ellos de Activá Videoclips.",
-   "En 2026 el proyecto se llamó \"El juego nos encuentra\" y lo organizaron Territorio y Cultura, con un equipo de co-gestión para planificar las jornadas."
-  ],
-  "datos": [
-   {
-    "n": "220",
-    "t": "juguetes juntados en 2026"
-   },
-   {
-    "n": "3",
-    "t": "noches solidarias en 2026"
-   },
-   {
-    "n": "5",
-    "t": "festejos en los territoriales en 2026"
-   }
-  ],
-  "ediciones": [
-   {
-    "anio": 2026,
-    "titulo": "El juego nos encuentra",
-    "textos": [
-     "Noches solidarias el 25 de julio en el Espacio Cultural Lisboa (Jeremías Vibración y su banda) y el 13 y 14 de agosto en Las Tías (Amparo, de Data en Viaje, y Aurikkulares). También se recibieron juguetes en el local de Vieytes y Rondeau.",
-     "Festejos: 17 de agosto en Darnos una Mano (Norte), 13 de septiembre en el CC y PEC de Villa Talleres, 19 de septiembre en Sembrando Sonrisas y 26 de septiembre en Tierras Argentinas y 9 de Noviembre, con la red de instituciones."
-    ],
-    "ig": "https://www.instagram.com/p/DcPVSbhGScG/"
-   },
-   {
-    "anio": 2025,
-    "textos": [
-     "Noches solidarias en Las Tías con Ill Fran y Jeremías Vibración, y colecta en el Word: Cypher. Los juguetes fueron para la Sociedad de Fomento Tierras Argentinas, el merendero Sembrando Sonrisas y el Centro Comunitario Talleres."
-    ],
-    "ig": "https://www.instagram.com/p/DOecL_TD5H1/"
-   },
-   {
-    "anio": 2024,
-    "textos": [
-     "Festejos en el Centro Cultural Las Flores, Tierras Argentinas y 9 de Noviembre: murga, acrobacia, danza, canto, juegos sustentables y rompecabezas con flora y fauna autóctona."
-    ],
-    "ig": "https://www.instagram.com/reel/C_5uZzUxUBz/"
-   }
-  ],
-  "galeria": [
-   "assets/img/proyectos/dia-de-las-infancias/01.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/02.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/03.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/04.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/05.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/06.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/07.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/08.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/09.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/10.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/11.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/12.jpg",
-   "assets/img/proyectos/dia-de-las-infancias/13.jpg"
-  ]
- },
- {
-  "id": "construir-saberes",
-  "nombre": "Construir Saberes",
-  "areas": [
-   "educacion"
-  ],
-  "desde": 2024,
-  "hasta": 2026,
-  "resumen": "Ciclos de formación para la transformación colectiva.",
-  "portada": "assets/img/proyectos/2026/saberes.jpg",
-  "descripcion": [
-   "Construir Saberes es el programa de formación interna de Activá: jornadas con especialistas invitados que comparten experiencias y herramientas para aplicar en cada área. Suele hacerse junto a la reunión general de cada mes.",
-   "En 2026 se sumó un ciclo de capacitación para los coordinadores de área, de agosto a diciembre, con una dinámica grupal y asincrónica: representar distintas corrientes ideológicas, elaborar propuestas, debatir, negociar y construir acuerdos."
-  ],
-  "ediciones": [
-   {
-    "anio": 2026,
-    "textos": [
-     "Claudio Carucci explicó el funcionamiento del Concejo Deliberante y cada integrante redactó la ordenanza que promulgaría como juventudes.",
-     "Ciclo de capacitación para coordinadores de área, coordinado por Martín Tellería, con cierre en diciembre."
-    ],
-    "ig": "https://www.instagram.com/p/DhGCbLVmuuv/"
-   },
-   {
-    "anio": 2025,
-    "textos": [
-     "Primera jornada del año con Marina Rolla y Florencia Gómez, referentes de la ONG Bahía contra la Trata.",
-     "En noviembre, Yamila Pérez y Guillermo Garay Semper hablaron sobre territorio y vulneración de derechos."
-    ],
-    "ig": "https://www.instagram.com/reel/DQo9O_jADhl/"
-   },
-   {
-    "anio": 2024,
-    "textos": [
-     "Segunda capacitación del ciclo \"Construyendo Saberes\": Candela Alenka dio un taller sobre el cuidado del ambiente. Acompañó Marcelo Feliú."
-    ],
-    "ig": "https://www.instagram.com/reel/DA6x83MSbAt/"
-   }
-  ],
-  "galeria": [
-   "assets/img/proyectos/construir-saberes/01.jpg",
-   "assets/img/proyectos/construir-saberes/02.jpg",
-   "assets/img/proyectos/construir-saberes/03.jpg",
-   "assets/img/proyectos/construir-saberes/04.jpg",
-   "assets/img/proyectos/construir-saberes/05.jpg",
-   "assets/img/proyectos/construir-saberes/06.jpg",
-   "assets/img/proyectos/construir-saberes/07.jpg",
-   "assets/img/proyectos/construir-saberes/08.jpg"
-  ]
+  "orden": 4
  },
  {
   "id": "activa-45",
@@ -342,7 +288,7 @@
   "desde": 2024,
   "hasta": 2026,
   "resumen": "Un podcast bahiense hecho por jóvenes que quieren hablar de política.",
-  "portada": "assets/img/proyectos/activa-45.jpg",
+  "portada": "assets/img/proyectos/activa-45-portada.jpg",
   "pagina": "proyectos/activa-45.html",
   "descripcion": [
    "Activá 45' es un podcast en video: 45 minutos de conversación por episodio, en vivo por YouTube y después en Spotify. Cada episodio reúne a referentes de un tema con integrantes de Activá."
@@ -418,38 +364,103 @@
     "id": "xd9qrFMzgx8",
     "titulo": "17 de octubre"
    }
-  ]
+  ],
+  "orden": 5
  },
  {
-  "id": "activa-entrevistas",
-  "nombre": "Activá Entrevistas",
+  "id": "chipi-chipi",
+  "nombre": "Chipi Chipi",
   "areas": [
-   "comunicacion",
-   "genero"
+   "cultura"
   ],
   "desde": 2025,
   "hasta": 2025,
-  "resumen": "Conversaciones en profundidad con referentes que visitan Bahía Blanca.",
-  "portada": "assets/img/noticias/01.jpg",
+  "resumen": "Festival homenaje a Charly García con artistas locales y feria de emprendedores, en la Casa de la Cultura de la UNS.",
+  "portada": "assets/img/proyectos/chipi-chipi-fotos/portada.jpg",
   "descripcion": [
-   "Lala Pasquinelli, de Mujeres Que No Fueron Tapa, visitó Bahía Blanca y la entrevistamos sobre su trayectoria en la militancia feminista, los feminismos en la actualidad y el trabajo de las mujeres que sostienen y transforman."
+   "Chipi Chipi es un encuentro de artistas locales que se reúnen, quizás por primera vez, en un escenario para recuperar la trayectoria musical de Charly García.",
+   "Fue el 30 de octubre de 2025 en la Casa de la Cultura de la UNS (Av. Alem 925): Falsa Dicotomía en vivo junto a artistas bahienses, feria de emprendedores y una tarde soleada para bailar.",
+   "Agradecemos a la UNS por el espacio, y especialmente a Marta y Rosana, que acompañaron el proyecto."
+  ],
+  "galeria": [
+   "assets/img/proyectos/chipi-chipi-fotos/01.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/02.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/03.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/04.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/05.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/06.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/07.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/08.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/09.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/10.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/11.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/12.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/13.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/14.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/15.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/16.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/17.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/18.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/19.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/20.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/21.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/22.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/23.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/24.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/25.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/26.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/27.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/28.jpg",
+   "assets/img/proyectos/chipi-chipi-fotos/29.jpg"
+  ],
+  "ig": "https://www.instagram.com/p/DQfTjQ4jyNu/",
+  "orden": 6
+ },
+ {
+  "id": "word",
+  "nombre": "Word, el hip hop de Bahía",
+  "areas": [
+   "cultura"
+  ],
+  "desde": 2025,
+  "hasta": 2025,
+  "resumen": "Un festival que celebra el hip hop autóctono de Bahía Blanca.",
+  "portada": "assets/img/proyectos/word/portada.jpg",
+  "descripcion": [
+   "Word es un festival que celebra el hip hop autóctono de la ciudad, con expresiones de distintos géneros que proponen nuevas miradas sobre la realidad. Lo organiza la Comisión Organizadora Word junto a Activá, con entrada libre y gratuita.",
+   "Busca impulsar espacios donde el arte local pueda manifestarse, tejer redes y seguir creciendo."
   ],
   "ediciones": [
    {
     "anio": 2025,
-    "titulo": "Lala Pasquinelli",
+    "titulo": "Word: Cypher · 12 de julio · Babilonia",
     "textos": [
-     "Agradecemos a la Mg. Cecilia Rodríguez, Claudio Carucci, Paula Bisio, Mujeres Que No Fueron Tapa y Marcelo Feliú."
+     "Nuevo formato: shows en vivo de Ill Fran, LilWenDD, Ojo por Ojo y más artistas, y un cypher filmado con los cinco. Con la entrada, un juguete para los festejos del Día de las Infancias."
     ],
-    "ig": "https://www.instagram.com/reel/DQKwMwIACG2/"
+    "ig": "https://www.instagram.com/p/DL3S6yipqEE/"
+   },
+   {
+    "anio": 2025,
+    "titulo": "Word II · 22 de febrero · Motor Colectivo",
+    "textos": [
+     "La segunda edición estaba anunciada para el 1 de diciembre de 2024 en la Plaza del Sol y se hizo el 22 de febrero, bajo techo en el Espacio Cultural Motor Colectivo, con catering de Babilonia. Acompañó Marcelo Feliú."
+    ],
+    "ig": "https://www.instagram.com/p/DGlpOJ8Jtjv/"
    }
   ],
-  "videos": [
-   {
-    "id": "a3AHw2XESXA",
-    "titulo": "Activá Entrevistas con Lala Pasquinelli"
-   }
-  ]
+  "galeria": [
+   "assets/img/proyectos/word/01.jpg",
+   "assets/img/proyectos/word/02.jpg",
+   "assets/img/proyectos/word/03.jpg",
+   "assets/img/proyectos/word/04.jpg",
+   "assets/img/proyectos/word/05.jpg",
+   "assets/img/proyectos/word/06.jpg",
+   "assets/img/proyectos/word/07.jpg",
+   "assets/img/proyectos/word/08.jpg",
+   "assets/img/proyectos/word/09.jpg",
+   "assets/img/proyectos/word/10.jpg"
+  ],
+  "orden": 7
  },
  {
   "id": "activa-videoclips",
@@ -468,10 +479,6 @@
    "Para la segunda convocatoria, las bandas tenían que ser de Bahía Blanca, tener repertorio propio, un promedio de edad de hasta 30 años, haber publicado al menos un tema en los últimos dos años y no haber participado de la edición anterior."
   ],
   "datos": [
-   {
-    "n": "10",
-    "t": "videoclips gratuitos en la primera convocatoria"
-   },
    {
     "n": "2",
     "t": "filmados en la segunda, en 2026"
@@ -535,213 +542,187 @@
     "id": "keBFSFa1C74",
     "titulo": "Emanuel Tejerina · Sesión Activá Videoclips"
    }
-  ]
+  ],
+  "orden": 8
  },
  {
-  "id": "word",
-  "nombre": "Word, el hip hop de Bahía",
+  "id": "activa-tu-palabra",
+  "nombre": "Activá tu Palabra",
   "areas": [
-   "cultura"
-  ],
-  "desde": 2025,
-  "hasta": 2025,
-  "resumen": "Un festival que celebra el hip hop autóctono de Bahía Blanca.",
-  "portada": "assets/img/proyectos/2026/word.jpg",
-  "descripcion": [
-   "Word es un festival que celebra el hip hop autóctono de la ciudad, con expresiones de distintos géneros que proponen nuevas miradas sobre la realidad. Lo organiza la Comisión Organizadora Word junto a Activá, con entrada libre y gratuita.",
-   "Busca impulsar espacios donde el arte local pueda manifestarse, tejer redes y seguir creciendo."
-  ],
-  "ediciones": [
-   {
-    "anio": 2025,
-    "titulo": "Word: Cypher · 12 de julio · Babilonia",
-    "textos": [
-     "Nuevo formato: shows en vivo de Ill Fran, LilWenDD, Ojo por Ojo y más artistas, y un cypher filmado con los cinco. Con la entrada, un juguete para los festejos del Día de las Infancias."
-    ],
-    "ig": "https://www.instagram.com/p/DL3S6yipqEE/"
-   },
-   {
-    "anio": 2025,
-    "titulo": "Word II · 22 de febrero · Motor Colectivo",
-    "textos": [
-     "La segunda edición estaba anunciada para el 1 de diciembre de 2024 en la Plaza del Sol y se hizo el 22 de febrero, bajo techo en el Espacio Cultural Motor Colectivo, con catering de Babilonia. Acompañó Marcelo Feliú."
-    ],
-    "ig": "https://www.instagram.com/p/DGlpOJ8Jtjv/"
-   }
-  ],
-  "galeria": [
-   "assets/img/proyectos/word/01.jpg",
-   "assets/img/proyectos/word/02.jpg",
-   "assets/img/proyectos/word/03.jpg",
-   "assets/img/proyectos/word/04.jpg",
-   "assets/img/proyectos/word/05.jpg",
-   "assets/img/proyectos/word/06.jpg",
-   "assets/img/proyectos/word/07.jpg",
-   "assets/img/proyectos/word/08.jpg",
-   "assets/img/proyectos/word/09.jpg",
-   "assets/img/proyectos/word/10.jpg"
-  ]
- },
- {
-  "id": "club-de-espectadores",
-  "nombre": "Club de Espectadores",
-  "areas": [
-   "cultura"
+   "educacion",
+   "territorio"
   ],
   "desde": 2024,
-  "hasta": 2025,
-  "resumen": "Encuentros para ver, pensar y conversar sobre teatro con la escena bahiense.",
-  "portada": "assets/img/proyectos/club-espectadores.jpg",
-  "pagina": "proyectos/club-espectadores.html",
-  "descripcion": [
-   "El Club de Espectadores se conforma desde el área de Cultura, junto a espacios y actores culturales, para acercar el teatro y la crítica teatral a la comunidad bahiense. Es gratuito y abierto a toda la comunidad, con inscripción previa.",
-   "A través de encuentros en centros culturales, busca generar espacios de debate y reflexión que acerquen las artes escénicas a la juventud."
-  ],
-  "ediciones": [
-   {
-    "anio": 2025,
-    "textos": [
-     "Charla con Mariela Rígano (Doctora en Letras, coordina grupos de Teatro del Oprimido) y Vicky Pezzutti (actriz, directora y docente), en el Aula Magna de la UNS.",
-     "\"¿Qué miramos cuando miramos artes escénicas?\", con Matías Márquez."
-    ],
-    "ig": "https://www.instagram.com/reel/DJaKyNPyJ0K/"
-   },
-   {
-    "anio": 2024,
-    "textos": [
-     "Primer encuentro el 12 de septiembre en el Centro Cultural de la Cooperativa Obrera: qué es un club de espectadores, el vínculo entre espectadores y obras, y entrevista a Mirta Anún, intérprete de \"Mirta: una biografía no autorizada\"."
-    ],
-    "ig": "https://www.instagram.com/p/C_l4m8NSm-X/"
-   }
-  ]
- },
- {
-  "id": "festivales-homenaje",
-  "nombre": "Festivales homenaje",
-  "areas": [
-   "cultura"
-  ],
-  "desde": 2025,
   "hasta": 2026,
-  "resumen": "Festivales gratuitos para escuchar la obra de un referente del rock nacional, con feria y arte en vivo.",
-  "portada": "assets/img/proyectos/2026/homenajes.jpg",
+  "resumen": "Alfabetización para infancias de 4 a 13 años en merenderos y centros comunitarios.",
+  "portada": "assets/img/proyectos/2026/palabra.jpg",
   "descripcion": [
-   "Un ciclo de festivales para volver a escuchar la obra de los grandes del rock nacional, con artistas locales, feria de productos culturales y emprendedores, e intervenciones artísticas. Busca promover el encuentro, fomentar el arte local e impulsar las pequeñas economías.",
-   "La segunda edición, De Regreso al Indio, fue la actividad más grande del año: octubre fue el pico del Instagram de Activá, con 200 mil vistas."
+   "Un proyecto de alfabetización para acompañar a niños y niñas que enfrentan dificultades para aprender a leer y a escribir, en espacios no formales. Lo lleva adelante el área de Educación junto a Territorio, dentro de Activá tu barrio.",
+   "Adopta el paradigma de alfabetización psicogenético: la apropiación de la lectura y la escritura se construye de manera progresiva, a partir de propuestas contextualizadas y colectivas.",
+   "En 2026 se expandió a dos territoriales, con un equipo de dos o tres personas en cada uno, una actividad por mes y planificación anual. Trabaja también educación emocional, ambiente y efemérides."
   ],
   "datos": [
    {
-    "n": "950",
-    "t": "personas a la vez en De Regreso al Indio"
+    "n": "2",
+    "t": "territoriales en 2026"
    },
    {
-    "n": "40",
-    "t": "años de Oktubre, tocado completo"
-   },
-   {
-    "n": "200 mil",
-    "t": "vistas en Instagram en octubre de 2026"
+    "n": "4 a 13",
+    "t": "años tienen las infancias que participan"
    }
   ],
   "ediciones": [
    {
     "anio": 2026,
-    "titulo": "De Regreso al Indio · 18 de octubre · Parque Boronat",
     "textos": [
-     "Homenaje a la obra y memoria del Indio Solari: Scaramanzia tocó en vivo Oktubre completo, a 40 años de su primera presentación. Cerca de 950 personas al mismo tiempo, según un conteo sobre la toma del drone.",
-     "Feria de productos culturales, serigrafía en vivo de Perreando Paredes y una bandera homenaje pintada en el día."
+     "Además del merendero Sembrando Sonrisas (9 de Noviembre), suma el PEC y el merendero El Meren de Villa Talleres.",
+     "En una jornada especial en Sembrando Sonrisas, los chicos plasmaron en un afiche las palabras que sanan y las que pueden herir."
     ],
-    "ig": "https://www.instagram.com/p/Deu5DydmVZa/",
-    "fotos": [
-     "assets/img/proyectos/festivales-homenaje/indio/01.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/02.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/03.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/04.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/05.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/06.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/07.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/08.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/09.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/10.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/11.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/12.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/13.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/14.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/15.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/16.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/17.jpg",
-     "assets/img/proyectos/festivales-homenaje/indio/18.jpg"
-    ]
+    "ig": "https://www.instagram.com/reel/DfDRkOlSw0X/"
    },
    {
     "anio": 2025,
-    "titulo": "Chipi Chipi · 30 de octubre · Casa de la Cultura UNS",
     "textos": [
-     "Homenaje a Charly García con Falsa Dicotomía y artistas locales, feria de emprendedores y una tarde soleada para bailar. Agradecemos a la UNS por el espacio."
+     "Primera jornada del año en el merendero Sembrando Sonrisas. Luca, Joaco, Cami y Marti contaron de qué se trata la propuesta."
     ],
-    "link": "proyectos/chipi-chipi.html",
-    "ig": "https://www.instagram.com/p/DQfTjQ4jyNu/",
-    "fotos": [
-     "assets/img/proyectos/festivales-homenaje/chipi/01.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/02.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/03.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/04.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/05.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/06.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/07.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/08.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/09.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/10.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/11.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/12.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/13.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/14.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/15.jpg",
-     "assets/img/proyectos/festivales-homenaje/chipi/16.jpg"
-    ]
-   }
-  ],
-  "galeria": [
-   "assets/img/proyectos/festivales-homenaje/01.jpg",
-   "assets/img/proyectos/festivales-homenaje/02.jpg",
-   "assets/img/proyectos/festivales-homenaje/03.jpg",
-   "assets/img/proyectos/festivales-homenaje/04.jpg",
-   "assets/img/proyectos/festivales-homenaje/05.jpg",
-   "assets/img/proyectos/festivales-homenaje/06.jpg",
-   "assets/img/proyectos/festivales-homenaje/07.jpg",
-   "assets/img/proyectos/festivales-homenaje/08.jpg",
-   "assets/img/proyectos/festivales-homenaje/09.jpg",
-   "assets/img/proyectos/festivales-homenaje/10.jpg",
-   "assets/img/proyectos/festivales-homenaje/11.jpg",
-   "assets/img/proyectos/festivales-homenaje/12.jpg",
-   "assets/img/proyectos/festivales-homenaje/13.jpg",
-   "assets/img/proyectos/festivales-homenaje/14.jpg",
-   "assets/img/proyectos/festivales-homenaje/15.jpg",
-   "assets/img/proyectos/festivales-homenaje/16.jpg"
-  ]
- },
- {
-  "id": "teatro-las-flores",
-  "nombre": "Teatro en Las Flores",
-  "areas": [
-   "cultura"
-  ],
-  "desde": 2024,
-  "hasta": 2024,
-  "resumen": "Taller gratuito de teatro para niños y niñas en el Centro Cultural Las Flores.",
-  "descripcion": [
-   "Desde abril de 2024, Cata y Luna, del área de Cultura, dieron un taller gratuito de teatro para niños y niñas en el Centro Cultural Las Flores (La Niña 822), los sábados cada 15 días. Abierto a todas las infancias."
-  ],
-  "ediciones": [
+    "ig": "https://www.instagram.com/reel/DJ92u2-v59e/"
+   },
    {
     "anio": 2024,
     "textos": [
-     "El Centro Cultural Las Flores también fue uno de los espacios de los festejos del Día de las Infancias de ese año."
+     "Empieza el proyecto, a cargo de estudiantes de Psicopedagogía, Psicología y Educación Inicial. Luca, Rope y Neri lo contaron por el Día Internacional de la Alfabetización."
     ],
-    "ig": "https://www.instagram.com/reel/C7KjHrBv2qO/"
+    "ig": "https://www.instagram.com/reel/C_rLAT2ydgl/"
    }
   ],
-  "portada": "assets/img/proyectos/2026/teatro-las-flores.jpg"
+  "galeria": [
+   "assets/img/proyectos/activa-tu-palabra/01.jpg",
+   "assets/img/proyectos/activa-tu-palabra/02.jpg",
+   "assets/img/proyectos/activa-tu-palabra/03.jpg"
+  ],
+  "orden": 9
+ },
+ {
+  "id": "construir-saberes",
+  "nombre": "Construir Saberes",
+  "areas": [
+   "educacion"
+  ],
+  "desde": 2024,
+  "hasta": 2026,
+  "resumen": "Ciclos de formación para la transformación colectiva.",
+  "portada": "assets/img/proyectos/2026/saberes.jpg",
+  "descripcion": [
+   "Construir Saberes es el programa de formación interna de Activá: jornadas con especialistas invitados que comparten experiencias y herramientas para aplicar en cada área. Suele hacerse junto a la reunión general de cada mes.",
+   "En 2026 se sumó un ciclo de capacitación para los coordinadores de área, de agosto a diciembre, con una dinámica grupal y asincrónica: representar distintas corrientes ideológicas, elaborar propuestas, debatir, negociar y construir acuerdos."
+  ],
+  "ediciones": [
+   {
+    "anio": 2026,
+    "textos": [
+     "Claudio Carucci explicó el funcionamiento del Concejo Deliberante y cada integrante redactó la ordenanza que promulgaría como juventudes.",
+     "Ciclo de capacitación para coordinadores de área, coordinado por Martín Tellería, con cierre en diciembre."
+    ],
+    "ig": "https://www.instagram.com/p/DhGCbLVmuuv/"
+   },
+   {
+    "anio": 2025,
+    "textos": [
+     "Primera jornada del año con Marina Rolla y Florencia Gómez, referentes de la ONG Bahía contra la Trata.",
+     "En noviembre, Yamila Pérez y Guillermo Garay Semper hablaron sobre territorio y vulneración de derechos."
+    ],
+    "ig": "https://www.instagram.com/reel/DQo9O_jADhl/"
+   },
+   {
+    "anio": 2024,
+    "textos": [
+     "Segunda capacitación del ciclo \"Construyendo Saberes\": Candela Alenka dio un taller sobre el cuidado del ambiente. Acompañó Marcelo Feliú."
+    ],
+    "ig": "https://www.instagram.com/reel/DA6x83MSbAt/"
+   }
+  ],
+  "galeria": [
+   "assets/img/proyectos/construir-saberes/01.jpg",
+   "assets/img/proyectos/construir-saberes/02.jpg",
+   "assets/img/proyectos/construir-saberes/03.jpg",
+   "assets/img/proyectos/construir-saberes/04.jpg",
+   "assets/img/proyectos/construir-saberes/05.jpg",
+   "assets/img/proyectos/construir-saberes/06.jpg",
+   "assets/img/proyectos/construir-saberes/07.jpg",
+   "assets/img/proyectos/construir-saberes/08.jpg"
+  ],
+  "orden": 10
+ },
+ {
+  "id": "encuentros-de-genero",
+  "nombre": "Encuentros de Género y Diversidades",
+  "areas": [
+   "genero"
+  ],
+  "desde": 2024,
+  "hasta": 2026,
+  "resumen": "Talleres, formación y encuentros de reflexión hacia adentro y con la comunidad.",
+  "portada": "assets/img/proyectos/2026/genero.jpg",
+  "descripcion": [
+   "El área de Género y Diversidades trabaja sobre realidades individuales y colectivas, con un enfoque integral para promover, proteger y ampliar los derechos adquiridos.",
+   "Además de los talleres abiertos, organiza encuentros de reflexión interna para pensar la práctica política diaria."
+  ],
+  "ediciones": [
+   {
+    "anio": 2026,
+    "textos": [
+     "Encuentros para pensar el rol de las masculinidades en la lucha feminista, con cierre junto a Lala Pasquinelli y Sol Despeinada, en su visita a Bahía Blanca por la jornada \"¿Dónde están las feministas?\".",
+     "Entrevista a Lilian Gómez, enfermera en Puerto Belgrano durante la Guerra de Malvinas, y actividad por el 8M en la reunión general de marzo."
+    ],
+    "ig": "https://www.instagram.com/p/Df3AfATGReB/"
+   },
+   {
+    "anio": 2024,
+    "textos": [
+     "Taller sobre cuota alimentaria con el abogado Manuel Segura Espina (23 de noviembre)."
+    ],
+    "ig": "https://www.instagram.com/p/DCmtIsZP6Us/"
+   }
+  ],
+  "galeria": [
+   "assets/img/proyectos/encuentros-de-genero/01.jpg",
+   "assets/img/proyectos/encuentros-de-genero/02.jpg",
+   "assets/img/proyectos/encuentros-de-genero/03.jpg",
+   "assets/img/proyectos/encuentros-de-genero/04.jpg",
+   "assets/img/proyectos/encuentros-de-genero/05.jpg",
+   "assets/img/proyectos/encuentros-de-genero/06.jpg",
+   "assets/img/proyectos/encuentros-de-genero/07.jpg",
+   "assets/img/proyectos/encuentros-de-genero/08.jpg",
+   "assets/img/proyectos/encuentros-de-genero/09.jpg",
+   "assets/img/proyectos/encuentros-de-genero/10.jpg",
+   "assets/img/proyectos/encuentros-de-genero/11.jpg"
+  ],
+  "orden": 11
+ },
+ {
+  "id": "congreso-igualdad",
+  "nombre": "Congreso de Políticas para la Igualdad",
+  "areas": [
+   "genero"
+  ],
+  "desde": 2026,
+  "hasta": 2026,
+  "resumen": "Dos trabajos del área, seleccionados para el V Congreso y para su libro.",
+  "portada": "assets/img/proyectos/2026/congreso.jpg",
+  "descripcion": [
+   "Aylen Bitti Díaz, Agustina de la Fuente y Marina Rolla presentaron dos escritos basados en las actividades del área, que fueron seleccionados para el congreso y para el libro que se publica sobre él.",
+   "A raíz de esta experiencia, el área empezó a participar en la Mesa Consultiva de la sexta sección, con reuniones virtuales y un encuentro presencial en Sierra de la Ventana."
+  ],
+  "ediciones": [
+   {
+    "anio": 2026,
+    "textos": [
+     "\"Cuerpos, territorios y derechos: experiencias de salud desde la militancia juvenil\" y \"Entre derechos y resistencias: prácticas territoriales de formación en género y diversidad en barrios populares\". Los dos están en Ensayos."
+    ],
+    "ig": "https://www.instagram.com/p/DZnq-uGSZdF/"
+   }
+  ],
+  "orden": 12
  },
  {
   "id": "activa-esi",
@@ -784,76 +765,8 @@
   ],
   "galeria": [
    "assets/img/proyectos/activa-esi/01.jpg"
-  ]
- },
- {
-  "id": "encuentros-de-genero",
-  "nombre": "Encuentros de Género y Diversidades",
-  "areas": [
-   "genero"
   ],
-  "desde": 2024,
-  "hasta": 2026,
-  "resumen": "Talleres, formación y encuentros de reflexión hacia adentro y con la comunidad.",
-  "portada": "assets/img/proyectos/2026/genero.jpg",
-  "descripcion": [
-   "El área de Género y Diversidades trabaja sobre realidades individuales y colectivas, con un enfoque integral para promover, proteger y ampliar los derechos adquiridos.",
-   "Además de los talleres abiertos, organiza encuentros de reflexión interna para pensar la práctica política diaria."
-  ],
-  "ediciones": [
-   {
-    "anio": 2026,
-    "textos": [
-     "Encuentros para pensar el rol de las masculinidades en la lucha feminista, con cierre junto a Lala Pasquinelli y Sol Despeinada, en su visita a Bahía Blanca por la jornada \"¿Dónde están las feministas?\".",
-     "Entrevista a Lilian Gómez, enfermera en Puerto Belgrano durante la Guerra de Malvinas, y actividad por el 8M en la reunión general de marzo."
-    ],
-    "ig": "https://www.instagram.com/p/Df3AfATGReB/"
-   },
-   {
-    "anio": 2024,
-    "textos": [
-     "Taller sobre cuota alimentaria con el abogado Manuel Segura Espina (23 de noviembre): según UNICEF, el 56% de las madres no recibe la cuota."
-    ],
-    "ig": "https://www.instagram.com/p/DCmtIsZP6Us/"
-   }
-  ],
-  "galeria": [
-   "assets/img/proyectos/encuentros-de-genero/01.jpg",
-   "assets/img/proyectos/encuentros-de-genero/02.jpg",
-   "assets/img/proyectos/encuentros-de-genero/03.jpg",
-   "assets/img/proyectos/encuentros-de-genero/04.jpg",
-   "assets/img/proyectos/encuentros-de-genero/05.jpg",
-   "assets/img/proyectos/encuentros-de-genero/06.jpg",
-   "assets/img/proyectos/encuentros-de-genero/07.jpg",
-   "assets/img/proyectos/encuentros-de-genero/08.jpg",
-   "assets/img/proyectos/encuentros-de-genero/09.jpg",
-   "assets/img/proyectos/encuentros-de-genero/10.jpg",
-   "assets/img/proyectos/encuentros-de-genero/11.jpg"
-  ]
- },
- {
-  "id": "congreso-igualdad",
-  "nombre": "Congreso de Políticas para la Igualdad",
-  "areas": [
-   "genero"
-  ],
-  "desde": 2026,
-  "hasta": 2026,
-  "resumen": "Dos trabajos del área, seleccionados para el V Congreso y para su libro.",
-  "portada": "assets/img/proyectos/2026/congreso.jpg",
-  "descripcion": [
-   "Aylen Bitti Díaz, Agustina de la Fuente y Marina Rolla presentaron dos escritos basados en las actividades del área, que fueron seleccionados para el congreso y para el libro que se publica sobre él.",
-   "A raíz de esta experiencia, el área empezó a participar en la Mesa Consultiva de la sexta sección, con reuniones virtuales y un encuentro presencial en Sierra de la Ventana."
-  ],
-  "ediciones": [
-   {
-    "anio": 2026,
-    "textos": [
-     "\"Cuerpos, territorios y derechos: experiencias de salud desde la militancia juvenil\" y \"Entre derechos y resistencias: prácticas territoriales de formación en género y diversidad en barrios populares\". Los dos están en Ensayos."
-    ],
-    "ig": "https://www.instagram.com/p/DZnq-uGSZdF/"
-   }
-  ]
+  "orden": 13
  },
  {
   "id": "salud-en-los-barrios",
@@ -865,7 +778,7 @@
   "desde": 2024,
   "hasta": 2026,
   "resumen": "Talleres de prevención y campañas de salud en los territoriales.",
-  "portada": "assets/img/proyectos/2026/salud.jpg",
+  "portada": "assets/img/proyectos/salud-en-los-barrios/02.jpg",
   "descripcion": [
    "El área de Salud y Deporte se sumó a Activá en 2025, impulsada por Guada y Santi, para promover la actividad física y proponer espacios educativos de fomento de hábitos saludables.",
    "Brinda espacios de promoción y prevención de la salud en los territoriales, en conjunto con las demás áreas."
@@ -896,7 +809,74 @@
   "galeria": [
    "assets/img/proyectos/salud-en-los-barrios/01.jpg",
    "assets/img/proyectos/salud-en-los-barrios/02.jpg"
-  ]
+  ],
+  "orden": 14
+ },
+ {
+  "id": "club-de-espectadores",
+  "nombre": "Club de Espectadores",
+  "areas": [
+   "cultura"
+  ],
+  "desde": 2024,
+  "hasta": 2025,
+  "resumen": "Encuentros para ver, pensar y conversar sobre teatro con la escena bahiense.",
+  "portada": "assets/img/proyectos/club-espectadores.jpg",
+  "pagina": "proyectos/club-espectadores.html",
+  "descripcion": [
+   "El Club de Espectadores se conforma desde el área de Cultura, junto a espacios y actores culturales, para acercar el teatro y la crítica teatral a la comunidad bahiense. Es gratuito y abierto a toda la comunidad, con inscripción previa.",
+   "A través de encuentros en centros culturales, busca generar espacios de debate y reflexión que acerquen las artes escénicas a la juventud."
+  ],
+  "ediciones": [
+   {
+    "anio": 2025,
+    "textos": [
+     "Charla con Mariela Rígano (Doctora en Letras, coordina grupos de Teatro del Oprimido) y Vicky Pezzutti (actriz, directora y docente), en el Aula Magna de la UNS.",
+     "\"¿Qué miramos cuando miramos artes escénicas?\", con Matías Márquez."
+    ],
+    "ig": "https://www.instagram.com/reel/DJaKyNPyJ0K/"
+   },
+   {
+    "anio": 2024,
+    "textos": [
+     "Primer encuentro el 12 de septiembre en el Centro Cultural de la Cooperativa Obrera: qué es un club de espectadores, el vínculo entre espectadores y obras, y entrevista a Mirta Anún, intérprete de \"Mirta: una biografía no autorizada\"."
+    ],
+    "ig": "https://www.instagram.com/p/C_l4m8NSm-X/"
+   }
+  ],
+  "orden": 15
+ },
+ {
+  "id": "activa-entrevistas",
+  "nombre": "Activá Entrevistas",
+  "areas": [
+   "comunicacion",
+   "genero"
+  ],
+  "desde": 2025,
+  "hasta": 2025,
+  "resumen": "Conversaciones en profundidad con referentes que visitan Bahía Blanca.",
+  "portada": "assets/img/noticias/01.jpg",
+  "descripcion": [
+   "Lala Pasquinelli, de Mujeres Que No Fueron Tapa, visitó Bahía Blanca y la entrevistamos sobre su trayectoria en la militancia feminista, los feminismos en la actualidad y el trabajo de las mujeres que sostienen y transforman."
+  ],
+  "ediciones": [
+   {
+    "anio": 2025,
+    "titulo": "Lala Pasquinelli",
+    "textos": [
+     "Agradecemos a la Mg. Cecilia Rodríguez, Claudio Carucci, Paula Bisio, Mujeres Que No Fueron Tapa y Marcelo Feliú."
+    ],
+    "ig": "https://www.instagram.com/reel/DQKwMwIACG2/"
+   }
+  ],
+  "videos": [
+   {
+    "id": "a3AHw2XESXA",
+    "titulo": "Activá Entrevistas con Lala Pasquinelli"
+   }
+  ],
+  "orden": 16
  },
  {
   "id": "deporte",
@@ -936,7 +916,8 @@
    "assets/img/proyectos/deporte/12.jpg",
    "assets/img/proyectos/deporte/13.jpg",
    "assets/img/proyectos/deporte/14.jpg"
-  ]
+  ],
+  "orden": 17
  },
  {
   "id": "mi-ciudad-mi-lugar",
@@ -963,7 +944,8 @@
   "galeria": [
    "assets/img/proyectos/mi-ciudad-mi-lugar/01.jpg",
    "assets/img/proyectos/mi-ciudad-mi-lugar/02.jpg"
-  ]
+  ],
+  "orden": 18
  },
  {
   "id": "impulsar",
@@ -977,7 +959,8 @@
   "portada": "assets/img/proyectos/2026/impulsar.jpg",
   "descripcion": [
    "Impulsar es un proyecto del equipo de Tierras Argentinas: busca conectar a vecinas y vecinos del barrio que ofrecen un oficio o un servicio con quienes necesitan contratarlo o comprarlo, con el fin de que el dinero quede circulando en el barrio."
-  ]
+  ],
+  "orden": 19
  },
  {
   "id": "producir-comunidad",
@@ -1005,7 +988,8 @@
   "galeria": [
    "assets/img/proyectos/producir-comunidad/01.jpg",
    "assets/img/proyectos/producir-comunidad/02.jpg"
-  ]
+  ],
+  "orden": 20
  },
  {
   "id": "temporal-2025",
@@ -1016,7 +1000,7 @@
   "desde": 2025,
   "hasta": 2025,
   "resumen": "Voluntariado en distintos puntos de la ciudad después del temporal del 7 de marzo de 2025.",
-  "portada": "assets/img/proyectos/2026/temporal.jpg",
+  "portada": "assets/img/proyectos/temporal-2025/04.jpg",
   "descripcion": [
    "El temporal del 7 de marzo de 2025 dejó víctimas fatales, desaparecidos y pérdidas totales en Bahía Blanca. En los días siguientes, el equipo de Activá se desplegó en distintos puntos de la ciudad colaborando con el trabajo territorial, y desde la cuenta se compartió la información oficial de postas, centros de salud y cómo sumarse como voluntario.",
    "A diez días de la tormenta, voluntarias y voluntarios de Activá contaron esos días de mucho trabajo: pasan cosas buenas cuando trabajamos juntos."
@@ -1043,6 +1027,30 @@
    "assets/img/proyectos/temporal-2025/10.jpg",
    "assets/img/proyectos/temporal-2025/11.jpg",
    "assets/img/proyectos/temporal-2025/12.jpg"
-  ]
+  ],
+  "orden": 21
+ },
+ {
+  "id": "teatro-las-flores",
+  "nombre": "Teatro en Las Flores",
+  "areas": [
+   "cultura"
+  ],
+  "desde": 2024,
+  "hasta": 2024,
+  "resumen": "Taller gratuito de teatro para niños y niñas en el Centro Cultural Las Flores.",
+  "descripcion": [
+   "Desde abril de 2024, Cata y Luna, del área de Cultura, dieron un taller gratuito de teatro para niños y niñas en el Centro Cultural Las Flores (La Niña 822), los sábados cada 15 días. Abierto a todas las infancias."
+  ],
+  "ediciones": [
+   {
+    "anio": 2024,
+    "textos": [
+     "El Centro Cultural Las Flores también fue uno de los espacios de los festejos del Día de las Infancias de ese año."
+    ],
+    "ig": "https://www.instagram.com/reel/C7KjHrBv2qO/"
+   }
+  ],
+  "orden": 22
  }
 ]
