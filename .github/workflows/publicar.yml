@@ -25,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
+        with:
+          node-version: 24 # Astro 7 pide Node 22.23 o más nuevo
   publicar:
     needs: armar
     runs-on: ubuntu-latest
