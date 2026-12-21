@@ -506,12 +506,14 @@ html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-p
 .m-qs-area a:hover{color:var(--activa-midnight);text-decoration:underline;text-underline-offset:4px}
 .m-qs-area a:hover .ic{transform:translateX(4px)}
 
-/* bienvenida en celular vertical: el equipo entero, la frase arriba sobre el azul */
+/* bienvenida en celular vertical: la foto llena el bloque sin relleno y muestra
+   lo más posible del equipo (la mitad del ancho); la frase va sobre el techo del salón */
 @media (max-width:720px) and (orientation:portrait){
-  .welcome-hero{background:var(--activa-midnight)}
-  .welcome-hero::after{display:none}
-  .welcome-hero__photo,.welcome-hero__photo[class]{object-fit:contain;object-position:50% 64%;animation:m-sube 1.2s var(--ease) both}
-  .welcome-hero__content .m-motto{text-shadow:none}
+  .welcome-hero{height:auto;min-height:0;aspect-ratio:3/4;max-height:100svh;padding:clamp(28px,9vw,44px) 18px 18px;justify-content:flex-start}
+  .welcome-hero__photo,.welcome-hero__photo[class]{object-fit:cover;object-position:50% 50%}
+  .welcome-hero__content{margin:0 auto auto;gap:14px}
+  .welcome-hero__content .m-motto span{font-size:clamp(19px,5.6vw,26px)}
+  .welcome-hero__content .m-motto b{font-size:clamp(34px,10vw,46px)}
 }
 
 /* "Más fotos" en celular: carrusel que se desliza de costado, con la siguiente asomando */
