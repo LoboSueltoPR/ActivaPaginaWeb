@@ -488,5 +488,20 @@ html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-p
 
 /* secciones alternadas: celeste de la marca (Electric al 16 % sobre blanco) */
 :root{--celeste-seccion:#D8EEF8}
-.m-sec--niebla .m-qs-area{background:#fff;padding:0 18px 18px}
 .m-sec--niebla .m-sec__cab p{color:var(--ink)}
+
+/* áreas en Conocé Activá: la foto es la tarjeta, con la solapa del área pegada al borde (sistema de diseño) */
+.m-qs-areas{gap:40px 24px}
+.m-qs-area{display:block;border:0;background:none;padding:0}
+.m-qs-area__foto{position:relative;aspect-ratio:4/3;border-radius:var(--radius-l);overflow:hidden;background:var(--activa-midnight)}
+.m-qs-area__foto img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .6s var(--ease)}
+.m-qs-area:hover .m-qs-area__foto img{transform:scale(1.03)}
+.m-qs-area__foto .m-sol{position:absolute;left:0;top:0}
+.m-qs-area h3{font-size:22px;margin:14px 0 6px}
+.m-qs-area p{margin:0 0 12px;color:var(--ink);font-size:16px}
+.m-qs-area ul{list-style:none;margin:0;padding:0;display:block}
+.m-qs-area li{border-top:1px solid #0244891f}
+.m-qs-area a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0;border:0;border-radius:0;color:var(--activa-midnight);font-weight:500;font-size:16px;text-decoration:none}
+.m-qs-area a .ic{width:18px;height:18px;color:var(--activa-electric-700);transition:transform .25s var(--ease)}
+.m-qs-area a:hover{color:var(--activa-midnight);text-decoration:underline;text-underline-offset:4px}
+.m-qs-area a:hover .ic{transform:translateX(4px)}

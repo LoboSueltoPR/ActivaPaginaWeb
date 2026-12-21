@@ -141,14 +141,18 @@
     try { lista = await fetch('assets/data/proyectos.json').then(r => r.json()); } catch (err) { console.error(err); }
     lista.sort((a, b) => (a.orden || 99) - (b.orden || 99));
     const cont = document.getElementById('qs-areas');
+    const usadas = new Set();
     cont.innerHTML = Object.keys(que).map((k, i) => {
       const a = AREAS[k];
       const pj = lista.filter(p => (p.areas || []).includes(k));
-      const extra = k === 'comunicacion' ? `<li><a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a></li>` : '';
-      return `<article class="m-qs-area m-aparece" style="--c:${a.color};--retraso:${(i % 3) * 70}ms">
+      const conFoto = pj.find(p => p.portada && !usadas.has(p.portada));
+      if (conFoto) usadas.add(conFoto.portada);
+      const extra = k === 'comunicacion' ? `<li><a href="index.html" data-transition data-return-hash="#coberturas">Coberturas<svg class="ic"><use href="#i-flecha"/></svg></a></li>` : '';
+      return `<article class="m-qs-area m-aparece" style="--retraso:${(i % 3) * 70}ms">
+        <div class="m-qs-area__foto">${conFoto ? `<img src="${escHTML(conFoto.portada)}" alt="" loading="lazy">` : ''}<span class="m-sol" style="--c:${a.color}">${escHTML(a.corto)}</span></div>
         <h3>${escHTML(a.nombre)}</h3>
         <p>${escHTML(que[k])}</p>
-        <ul>${pj.map(p => `<li><a href="proyecto.html?id=${encodeURIComponent(p.id)}" data-transition>${escHTML(p.nombre)}</a></li>`).join('')}${extra}</ul>
+        <ul>${pj.map(p => `<li><a href="proyecto.html?id=${encodeURIComponent(p.id)}" data-transition>${escHTML(p.nombre)}<svg class="ic"><use href="#i-flecha"/></svg></a></li>`).join('')}${extra}</ul>
       </article>`;
     }).join('');
     activarAparece(document);
