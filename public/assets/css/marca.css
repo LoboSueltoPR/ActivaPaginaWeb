@@ -505,3 +505,18 @@ html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-p
 .m-qs-area a .ic{width:18px;height:18px;color:var(--activa-electric-700);transition:transform .25s var(--ease)}
 .m-qs-area a:hover{color:var(--activa-midnight);text-decoration:underline;text-underline-offset:4px}
 .m-qs-area a:hover .ic{transform:translateX(4px)}
+
+/* bienvenida en celular vertical: el equipo entero, la frase arriba sobre el azul */
+@media (max-width:720px) and (orientation:portrait){
+  .welcome-hero{background:var(--activa-midnight)}
+  .welcome-hero::after{display:none}
+  .welcome-hero__photo,.welcome-hero__photo[class]{object-fit:contain;object-position:50% 64%;animation:m-sube 1.2s var(--ease) both}
+  .welcome-hero__content .m-motto{text-shadow:none}
+}
+
+/* "Más fotos" en celular: carrusel que se desliza de costado, con la siguiente asomando */
+@media (max-width:640px){
+  .m-grilla-fotos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%) 6px;scroll-padding-inline:calc(50vw - 50%);scrollbar-width:none}
+  .m-grilla-fotos::-webkit-scrollbar{display:none}
+  .m-grilla-fotos button{flex:0 0 82%;aspect-ratio:4/3;scroll-snap-align:center}
+}
