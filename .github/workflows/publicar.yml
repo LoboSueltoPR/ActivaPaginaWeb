@@ -1,0 +1,36 @@
+# Arma el sitio con Astro y lo publica en GitHub Pages.
+# Corre al subir cambios a main, todos los días a las 6 (para sumar los ensayos nuevos del panel)
+# y a mano desde la pestaña Actions.
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 9 * * *' # 6:00 en Argentina
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v3
+  publicar:
+    needs: armar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,48 +1,29 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conocé Activá · Juventudes y militancia</title>
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/marca.css" />
-  <link rel="icon" type="image/png" href="assets/img/logos/activa.png">
-</head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
-    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
-  </svg>
+---
+import Base from '../layouts/Base.astro';
+import { AREAS, proyectos, ruta, urlProyecto } from '../data/sitio';
+import type { AreaId } from '../data/tipos';
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" data-transition>
-        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
-      </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
-      <nav class="main-nav" id="mainNav">
-        <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
-        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
-        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a>
-      </nav>
-    </div>
-    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
-  </header>
+const que: Record<AreaId, string> = {
+    educacion: 'Alfabetización de las infancias, formación política de las juventudes y espacios con adolescencias.',
+    territorio: 'Trabajo sostenido en los barrios, con merenderos, centros comunitarios y sociedades de fomento.',
+    cultura: 'Festivales, música y talleres de arte en los territoriales.',
+    genero: 'ESI en los barrios, encuentros de reflexión y participación en espacios de políticas para la igualdad.',
+    salud: 'Promoción y prevención de la salud en los barrios, talleres de RCP y primeros auxilios, y deporte. Desde 2025.',
+    comunicacion: "Coberturas de movilizaciones, el podcast Activá 45' y entrevistas."
+  };
+// Cada área con la foto de su primer proyecto que no se haya usado en otra área
+const usadas = new Set<string>();
+const areas = (Object.keys(que) as AreaId[]).map(k => {
+  const pj = proyectos.filter(p => p.areas.includes(k));
+  const conFoto = pj.find(p => p.portada && !usadas.has(p.portada));
+  if (conFoto?.portada) usadas.add(conFoto.portada);
+  return { k, a: AREAS[k], que: que[k], pj, foto: conFoto?.portada };
+});
+---
+<Base titulo="Conocé Activá · Juventudes y militancia" descripcion="Quiénes somos: las seis áreas de Activá Juventudes, los barrios donde trabajamos y nuestros pilares.">
 
-  <main>
     <section class="m-qs-hero" aria-label="Activá Juventudes">
-      <img src="assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes en una foto grupal" fetchpriority="high">
+      <img src="/assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes en una foto grupal" fetchpriority="high">
       <div class="m-qs-hero__pie">
         <h1 class="m-motto"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
       </div>
@@ -57,11 +38,23 @@
     <section class="m-sec m-sec--niebla" aria-labelledby="areas-titulo">
       <div class="container">
         <div class="m-sec__cab m-aparece"><div><h2 id="areas-titulo">Seis áreas, un mismo equipo</h2><p>Cada área planifica sus proyectos y comparte recursos con las demás. Todos los meses nos encontramos en una reunión general.</p></div></div>
-        <div class="m-qs-areas" id="qs-areas"></div>
+        <div class="m-qs-areas" id="qs-areas">
+          {areas.map((x, i) => (
+            <article class="m-qs-area m-aparece" style={`--retraso:${(i % 3) * 70}ms`}>
+              <div class="m-qs-area__foto">{x.foto && <img src={ruta(x.foto)} alt="" loading="lazy" />}<span class="m-sol" style={`--c:${x.a.color}`}>{x.a.corto}</span></div>
+              <h3>{x.a.nombre}</h3>
+              <p>{x.que}</p>
+              <ul>
+                {x.pj.map(p => <li><a href={urlProyecto(p.id)} data-transition>{p.nombre}<svg class="ic"><use href="#i-flecha"/></svg></a></li>)}
+                {x.k === 'comunicacion' && <li><a href="/coberturas/" data-transition>Coberturas<svg class="ic"><use href="#i-flecha"/></svg></a></li>}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
-    <div class="m-franja" aria-hidden="true"><img src="assets/img/destacados/4ta-marcha.jpg" alt="" loading="lazy"></div>
+    <div class="m-franja" aria-hidden="true"><img src="/assets/img/destacados/4ta-marcha.jpg" alt="" loading="lazy"></div>
 
     <section class="m-sec" aria-labelledby="barrios-titulo">
       <div class="container m-mapa-sec">
@@ -76,7 +69,7 @@
           </ol>
         </div>
         <figure class="m-mapa m-revela" id="mapa">
-          <img src="assets/img/mapa-bahia.png" alt="Mapa de Bahía Blanca con los cuatro barrios donde trabaja Activá" loading="lazy" width="2200" height="1770">
+          <img src="/assets/img/mapa-bahia.png" alt="Mapa de Bahía Blanca con los cuatro barrios donde trabaja Activá" loading="lazy" width="2200" height="1770">
           <span class="m-pin m-pin--centro" style="--x:59.2%;--y:40.4%"><i></i><em>Centro</em></span>
           <span class="m-pin" data-b="9-de-noviembre" style="--x:81.3%;--y:37.7%;--d:0ms"><i></i><em>9 de Noviembre</em></span>
           <span class="m-pin" data-b="villa-talleres" style="--x:71.6%;--y:76.8%;--d:120ms"><i></i><em>Villa Talleres</em></span>
@@ -107,55 +100,13 @@
           <p>Una coordinación general compartida, votada según el estatuto que aprobamos por unanimidad el 5 de octubre de 2025.</p>
           <p>Reuniones generales, de referentes y por área, con mecanismos de votación para que cada voz tenga el mismo peso.</p>
         </div>
-        <img class="m-org__img m-aparece" style="--retraso:70ms" src="assets/img/activa/organigrama.png" alt="Organigrama de Activá Juventudes" loading="lazy">
+        <img class="m-org__img m-aparece" style="--retraso:70ms" src="/assets/img/activa/organigrama.png" alt="Organigrama de Activá Juventudes" loading="lazy">
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer m-pie">
-    <div class="container">
-      <img src="assets/img/logos/logo-negativo.png" alt="Activá">
-      <div>
-        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
-        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
-      </div>
-      <nav aria-label="Redes de Activá">
-        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/areas.js"></script>
-  <script>
-  (async function () {
-    const que = {
-      educacion: 'Alfabetización de las infancias, formación política de las juventudes y espacios con adolescencias.',
-      territorio: 'Trabajo sostenido en los barrios, con merenderos, centros comunitarios y sociedades de fomento.',
-      cultura: 'Festivales, música y talleres de arte en los territoriales.',
-      genero: 'ESI en los barrios, encuentros de reflexión y participación en espacios de políticas para la igualdad.',
-      salud: 'Promoción y prevención de la salud en los barrios, talleres de RCP y primeros auxilios, y deporte. Desde 2025.',
-      comunicacion: "Coberturas de movilizaciones, el podcast Activá 45' y entrevistas."
-    };
-    let lista = [];
-    try { lista = await fetch('assets/data/proyectos.json').then(r => r.json()); } catch (err) { console.error(err); }
-    lista.sort((a, b) => (a.orden || 99) - (b.orden || 99));
-    const cont = document.getElementById('qs-areas');
-    const usadas = new Set();
-    cont.innerHTML = Object.keys(que).map((k, i) => {
-      const a = AREAS[k];
-      const pj = lista.filter(p => (p.areas || []).includes(k));
-      const conFoto = pj.find(p => p.portada && !usadas.has(p.portada));
-      if (conFoto) usadas.add(conFoto.portada);
-      const extra = k === 'comunicacion' ? `<li><a href="index.html" data-transition data-return-hash="#coberturas">Coberturas<svg class="ic"><use href="#i-flecha"/></svg></a></li>` : '';
-      return `<article class="m-qs-area m-aparece" style="--retraso:${(i % 3) * 70}ms">
-        <div class="m-qs-area__foto">${conFoto ? `<img src="${escHTML(conFoto.portada)}" alt="" loading="lazy">` : ''}<span class="m-sol" style="--c:${a.color}">${escHTML(a.corto)}</span></div>
-        <h3>${escHTML(a.nombre)}</h3>
-        <p>${escHTML(que[k])}</p>
-        <ul>${pj.map(p => `<li><a href="proyecto.html?id=${encodeURIComponent(p.id)}" data-transition>${escHTML(p.nombre)}<svg class="ic"><use href="#i-flecha"/></svg></a></li>`).join('')}${extra}</ul>
-      </article>`;
-    }).join('');
+  <script is:inline slot="scripts">
     activarAparece(document);
+    (function () {
     // tocar un barrio en la lista lo marca en el mapa
     const mapa = document.getElementById('mapa');
     document.querySelectorAll('#barrios li').forEach(li => {
@@ -164,7 +115,6 @@
       li.addEventListener('mouseleave', () => marcar(false));
       li.addEventListener('click', () => { document.querySelectorAll('#barrios li.is-on').forEach(o => o !== li && o.dispatchEvent(new Event('mouseleave'))); marcar(!li.classList.contains('is-on')); });
     });
-  })();
+    })();
   </script>
-</body>
-</html>
+</Base>

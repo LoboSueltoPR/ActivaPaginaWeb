@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import CoberturasPorAnio from '../../components/CoberturasPorAnio.astro';
+---
+<Base titulo="Coberturas · Activá" descripcion="Marchas y actos a los que fue Activá Juventudes, con fotos y entrevistas." claseMain="m-sec m-sec--niebla">
+  <div class="container">
+    <div class="m-sec__cab m-aparece"><div><h1 style="font-size:clamp(34px,5vw,56px);margin:0">Coberturas</h1><p>Marchas y actos a los que fuimos, con fotos y entrevistas.</p></div></div>
+    <CoberturasPorAnio />
+  </div>
+  <script is:inline slot="scripts">activarAparece(document);</script>
+</Base>

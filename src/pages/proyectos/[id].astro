@@ -1,0 +1,153 @@
+---
+// Un proyecto, contado como relato: portada y resumen; cada párrafo con un grupo de fotos;
+// después cada año con sus propias fotos; lo que sobra de la galería, en una grilla pareja.
+import Base from '../../layouts/Base.astro';
+import Solapas from '../../components/Solapas.astro';
+import Visor from '../../components/Visor.astro';
+import { aniosTexto, proyectos, ruta } from '../../data/sitio';
+import type { Proyecto } from '../../data/tipos';
+
+export function getStaticPaths() {
+  return proyectos.map(p => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Proyecto };
+const ed = (p.ediciones ?? []).slice().sort((a, b) => b.anio - a.anio);
+const galeria = (p.galeria ?? []).filter(f => f !== p.portada);
+const desc = p.descripcion ?? [];
+const porParrafo = desc.length ? Math.min(3, Math.floor(galeria.length / desc.length)) : 0;
+const grupos = desc.map((_, k) => galeria.slice(k * porParrafo, (k + 1) * porParrafo));
+const resto = galeria.slice(desc.length * porParrafo);
+
+// todas las fotos, en orden de aparición, para el visor
+const todas: string[] = [];
+const idx = (u: string) => { let k = todas.indexOf(u); if (k < 0) { todas.push(u); k = todas.length - 1; } return k; };
+const textos = (e: (typeof ed)[number]) => e.textos ?? (e.texto ? [e.texto] : []);
+
+// mosaico: hasta 4 fotos, la primera manda
+type Tesela = { f: string; i: number; mas: number };
+const mosaico = (fotos: string[]): Tesela[] => fotos.slice(0, 4).map((f, k) => ({ f, i: idx(f), mas: k === 3 && fotos.length > 4 ? fotos.length - 4 : 0 }));
+
+const portadaI = p.portada ? idx(p.portada) : -1;
+const relato = desc.map((t, k) => ({ t, fotos: mosaico(grupos[k]), n: Math.min(grupos[k].length, 4) }));
+const anios = ed.map(e => ({ e, fotos: mosaico(e.fotos ?? []), n: Math.min((e.fotos ?? []).length, 4) }));
+ed.forEach(e => (e.fotos ?? []).slice(4).forEach(idx));
+const restoI = resto.map(f => ({ f, i: idx(f) }));
+const datos = p.datos ?? [];
+---
+<Base titulo={`${p.nombre} · Activá`} descripcion={p.resumen} imagen={p.portada ? ruta(p.portada) : undefined} claseMain="m-pp">
+  <div class="container">
+    <a class="m-volver" href="/" data-transition data-return-hash="#proyectos"><svg class="ic"><use href="#i-volver"/></svg>Todos los proyectos</a>
+    <div id="proyecto" data-fotos={JSON.stringify(todas.map(ruta))}>
+      <header class="m-pjh">
+        <div class="m-pjh__texto m-aparece">
+          <Solapas areas={p.areas} clase="m-pp__sols" />
+          <h1>{p.nombre}</h1>
+          <span class="m-pp__anios">{aniosTexto(p)}</span>
+          {p.resumen && <p>{p.resumen}</p>}
+        </div>
+        {p.portada && (
+          <button type="button" class="m-pjh__foto m-revela" data-i={portadaI} aria-label="Ver foto"><img src={ruta(p.portada)} alt="" fetchpriority="high" /></button>
+        )}
+      </header>
+
+      {desc.length > 0 ? (
+        <div class="m-relato">
+          {relato.map((r, k) => (
+            <section class:list={['m-relato__paso', { 'm-relato__paso--solo': !r.fotos.length }]}>
+              <div class="m-relato__texto m-aparece">
+                <p class:list={{ 'm-relato__lead': k === 0 }}>{r.t}</p>
+                {k === 0 && datos.length > 0 && (
+                  <div class="m-datos m-aparece">{datos.map(d => <div><b>{d.n}</b><span>{d.t}</span></div>)}</div>
+                )}
+              </div>
+              {r.fotos.length > 0 && (
+                <div class={`m-mosaico m-mosaico--${r.n}`}>
+                  {r.fotos.map((m, j) => (
+                    <button type="button" class="m-revela" style={`--retraso:${j * 90}ms`} data-i={m.i} aria-label="Ver foto">
+                      <img src={ruta(m.f)} alt="" loading="lazy" />{m.mas > 0 && <span class="m-mosaico__mas">+{m.mas}</span>}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      ) : datos.length > 0 && (
+        <div class="m-datos m-aparece">{datos.map(d => <div><b>{d.n}</b><span>{d.t}</span></div>)}</div>
+      )}
+
+      {anios.length > 0 && (
+        <>
+          <h2 class="m-aparece">{anios.length > 1 ? 'Año por año' : 'Qué hicimos'}</h2>
+          <ol class="m-anios-pj">
+            {anios.map(({ e, fotos, n }) => (
+              <li class:list={['m-anio-pj', { 'm-anio-pj--solo': !fotos.length }]}>
+                <b class="m-anio-pj__n m-aparece">{e.anio}</b>
+                <div class="m-anio-pj__cuerpo">
+                  <div class="m-aparece">
+                    {e.titulo && <h3>{e.titulo}</h3>}
+                    {textos(e).map(t => <p>{t}</p>)}
+                    {e.ig && (
+                      <p class="m-anio-pj__links"><a class="m-link" href={e.ig} target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a></p>
+                    )}
+                  </div>
+                  {fotos.length > 0 && (
+                    <div class={`m-mosaico m-mosaico--${n}`}>
+                      {fotos.map((m, j) => (
+                        <button type="button" class="m-revela" style={`--retraso:${j * 90}ms`} data-i={m.i} aria-label="Ver foto">
+                          <img src={ruta(m.f)} alt="" loading="lazy" />{m.mas > 0 && <span class="m-mosaico__mas">+{m.mas}</span>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {(p.videos ?? []).length > 0 && (
+        <>
+          <h2 class="m-aparece">Videos</h2>
+          <div class="m-videos m-aparece">
+            {p.videos!.map(v => (
+              <div>
+                <div class="m-video"><iframe src={`https://www.youtube-nocookie.com/embed/${v.id}`} title={v.titulo} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                <p class="m-video-titulo">{v.titulo}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {restoI.length > 0 && (
+        <>
+          <h2>Más fotos</h2>
+          <div class="m-grilla-fotos">
+            {restoI.map(r => <button type="button" data-i={r.i} aria-label="Ver foto"><img src={ruta(r.f)} alt="" /></button>)}
+          </div>
+        </>
+      )}
+
+      {p.ig && !anios.length && (
+        <p style="margin-top:28px"><a class="m-link" href={p.ig} target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a></p>
+      )}
+    </div>
+  </div>
+
+  <Visor slot="despues" />
+
+  <Fragment slot="scripts">
+    <script is:inline src="/assets/js/galeria.js"></script>
+    <script is:inline>
+      (function () {
+        const cont = document.getElementById('proyecto');
+        const fotos = JSON.parse(cont.dataset.fotos || '[]');
+        if (fotos.length) activarGaleria(cont, fotos);
+        activarAparece(document);
+      })();
+    </script>
+  </Fragment>
+</Base>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Visor from '../../components/Visor.astro';
+import { coberturas, fechaLarga, fotosCobertura, ruta } from '../../data/sitio';
+import type { Cobertura } from '../../data/tipos';
+
+export function getStaticPaths() {
+  return coberturas.map(c => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props as { c: Cobertura };
+const fotos = fotosCobertura(c);
+---
+<Base titulo={`${c.titulo} · Coberturas · Activá`} descripcion={c.texto?.[0]} imagen={ruta(c.foto)} claseMain="m-pp">
+  <div class="container">
+    <a class="m-volver" href="/" data-transition data-return-hash="#coberturas"><svg class="ic"><use href="#i-volver"/></svg>Todas las coberturas</a>
+    <div id="cobertura" data-fotos={JSON.stringify(fotos)}>
+      <header class="m-cob__cab m-aparece">
+        <span class="m-sol" style="--c:var(--activa-midnight)">Cobertura</span>
+        <h1>{c.titulo}</h1>
+        <p class="m-pp__anios">{fechaLarga(c.fecha)}{c.lugar && ` · ${c.lugar}`}</p>
+        {(c.texto ?? []).map(t => <p class="m-cob__texto">{t}</p>)}
+      </header>
+      {!fotos.length && !c.video && c.foto && (
+        <div class="m-pp__foto m-aparece" style="max-width:560px;margin-bottom:24px"><img src={ruta(c.foto)} alt="" /></div>
+      )}
+      {fotos.length > 0 && (
+        <div class="m-galeria" id="galeria">
+          {fotos.map((u, i) => <button type="button" class="m-galeria__item" data-i={i} aria-label={`Ver foto ${i + 1} de ${fotos.length}`}><img src={u} alt="" /></button>)}
+        </div>
+      )}
+      {c.video && (
+        <section class="m-cob__video m-aparece">
+          <h2>{c.videoTitulo ?? (fotos.length ? 'Entrevistas en la marcha' : 'Video')}</h2>
+          <blockquote class="instagram-media" data-instgrm-permalink={c.video} data-instgrm-version="14"></blockquote>
+        </section>
+      )}
+    </div>
+  </div>
+
+  <Visor slot="despues" />
+
+  <Fragment slot="scripts">
+    <script is:inline src="/assets/js/galeria.js"></script>
+    {c.video && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
+    <script is:inline>
+      (function () {
+        const cont = document.getElementById('cobertura');
+        const fotos = JSON.parse(cont.dataset.fotos || '[]');
+        if (fotos.length) activarGaleria(document.getElementById('galeria'), fotos);
+        activarAparece(document);
+      })();
+    </script>
+  </Fragment>
+</Base>

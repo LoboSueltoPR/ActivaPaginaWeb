@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaProyecto from '../components/TarjetaProyecto.astro';
+import TarjetaEnsayo from '../components/TarjetaEnsayo.astro';
+import CoberturasPorAnio from '../components/CoberturasPorAnio.astro';
+import { AREAS, proyectos } from '../data/sitio';
+import { getEnsayos } from '../data/ensayos';
+import type { AreaId } from '../data/tipos';
+
+const ensayos = await getEnsayos();
+const presentes = (Object.keys(AREAS) as AreaId[]).filter(k => proyectos.some(p => p.areas.includes(k)));
+---
+<Base titulo="Activá · Juventudes y militancia" inicio>
+  <Fragment slot="antes">
+  <section class="welcome-hero" id="bienvenida">
+    <img class="welcome-hero__photo" src="/assets/img/inicio/activa-2026.jpg" alt="Integrantes de Activá Juventudes con las remeras de la agrupación" fetchpriority="high">
+    <div class="welcome-hero__content">
+      <h1 class="m-motto" id="bienvenida-titulo"><span>Mejor que decir,</span> <b>es hacer.</b></h1>
+      <a class="m-entrar" href="#contenido"><span>Entrar</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <p class="welcome-hero__hint">Conocé todo lo que hacemos desde Activá Juventudes</p>
+  </section>
+  </Fragment>
+
+    <section class="hero m-destacados" id="novedades" aria-label="Destacados">
+      <div class="container">
+        <div class="carousel m-carrusel" id="heroCarousel" aria-roledescription="carrusel" data-autoplay="7000">
+          <div class="carousel-track">
+            <article class="slide is-active">
+              <a class="slide-link m-dest" href="/proyectos/de-regreso-al-indio/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/de-regreso-al-indio-escenario.jpg" alt="" fetchpriority="high"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--area-cultura-txt)">Cultura</span><h2>De Regreso al Indio</h2><p>Scaramanzia tocó Oktubre completo en el Parque Boronat, el 18 de octubre, ante cerca de 950 personas.</p><span class="m-dest__ir">Ver el festival <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link m-dest" href="/proyectos/foro-debate-joven/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/foro.jpg" alt="" loading="lazy"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--area-educacion-txt)">Educación</span><h2>Foro de Debate Joven</h2><p>Cuatro ediciones desde 2023 para debatir los temas que atraviesan a las juventudes. En la última participaron 100 jóvenes.</p><span class="m-dest__ir">Ver las cuatro ediciones <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link m-dest" href="/coberturas/2026-4ta-marcha-universitaria/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/4ta-marcha.jpg" alt="" loading="lazy"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--activa-midnight)">Cobertura</span><h2>4ª Marcha Federal Universitaria</h2><p>12 de mayo de 2026, en defensa de la educación pública y por la Ley de Financiamiento Universitario.</p><span class="m-dest__ir">Ver las fotos <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link m-dest" href="/proyectos/activa-45/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/activa-45.jpg" alt="" loading="lazy"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--area-comunicacion-txt)">Comunicación</span><h2>Activá 45'</h2><p>El podcast en video de Activá: tres temporadas de conversaciones en vivo por YouTube.</p><span class="m-dest__ir">Ver los episodios <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link m-dest" href="/coberturas/2026-8m/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/8m.jpg" alt="" loading="lazy"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--activa-midnight)">Cobertura</span><h2>8M</h2><p>9 de marzo de 2026: la marcha por el Día Internacional de la Mujer en Bahía Blanca.</p><span class="m-dest__ir">Ver las fotos <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+            <article class="slide">
+              <a class="slide-link m-dest" href="/proyectos/chipi-chipi/" data-transition="" data-return-hash="#novedades">
+                <div class="m-dest__foto"><img src="/assets/img/destacados/chipi-chipi.jpg" alt="" loading="lazy"></div>
+                <div class="m-dest__texto"><span class="m-sol" style="--c:var(--area-cultura-txt)">Cultura</span><h2>Chipi Chipi</h2><p>El homenaje a Charly García que abrió el ciclo de festivales, en la Casa de la Cultura de la UNS.</p><span class="m-dest__ir">Ver el festival <svg class="ic"><use href="#i-flecha"/></svg></span></div>
+              </a>
+            </article>
+          </div>
+          <button class="carousel-btn prev" data-dir="-1" type="button" aria-label="Anterior"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="carousel-btn next" data-dir="1" type="button" aria-label="Siguiente"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="carousel-dots" id="heroDots" aria-label="Elegir destacado"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec m-sec--niebla" id="quienes" aria-labelledby="quienes-titulo">
+      <div class="container m-somos">
+        <img class="m-aparece" src="/assets/img/activa/equipo.jpg" alt="Integrantes de Activá en una reunión" loading="lazy">
+        <div class="m-aparece" style="--retraso:70ms">
+          <h2 id="quienes-titulo">Quiénes somos</h2>
+          <p class="m-manif m-manif--chico"><span>Activá</span> <span>–</span> <span>juventudes</span> <span>y</span> <span>militancia</span> <span>busca</span> <span>ser</span> <span>una</span> <span>prueba</span> <span>de</span> <span>que</span> <span>la</span> <span>juventud</span> <span>aún</span> <span>cree</span> <span>en</span> <span>su</span> <span>propia</span> <span>agencia,</span> <span>en</span> <span>sus</span> <span>demandas</span> <span>originales</span> <span>y</span> <span>en</span> <span>la</span> <span>refundación</span> <span>de</span> <span>una</span> <span>política</span> <span>al</span> <span>servicio</span> <span>de</span> <span>las</span> <span>personas,</span> <span>transformando</span> <span>desde</span> <span>la</span> <span>acción</span> <span>y</span> <span>con</span> <span>dos</span> <span>direcciones</span> <span>claras:</span> <span>desde</span> <span>atrás</span> <span>hacia</span> <span>adelante,</span> <span>y</span> <span>desde</span> <span>abajo</span> <span>hacia</span> <span>arriba.</span></p>
+          <p>Trabajamos en seis áreas: Educación, Territorio y Desarrollo Social, Cultura y Sector Urbano, Género y Diversidades, Salud y Deporte, y Comunicación.</p>
+          <a class="m-btn" href="/quienes-somos/" data-transition="">Conocé Activá <svg class="ic"><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="proyectos" aria-labelledby="proyectos-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece"><div><h2 id="proyectos-titulo">Proyectos</h2></div></div>
+        <ul class="m-filtro" id="proyectos-filtro" aria-label="Filtrar proyectos por área">
+          <li><button type="button" data-area="" aria-pressed="true">Todas</button></li>
+          {presentes.map(k => <li><button type="button" data-area={k} aria-pressed="false" style={`--c:${AREAS[k].color}`}><i aria-hidden="true"></i>{AREAS[k].corto}</button></li>)}
+        </ul>
+        <p class="m-filtro__cuenta" id="proyectos-cuenta" aria-live="polite">{proyectos.length} proyectos</p>
+        <div class="m-grilla" id="proyectos-grilla">
+          {proyectos.map((p, i) => <TarjetaProyecto p={p} i={i} />)}
+          <p class="m-vacio" id="proyectos-vacio" hidden>Todavía no hay proyectos de esta área.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec" id="ensayos" aria-labelledby="ensayos-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece"><div><h2 id="ensayos-titulo">Ensayos</h2><p>Textos firmados por integrantes de Activá.</p></div></div>
+        <div class="m-ensayos" id="ensayos-lista">
+          {ensayos.map((e, i) => <TarjetaEnsayo e={e} i={i} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="m-sec m-sec--niebla" id="coberturas" aria-labelledby="coberturas-titulo">
+      <div class="container">
+        <div class="m-sec__cab m-aparece"><div><h2 id="coberturas-titulo">Coberturas</h2><p>Marchas y actos a los que fuimos, con fotos y entrevistas.</p></div></div>
+        <CoberturasPorAnio volver="#coberturas" />
+      </div>
+    </section>
+
+  <Fragment slot="scripts">
+    <script is:inline src="/assets/js/filtro.js"></script>
+    <script is:inline src="/assets/js/ensayos-nuevos.js"></script>
+    <script is:inline>activarAparece(document);</script>
+  </Fragment>
+</Base>

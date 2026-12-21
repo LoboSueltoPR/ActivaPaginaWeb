@@ -1,66 +1,69 @@
-# Estructura del proyecto
+# Activá Juventudes y Militancia · sitio web
+
+Sitio de [activajuventudesymilitancia.com.ar](https://activajuventudesymilitancia.com.ar), hecho con [Astro](https://astro.build) y TypeScript. Se publica solo en GitHub Pages.
+
+## Cómo trabajar
 
 ```
-ActivaPaginaWeb/
-├─ index.html
-├─ quienes-somos.html
-├─ proyectos/
-│  ├─ index.html
-│  ├─ activa-45.html
-│  ├─ activa-barrio.html
-│  ├─ club-espectadores.html
-│  ├─ festival-word.html
-│  ├─ foro.html
-│  └─ videoclips.html
-└─ assets/
-   ├─ css/
-   │  └─ styles.css
-   ├─ js/
-   │  └─ main.js
-   └─ img/
-      ├─ activa/        (fotos institucionales: grupo.jpg, equipo.jpg, organigrama.png)
-      ├─ blog/          (portadas para notas y artículos)
-      ├─ coberturas/    (galerías estilo masonry de eventos)
-      ├─ ediciones/     (imágenes para "Ediciones anteriores")
-      ├─ logos/         (variantes del logo: logo.svg, logo-alt.png)
-      ├─ noticias/      (slides del hero principal: 01.jpg, 02.jpg, 03.jpg, ...)
-      ├─ proyectos/     (covers de cada proyecto destacado en el home)
-      ├─ redes/         (iconos de redes sociales: instagram.png, youtube.png, spotify.png)
-      └─ videoclips/    (thumbnails y fotos de apoyo para esta sección)
+npm install
+npm run dev        # http://localhost:4321, se actualiza al guardar
+npm run build      # arma el sitio en dist/
+npm run check      # revisa los tipos de TypeScript
 ```
 
-## Dónde reemplazar imágenes
-- **Carrusel principal**: `assets/img/noticias/01.jpg`, `02.jpg`, `03.jpg`.
-- **Bloque Activá (foto grupal)**: `assets/img/activa/grupo.jpg`.
-- **Tarjetas de proyectos**: `assets/img/proyectos/*.jpg`.
-- **Organigrama**: `assets/img/activa/organigrama.png`.
-- **Coberturas (masonry)**: sumar o reemplazar imágenes en `assets/img/coberturas/`.
-- **Videoclips**: usar las piezas en `assets/img/videoclips/` como fondos o covers.
-- **Redes sociales**: iconos disponibles en `assets/img/redes/`.
+## Direcciones
 
-## Contenido y secciones
-El sitio incluye accesos directos a:
-- Quiénes somos · Organigrama · Historia · Pilares fundamentales.
-- Proyectos (Activá 45’, Activá tu barrio, Proyecto de alfabetización, Club de espectadores, Festival de rap - Word, Ediciones anteriores, Activá videoclips, Foro de debate joven).
-- Ediciones (1era / 2da / 3ra).
-- Blog → Substack.
-- Coberturas.
+| Página | Dirección |
+| --- | --- |
+| Inicio (carrusel, quiénes somos, proyectos, ensayos y coberturas) | `/` |
+| Conocé Activá | `/quienes-somos/` |
+| Un proyecto | `/proyectos/<id>/`, por ejemplo `/proyectos/chipi-chipi/` |
+| Una cobertura | `/coberturas/<id>/`, y todas en `/coberturas/` |
+| Un ensayo | `/ensayos/<título-sin-acentos>/` |
+| Panel de ensayos | `/admin-ensayos.html` |
 
-> El botón **“Ver más”** del bloque Activá lleva a la sección “Quiénes somos”. Ajustá los enlaces según las páginas internas que tengas publicadas.
+Las direcciones viejas (`proyectos/foro.html`, `ensayo.html?id=…`, `coberturas/marcha-8m.html`, etc.) redirigen a las nuevas.
+
+## Dónde está cada cosa
+
+```
+src/
+├─ data/
+│  ├─ proyectos.json        proyectos: textos, años, fotos, ediciones, videos, orden
+│  ├─ coberturas.json       coberturas: fecha, texto y cantidad de fotos
+│  ├─ ensayos-archivo.json  ensayos que estaban en Substack
+│  ├─ ensayos-datos.json    correcciones a los ensayos del panel (fecha, área, autor)
+│  ├─ tipos.ts              forma de cada dato
+│  ├─ sitio.ts              áreas, orden y funciones de fechas y rutas
+│  └─ ensayos.ts            junta el archivo con los ensayos del panel (Firestore)
+├─ layouts/Base.astro       encabezado, pie e íconos de todas las páginas
+├─ components/              tarjetas de proyecto, ensayo y cobertura, solapas, visor
+└─ pages/                   una página por dirección
+public/
+├─ assets/css/              tokens.css (variables), styles.css (base) y marca.css (marca)
+├─ assets/js/               menú, carrusel, filtro, visor y animaciones
+├─ assets/img/              todas las fotos
+├─ admin-ensayos.html       panel para cargar ensayos
+└─ CNAME                    dominio
+```
+
+### Sumar o cambiar contenido
+
+- **Proyecto:** editar `src/data/proyectos.json`. `orden` decide el lugar en el inicio (1 es el primero). Las fotos van en `public/assets/img/proyectos/<id>/` y en el JSON se escriben como `assets/img/proyectos/<id>/01.jpg`.
+- **Cobertura:** sumar una entrada en `src/data/coberturas.json` y las fotos numeradas `01.jpg`, `02.jpg`… en `public/assets/img/coberturas/<id>/`. `fotos` es la cantidad.
+- **Ensayo:** cargarlo desde el panel. Aparece en el inicio en el momento (se lee de Firestore en el navegador) y queda con su propia dirección en el armado diario de las 6.
+
+## Publicación
+
+El workflow `.github/workflows/publicar.yml` arma y publica el sitio cada vez que se sube algo a `main`, todos los días a las 6 y a mano desde la pestaña **Actions**. En la configuración del repositorio, **Settings → Pages → Source** tiene que estar en **GitHub Actions**.
 
 ## Sistema de diseño
 
-La referencia completa está en `docs/sistema-de-diseno.html`. Lo que hay que respetar en cualquier cambio:
+La referencia completa está en `public/docs/sistema-de-diseno.html` (en el sitio, `/docs/sistema-de-diseno.html`). Lo que hay que respetar en cualquier cambio:
 
-- Colores y medidas, solo con las variables de `assets/css/tokens.css`. La marca va en `assets/css/marca.css`, que se carga después de `styles.css`.
+- Colores y medidas, solo con las variables de `public/assets/css/tokens.css`. La marca va en `marca.css`, que se carga después de `styles.css`.
 - Títulos en League Spartan, texto en Roboto, ensayos y la frase "Mejor que decir, es hacer." en Roboto Slab.
-- Cada área tiene su color y su solapa (`.m-sol`). Los sellos de área están en `assets/img/sellos/`.
+- Cada área tiene su color y su solapa (`.m-sol`), pegada al borde de la foto. La foto es la tarjeta: sin cajas ni bordes de color.
 - Nada de emojis: íconos SVG de línea.
-- Nada de textos de relleno: cada texto da un dato (fecha, lugar, nombre o cifra).
+- Nada de textos de relleno ni estadísticas sueltas: cada texto da un dato (fecha, lugar, nombre o cifra que mida algo).
 - Revisar cada cambio a 375, 768, 1366×768 y 1440 px: nada se corta, tampoco al filtrar por área.
-
-## Contenido
-
-- Proyectos: `assets/data/proyectos.json`. El inicio y `proyecto.html?id=` se arman desde ahí.
-- Coberturas: `assets/data/coberturas.json`.
-- Ensayos: los del panel (Firebase) más los de Substack en `assets/data/ensayos-archivo.json`.

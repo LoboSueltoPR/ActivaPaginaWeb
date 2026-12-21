@@ -1,0 +1,7 @@
+---
+import type { AreaId } from '../data/tipos';
+import { AREAS } from '../data/sitio';
+interface Props { areas: AreaId[]; clase?: string }
+const { areas, clase = 'm-sols' } = Astro.props;
+---
+<div class={clase}>{areas.filter(a => AREAS[a]).map(a => <span class="m-sol" style={`--c:${AREAS[a].color}`}>{AREAS[a].corto}</span>)}</div>

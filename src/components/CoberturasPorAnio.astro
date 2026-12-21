@@ -1,0 +1,27 @@
+---
+import { coberturas, partesFecha, ruta, urlCobertura } from '../data/sitio';
+interface Props { volver?: string }
+const { volver } = Astro.props;
+const anios = [...new Set(coberturas.map(c => c.fecha.slice(0, 4)))];
+---
+<div class="m-anios">
+  {anios.map(a => {
+    const del = coberturas.filter(c => c.fecha.startsWith(a));
+    return (
+      <section class="m-anio m-aparece" aria-label={`Coberturas de ${a}`}>
+        <div class="m-anio__cab"><b>{a}</b><span>{del.length} {del.length === 1 ? 'cobertura' : 'coberturas'}</span></div>
+        <div class="m-cobs">
+          {del.map(c => {
+            const f = partesFecha(c.fecha);
+            return (
+              <a class="m-cb" href={urlCobertura(c.id)} data-transition data-return-hash={volver}>
+                <img src={ruta(c.foto)} alt="" loading="lazy" />
+                <div><time datetime={c.fecha}><b>{f.dia}</b>{f.mes}</time><span><strong>{c.titulo}</strong>{c.lugar}</span></div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
+</div>

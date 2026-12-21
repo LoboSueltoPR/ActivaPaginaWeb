@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { fechaLarga } from '../../data/sitio';
+import { getEnsayos } from '../../data/ensayos';
+import type { Ensayo } from '../../data/tipos';
+
+export async function getStaticPaths() {
+  return (await getEnsayos()).map(e => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Ensayo };
+---
+<Base titulo={`${e.titulo} · Activá`} descripcion={e.subtitulo ?? `Ensayo de ${e.autor}`} imagen={e.portada}>
+  <article id="ep-article">
+    <div class="ep-back-bar"><div class="container">
+      <a class="ep-back-link" href="/" data-transition data-return-hash="#ensayos">← Volver a Ensayos</a>
+    </div></div>
+    <div class:list={['ep-hero', { 'no-image': !e.portada }]}>
+      {e.portada && <img src={e.portada} alt={e.titulo} />}
+      <div class="ep-hero__overlay">
+        <h1>{e.titulo}</h1>
+        {e.subtitulo && <p class="ep-subtitle">{e.subtitulo}</p>}
+        <div class="ep-meta">
+          <span class="ep-meta__author">{e.autor}</span>
+          {e.fecha && <span>{fechaLarga(e.fecha)}</span>}
+        </div>
+      </div>
+    </div>
+    <div class="ep-body">
+      <div class="ep-prose" set:html={e.texto} />
+    </div>
+  </article>
+</Base>

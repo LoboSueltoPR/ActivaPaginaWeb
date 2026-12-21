@@ -1,0 +1,17 @@
+---
+import type { Proyecto } from '../data/tipos';
+import { AREAS, aniosTexto, ruta, urlProyecto } from '../data/sitio';
+import Solapas from './Solapas.astro';
+interface Props { p: Proyecto; i: number }
+const { p, i } = Astro.props;
+const color = AREAS[p.areas[0]]?.color ?? 'var(--activa-midnight)';
+---
+<a class="m-pj m-aparece" style={`--retraso:${(i % 3) * 70}ms`} href={urlProyecto(p.id)} data-transition data-return-hash="#proyectos" data-areas={p.areas.join(' ')}>
+  <div class:list={['m-pj__foto', { 'm-pj__foto--sin': !p.portada }]} style={`--c:${color}`}>
+    {p.portada ? <img src={ruta(p.portada)} alt="" loading="lazy" /> : <span aria-hidden="true">{p.nombre}</span>}
+    <Solapas areas={p.areas} />
+  </div>
+  <h3>{p.nombre}</h3>
+  <span class="m-pj__anios">{aniosTexto(p)}</span>
+  {p.resumen && <p>{p.resumen}</p>}
+</a>

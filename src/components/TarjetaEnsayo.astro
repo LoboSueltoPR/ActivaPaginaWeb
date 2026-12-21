@@ -1,0 +1,14 @@
+---
+import type { Ensayo } from '../data/tipos';
+import { AREAS, fechaLarga, urlEnsayo } from '../data/sitio';
+interface Props { e: Ensayo; i: number }
+const { e, i } = Astro.props;
+const a = e.area ? AREAS[e.area] : undefined;
+---
+<a class="m-en m-aparece" style={`--retraso:${(i % 4) * 70}ms;--c:${a ? a.color : 'var(--activa-midnight)'}`} href={urlEnsayo(e.slug)} data-transition data-return-hash="#ensayos" data-id={e.id}>
+  {a && <span class="m-en__area">{a.corto}</span>}
+  {e.portada && <div class="m-en__portada"><img src={e.portada} alt="Portada del ensayo" loading="lazy" /></div>}
+  {e.fecha && <time datetime={e.fecha}>{fechaLarga(e.fecha)}</time>}
+  <h3>{e.titulo}</h3>
+  <span>{e.autor}</span>
+</a>

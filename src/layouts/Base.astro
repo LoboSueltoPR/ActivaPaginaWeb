@@ -1,0 +1,101 @@
+---
+// Layout de todas las páginas: encabezado fijo, pie, íconos y estilos de marca.
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  imagen?: string;
+  /** true en el inicio: los enlaces del menú van a las secciones sin recargar */
+  inicio?: boolean;
+  /** clase del <main> */
+  claseMain?: string;
+}
+const {
+  titulo,
+  descripcion = 'Activá Juventudes y Militancia, Bahía Blanca. Proyectos, ensayos y coberturas de cada área.',
+  imagen = '/assets/img/inicio/activa-2026.jpg',
+  inicio = false,
+  claseMain,
+} = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const seccion = (hash: string) => (inicio ? { href: hash } : { href: '/', 'data-transition': '', 'data-return-hash': hash });
+const enQuienes = Astro.url.pathname.startsWith('/quienes-somos');
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonica} />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:image" content={new URL(imagen, Astro.site)} />
+  <meta property="og:type" content="website" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/marca.css" />
+  <link rel="icon" type="image/png" href="/assets/img/logos/activa.png" />
+  <slot name="head" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21 8.2a3 3 0 0 0-2.1-2.1C17 5.6 12 5.6 12 5.6s-5 0-6.9.5A3 3 0 0 0 3 8.2 31 31 0 0 0 2.6 12 31 31 0 0 0 3 15.8a3 3 0 0 0 2.1 2.1c1.9.5 6.9.5 6.9.5s5 0 6.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z"/><path d="M10 9.3v5.4l4.6-2.7z"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.6c3-1 6.6-.7 9.2.8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.4c1.9-.5 3.9-.3 5.5.6"/></symbol>
+  </svg>
+
+  <slot name="antes" />
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" {...(inicio ? { href: '#bienvenida' } : { href: '/', 'data-transition': '' })}>
+        <img src="/assets/img/logos/logo.png" alt="Activá, juventudes y militancia" />
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="/quienes-somos/" data-transition aria-current={enQuienes ? 'page' : undefined}>Quiénes somos</a>
+        <a {...seccion('#proyectos')}>Proyectos</a>
+        <a {...seccion('#ensayos')}>Ensayos</a>
+        <a {...seccion('#coberturas')}>Coberturas</a>
+      </nav>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  </header>
+
+  <main id={inicio ? 'contenido' : undefined} class={claseMain}>
+    <slot />
+  </main>
+
+  <slot name="despues" />
+
+  <footer class="site-footer m-pie">
+    <div class="container">
+      <img src="/assets/img/logos/logo-negativo.png" alt="Activá" />
+      <div>
+        <p class="m-motto-chico">Mejor que decir, <b>es hacer.</b></p>
+        <p>Vieytes y Rondeau, Bahía Blanca · © <span id="year"></span> Activá</p>
+      </div>
+      <nav aria-label="Redes de Activá">
+        <a href="https://www.instagram.com/activajuventudes.av/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+        <a href="https://www.youtube.com/@Activajuventudesymilitancia/featured" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ic"><use href="#i-youtube"/></svg></a>
+        <a href="https://open.spotify.com/show/717oRm9XiQDB330LuiVbcp" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><svg class="ic"><use href="#i-spotify"/></svg></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script is:inline src="/assets/js/main.js"></script>
+  <script is:inline src="/assets/js/areas.js"></script>
+  <slot name="scripts" />
+</body>
+</html>
