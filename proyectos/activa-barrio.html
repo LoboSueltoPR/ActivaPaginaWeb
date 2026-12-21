@@ -1,108 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activá · Activá tu barrio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css" onerror="this.href='../styles.css'"/>
-  <link rel="stylesheet" href="../assets/css/tokens.css" />
-  <link rel="stylesheet" href="../assets/css/marca.css" />
-  <link rel="icon" type="image/png" href="../assets/img/logos/activa.png">
+  <meta charset="UTF-8">
+  <title>Activá tu Barrio · Activá</title>
+  <meta http-equiv="refresh" content="0; url=../proyecto.html?id=activa-tu-barrio">
+  <link rel="canonical" href="../proyecto.html?id=activa-tu-barrio">
+  <script>location.replace("../proyecto.html?id=activa-tu-barrio" + location.hash);</script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand page-link" data-transition data-return-hash="#bienvenida" href="../index.html">
-        <img src="../assets/img/logos/logo.png" alt="Logo Activá" onerror="this.style.display='none'">
-      </a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <nav class="main-nav" id="mainNav">
-        <a href="../quienes-somos.html" data-transition>Quiénes somos</a>
-        <a href="../index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
-        <a href="../index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="../coberturas/index.html" data-transition>Coberturas</a>
-      </nav>
-    </div>
-    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
-  </header>
-  <main>
-    <section class="hero">
-      <div class="container">
-        <article class="slide is-active">
-          <img src="../assets/img/proyectos/activa-barrio.jpg" alt="Activá tu barrio">
-          <div class="slide-caption">
-            <h2>Activá tu barrio</h2>
-            <p>Intervenciones territoriales y culturales en distintos barrios.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container two-col">
-        <div class="project-text">
-          <figure class="project-logo">
-            <img src="../assets/img/activatubarrio/logo.png" alt="Logo del proyecto Activá tu barrio" loading="lazy" onerror="this.style.display='none'">
-          </figure>
-          <p>El proyecto surge a partir del diagnóstico realizado en el año 2024 en distintos barrios de Bahía Blanca. Se propone como un marco para trabajar de manera coordinada e interdisciplinaria entre las distintas áreas de Activá, teniendo a Territorio y Desarrollo Social como área transversal y preponderante con mayor contacto con los espacios abarcados y, por lo tanto, un conocimiento profundo de las necesidades específicas de cada sector.</p>
-          <p>La articulación interdisciplinaria de áreas de trabajo se da con el objetivo de gestionar espacios en los que se lleven a cabo actividades, talleres o charlas que contribuyan a abordar problemáticas que los grupos territoriales visualicen en el barrio, vinculados a la salud, la educación, la cultura y la participación ciudadana, promoviendo un enfoque de género y de derechos.</p>
-          <p>Además, se busca potenciar los procesos de participación y vinculación comunitaria, y fortalecer la organización social, el reconocimiento del territorio y la autonomía mediante una escucha activa.</p>
-          <a class="btn page-link" data-transition data-return-hash="#proyectos" href="../index.html">Volver al inicio</a>
-        </div>
-        <div class="photo-box">
-          <img src="../assets/img/proyectos/activa-barrio.jpg" alt="Activá tu barrio imagen">
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="galeria">
-      <div class="container">
-        <h3 id="galeria">Galería</h3>
-        <p class="section-intro">Un recorrido visual por las intervenciones y actividades territoriales junto a las vecinas y vecinos de cada barrio.</p>
-        <div class="project-gallery">
-          <figure>
-            <img src="../assets/img/activatubarrio/01.jpg" alt="Vecinas y vecinos participando de Activá tu barrio" loading="lazy" onerror="this.style.display='none'">
-          </figure>
-          <figure>
-            <img src="../assets/img/activatubarrio/02.jpg" alt="Actividad comunitaria en el marco de Activá tu barrio" loading="lazy" onerror="this.style.display='none'">
-          </figure>
-          <figure>
-            <img src="../assets/img/activatubarrio/03.jpg" alt="Propuesta cultural de Activá tu barrio" loading="lazy" onerror="this.style.display='none'">
-          </figure>
-          <figure>
-            <img src="../assets/img/activatubarrio/04.jpg" alt="Encuentro territorial de Activá tu barrio" loading="lazy" onerror="this.style.display='none'">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section muted" id="areas">
-      <div class="container">
-        <h3>Áreas de trabajo articuladas</h3>
-        <p>Las acciones de Activá tu barrio se planifican con referentes comunitarios para acompañar los procesos locales y responder a las demandas más urgentes.</p>
-        <ul class="project-focus">
-          <li><strong>Salud:</strong> Campañas de prevención, controles básicos y acompañamiento a familias.</li>
-          <li><strong>Educación:</strong> Apoyo escolar, alfabetización y orientación para el acceso a programas educativos.</li>
-          <li><strong>Cultura:</strong> Talleres artísticos, espacios recreativos y festivales comunitarios.</li>
-          <li><strong>Participación ciudadana:</strong> Encuentros para fortalecer la organización barrial y la construcción de ciudadanía activa.</li>
-        </ul>
-      </div>
-    </section>
-    <h3 style="margin-top: 50px; margin-left: 50px;">Proyecto de alfabetización</h3>
-      <p style="margin-top: 50px; margin-left: 50px;">A través del trabajo territorial, este proyecto busca contribuir a mejorar las habilidades de lectura y escritura de niños y niñas en espacios no formales, realizando actividades que proporcionen las herramientas para trabajar las habilidades de lectoescritura y construcción ciudadana.
-      El mismo adopta el paradigma de alfabetización psicogenético. El mismo sostiene que la apropiación de la lectura y la escritura se construye de manera progresiva y a partir de propuestas contextualizadas y colectivas propias de las prácticas del lenguaje.
-      </p>
-     </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <small>© <span id="year"></span> Activá. Todos los derechos reservados.</small>
-    </div>
-  </footer>
-
-  <script src="../assets/js/main.js" onerror="this.src='../main.js'"></script>
-</body>
+<body><p><a href="../proyecto.html?id=activa-tu-barrio">Activá tu Barrio</a></p></body>
 </html>

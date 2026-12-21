@@ -34,7 +34,7 @@
         <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
         <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
         <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="coberturas/index.html" data-transition>Coberturas</a>
+        <a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
@@ -144,7 +144,7 @@
     cont.innerHTML = Object.keys(que).map((k, i) => {
       const a = AREAS[k];
       const pj = lista.filter(p => (p.areas || []).includes(k));
-      const extra = k === 'comunicacion' ? `<li><a href="coberturas/index.html" data-transition>Coberturas</a></li>` : '';
+      const extra = k === 'comunicacion' ? `<li><a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a></li>` : '';
       return `<article class="m-qs-area m-aparece" style="--c:${a.color};--retraso:${(i % 3) * 70}ms">
         <h3>${escHTML(a.nombre)}</h3>
         <p>${escHTML(que[k])}</p>

@@ -34,7 +34,7 @@
         <a href="index.html" data-transition data-return-hash="#quienes">Quiénes somos</a>
         <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
         <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
-        <a href="coberturas/index.html" data-transition>Coberturas</a>
+        <a href="index.html" data-transition data-return-hash="#coberturas">Coberturas</a>
       </nav>
     </div>
     <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
@@ -129,7 +129,7 @@
       ${(p.videos || []).length ? `<h2 class="m-aparece">Videos</h2><div class="m-videos m-aparece">${p.videos.map(yt).join('')}</div>` : ''}
       ${resto.length ? `<h2>Más fotos</h2><div class="m-grilla-fotos">${resto.map(f => `<button type="button" data-i="${idx(f)}" aria-label="Ver foto"><img src="${escHTML(f)}" alt=""></button>`).join('')}</div>` : ''}
       ${p.ig && !ed.length ? `<p style="margin-top:28px"><a class="m-link" href="${escHTML(p.ig)}" target="_blank" rel="noopener noreferrer">Ver en Instagram <svg class="ic"><use href="#i-flecha"/></svg></a></p>` : ''}
-      ${p.pagina ? `<p style="margin-top:32px"><a class="m-link" href="${escHTML(p.pagina)}" data-transition>Ver la página anterior del proyecto <svg class="ic"><use href="#i-flecha"/></svg></a></p>` : ''}`;
+      `;
     // las ediciones que tienen más fotos de las que entran en el mosaico las suman al visor
     ed.forEach(e => (e.fotos || []).slice(4).forEach(idx));
     if (todas.length) activarGaleria(cont, todas);
