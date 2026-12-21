@@ -525,3 +525,6 @@ html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-p
 
 /* la frase en la bienvenida: pisa el tamaño y el espaciado viejos de styles.css */
 .welcome-hero__content h1.m-motto{font-size:clamp(30px,5.4vw,64px);letter-spacing:.015em;line-height:1.12}
+
+/* sin organigrama: el texto solo */
+.m-org--solo{grid-template-columns:minmax(0,1fr);max-width:760px}
