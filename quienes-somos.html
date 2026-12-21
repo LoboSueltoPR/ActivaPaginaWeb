@@ -24,8 +24,21 @@
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
   </svg>
 
-  <a class="m-flota m-flota--logo" href="index.html" data-transition aria-label="Ir al inicio"><img src="assets/img/logos/logo-negativo.png" alt="Activá"></a>
-  <a class="m-flota m-flota--volver" href="index.html" data-transition data-return-hash="#quienes"><svg class="ic"><use href="#i-volver"/></svg>Volver al inicio</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-transition>
+        <img src="assets/img/logos/logo.png" alt="Activá, juventudes y militancia">
+      </a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
+        <a href="index.html" data-transition data-return-hash="#proyectos">Proyectos</a>
+        <a href="index.html" data-transition data-return-hash="#ensayos">Ensayos</a>
+        <a href="coberturas/index.html" data-transition>Coberturas</a>
+      </nav>
+    </div>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  </header>
 
   <main>
     <section class="m-qs-hero" aria-label="Activá Juventudes">

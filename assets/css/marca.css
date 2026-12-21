@@ -69,7 +69,7 @@ a{color:inherit}
 }
 
 .m-sec{padding:clamp(48px,7vw,88px) 0}
-.m-sec--niebla{background:var(--mist)}
+.m-sec--niebla{background:var(--celeste-seccion)}
 .m-sec__cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
 .m-sec__cab h2{font-size:clamp(30px,4vw,46px);margin:0}
 .m-sec__cab p{margin:6px 0 0;color:var(--soft);max-width:60ch}
@@ -481,10 +481,12 @@ html.js .m-sec__cab.m-aparece.is-in h2,html.js h2.m-aparece.is-in{clip-path:inse
 /* las fotos de tarjetas se descubren cuando entra la tarjeta */
 html.js .m-pj.m-aparece .m-pj__foto,html.js .m-cobs .m-cb img{clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease) calc(var(--retraso,0ms) + 80ms)}
 html.js .m-pj.m-aparece.is-in .m-pj__foto,html.js .m-anio.is-in .m-cb img{clip-path:inset(0 0 0 0)}
-/* el encabezado se esconde al bajar y vuelve al subir */
-.site-header{transition:transform .35s var(--ease)}
-.site-header.is-oculto{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){
   .m-manif span{opacity:1!important}
   html.js .m-sec__cab.m-aparece h2,html.js h2.m-aparece,html.js .m-pj.m-aparece .m-pj__foto,html.js .m-cobs .m-cb img{clip-path:none;transform:none}
 }
+
+/* secciones alternadas: celeste de la marca (Electric al 16 % sobre blanco) */
+:root{--celeste-seccion:#D8EEF8}
+.m-sec--niebla .m-qs-area{background:#fff;padding:0 18px 18px}
+.m-sec--niebla .m-sec__cab p{color:var(--ink)}
