@@ -5,6 +5,7 @@
 import type { AreaId, Ensayo } from './tipos';
 import archivo from './ensayos-archivo.json';
 import datosExtra from './ensayos-datos.json';
+import { sanearEnsayo } from './sanear';
 
 const PROYECTO = 'activapage';
 const COLECCION = 'ensayos';
@@ -61,7 +62,7 @@ async function deFirestore(): Promise<Ensayo[]> {
       autor: extra.authorName ?? autorDe(s('authorName'), texto),
       fecha: extra.fecha ?? creado.slice(0, 10),
       area: extra.area,
-      texto,
+      texto: sanearEnsayo(texto),
       portada,
     } satisfies Ensayo;
   });
@@ -79,7 +80,7 @@ export function getEnsayos(): Promise<Ensayo[]> {
       autor: e.authorName,
       fecha: e.date,
       area: e.area,
-      texto: e.text,
+      texto: sanearEnsayo(e.text),
       portada: e.imageUrl ? `/${e.imageUrl.replace(/^\//, '')}` : undefined,
     }));
     lista.push(...(await deFirestore()));
