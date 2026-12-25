@@ -21,29 +21,37 @@ import Base from '../../../layouts/Base.astro';
     </div>
     <div class="ep-body"><div id="ep-content" class="ep-prose"></div></div>
   </article>
-  <script is:inline slot="scripts">
+  <Fragment slot="scripts">
+  <script>
+    import { sanearEnsayo } from '../../../data/sanear';
+    // De /assets/js/areas.js, que se carga antes.
+    declare const MESES_LARGOS: string[];
+    declare function partesFecha(iso: string): { anio: number; mesN: number; dia: number };
+    const el = (id: string) => document.getElementById(id) as HTMLElement;
+
     (async function () {
       const id = new URLSearchParams(location.search).get('id');
-      const error = () => { document.getElementById('ep-loading').style.display = 'none'; document.getElementById('ep-error').style.display = 'block'; };
+      const error = () => { el('ep-loading').style.display = 'none'; el('ep-error').style.display = 'block'; };
       if (!id || !/^[A-Za-z0-9_-]+$/.test(id)) return error();
-      let f;
+      let f: Record<string, { stringValue?: string; timestampValue?: string }>;
       try {
         const r = await fetch(`https://firestore.googleapis.com/v1/projects/activapage/databases/(default)/documents/ensayos/${id}`);
         if (!r.ok) return error();
         f = (await r.json()).fields || {};
       } catch (err) { console.error(err); return error(); }
-      const s = k => (f[k] && f[k].stringValue) || '';
+      const s = (k: string) => (f[k] && f[k].stringValue) || '';
       const titulo = s('title');
       document.title = (titulo || 'Ensayo') + ' · Activá';
-      document.getElementById('ep-title').textContent = titulo;
-      document.getElementById('ep-author').textContent = s('authorName') || 'Activá';
+      el('ep-title').textContent = titulo;
+      el('ep-author').textContent = s('authorName') || 'Activá';
       const iso = ((f.createdAt && f.createdAt.timestampValue) || '').slice(0, 10);
-      if (iso) { const p = partesFecha(iso); document.getElementById('ep-date').textContent = `${p.dia} de ${MESES_LARGOS[p.mesN - 1]} de ${p.anio}`; }
-      if (s('imageUrl')) { const img = document.getElementById('ep-img'); img.src = s('imageUrl'); img.alt = titulo; }
-      else document.getElementById('ep-hero').classList.add('no-image');
-      document.getElementById('ep-content').innerHTML = s('text');
-      document.getElementById('ep-loading').style.display = 'none';
-      document.getElementById('ep-article').style.display = 'block';
+      if (iso) { const p = partesFecha(iso); el('ep-date').textContent = `${p.dia} de ${MESES_LARGOS[p.mesN - 1]} de ${p.anio}`; }
+      if (s('imageUrl')) { const img = el('ep-img') as HTMLImageElement; img.src = s('imageUrl'); img.alt = titulo; }
+      else el('ep-hero').classList.add('no-image');
+      el('ep-content').innerHTML = sanearEnsayo(s('text'));
+      el('ep-loading').style.display = 'none';
+      el('ep-article').style.display = 'block';
     })();
   </script>
+  </Fragment>
 </Base>

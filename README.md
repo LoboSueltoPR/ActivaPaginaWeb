@@ -35,7 +35,8 @@ src/
 │  ├─ ensayos-datos.json    correcciones a los ensayos del panel (fecha, área, autor)
 │  ├─ tipos.ts              forma de cada dato
 │  ├─ sitio.ts              áreas, orden y funciones de fechas y rutas
-│  └─ ensayos.ts            junta el archivo con los ensayos del panel (Firestore)
+│  ├─ ensayos.ts            junta el archivo con los ensayos del panel (Firestore)
+│  └─ sanear.ts             deja en el texto de los ensayos solo las etiquetas permitidas
 ├─ layouts/Base.astro       encabezado, pie e íconos de todas las páginas
 ├─ components/              tarjetas de proyecto, ensayo y cobertura, solapas, visor
 └─ pages/                   una página por dirección
@@ -52,6 +53,21 @@ public/
 - **Proyecto:** editar `src/data/proyectos.json`. `orden` decide el lugar en el inicio (1 es el primero). Las fotos van en `public/assets/img/proyectos/<id>/` y en el JSON se escriben como `assets/img/proyectos/<id>/01.jpg`.
 - **Cobertura:** sumar una entrada en `src/data/coberturas.json` y las fotos numeradas `01.jpg`, `02.jpg`… en `public/assets/img/coberturas/<id>/`. `fotos` es la cantidad.
 - **Ensayo:** cargarlo desde el panel. Aparece en el inicio en el momento (se lee de Firestore en el navegador) y queda con su propia dirección en el armado diario de las 6.
+
+## Panel de ensayos: cuentas y permisos
+
+Se entra con email y contraseña de Firebase (proyecto `activapage`). Cada cuenta edita solo los ensayos de su autor: lo controla `firestore.rules`, que se pega a mano en la consola (este repo no lo despliega).
+
+Para habilitar a alguien, en la [consola de Firebase](https://console.firebase.google.com/project/activapage):
+
+1. **Authentication → Sign-in method:** activar **Correo electrónico/contraseña** (una sola vez).
+2. **Authentication → Users → Agregar usuario:** email y una contraseña nueva. Copiar el **UID** que aparece.
+3. **Firestore → colección `autores` → Agregar documento:** el ID es ese UID, con dos campos de texto:
+   - `usuario`: el identificador del autor. Para los que ya tenían ensayos tiene que ser el de siempre (`activa`, `antonia` o `prensa`), porque es el que llevan guardado sus ensayos.
+   - `nombre`: cómo firma (`Activá`, `Antonia`, `Prensa`…).
+4. **Firestore → Reglas:** pegar `firestore.rules` y publicar (cada vez que cambie el archivo).
+
+Para sacarle el acceso a alguien, borrar su documento de `autores`. Nunca escribir contraseñas en el repositorio: es público.
 
 ## Publicación
 

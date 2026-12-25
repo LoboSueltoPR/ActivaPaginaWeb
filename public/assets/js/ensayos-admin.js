@@ -1,6 +1,6 @@
 // === Panel de administración de Ensayos — Activá ===
-// Login por usuario/contraseña (sin Firebase Auth). Cada usuario sólo
-// ve, edita y borra sus propios ensayos. Editor enriquecido (Quill).
+// Login con Firebase Auth. Cada usuario sólo ve, edita y borra sus propios
+// ensayos (lo garantizan las reglas de Firestore, no esta pantalla). Editor enriquecido (Quill).
 
 const loginScreen   = document.getElementById('login-screen');
 const adminPanel    = document.getElementById('admin-panel');
@@ -41,31 +41,52 @@ function initQuill() {
     });
 }
 
-// === Sesión existente ===
-const savedUser = sessionStorage.getItem('activa_user');
-if (savedUser) {
-    currentUser = JSON.parse(savedUser);
-    showAdminPanel();
-}
+// === Sesión ===
+// autores/{uid} dice qué autor es cada cuenta: { usuario, nombre }. "usuario" es
+// el identificador que ya tienen guardado los ensayos (activa, antonia, prensa).
+auth.onAuthStateChanged(async (user) => {
+    if (!user) return;
+    try {
+        const snap = await db.collection(AUTORES_COL).doc(user.uid).get();
+        const autor = snap.data() || {};
+        if (!autor.usuario || !autor.nombre) {
+            throw new Error('La cuenta no tiene autor asignado.');
+        }
+        currentUser = { username: autor.usuario, displayName: autor.nombre };
+        loginError.style.display = 'none';
+        showAdminPanel();
+    } catch (error) {
+        console.error('Error:', error);
+        await auth.signOut();
+        showLoginError('Tu cuenta todavía no está habilitada para publicar.');
+    }
+});
 
 // === Login ===
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = document.getElementById('username-input').value.trim().toLowerCase();
+    const email = document.getElementById('email-input').value.trim();
     const password = document.getElementById('password-input').value;
-    const hash = await hashPassword(password);
+    loginError.style.display = 'none';
 
-    const user = USERS.find(u => u.username === username && u.passwordHash === hash);
-
-    if (user) {
-        currentUser = user;
-        sessionStorage.setItem('activa_user', JSON.stringify(user));
-        loginError.style.display = 'none';
-        showAdminPanel();
-    } else {
-        loginError.style.display = 'block';
+    try {
+        // La sesión dura lo que la pestaña, como antes.
+        await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+        await auth.signInWithEmailAndPassword(email, password);
+        // Sigue en onAuthStateChanged
+    } catch (error) {
+        console.error('Error:', error);
+        showLoginError({
+            'auth/too-many-requests': 'Demasiados intentos. Esperá unos minutos y probá de nuevo.',
+            'auth/network-request-failed': 'Sin conexión. Probá de nuevo.'
+        }[error.code] || 'Email o contraseña incorrectos');
     }
 });
+
+function showLoginError(texto) {
+    loginError.textContent = texto;
+    loginError.style.display = 'block';
+}
 
 function showAdminPanel() {
     loginScreen.style.display = 'none';
@@ -77,12 +98,12 @@ function showAdminPanel() {
 }
 
 function logout() {
-    sessionStorage.removeItem('activa_user');
+    auth.signOut();
     currentUser = null;
     loginScreen.style.display = 'block';
     adminPanel.style.display  = 'none';
     userDisplay.style.display = 'none';
-    document.getElementById('username-input').value = '';
+    document.getElementById('email-input').value = '';
     document.getElementById('password-input').value = '';
     cancelEdit();
 }
@@ -283,12 +304,6 @@ async function deleteNote(id) {
 }
 
 // === Utilidades ===
-async function hashPassword(password) {
-    const data = new TextEncoder().encode(password);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
 function formatDate(date) {
     return date.toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
 }
