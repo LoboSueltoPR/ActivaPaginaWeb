@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Qué autor es cada cuenta: autores/{UID} = { usuario, nombre }.
+    // Se carga solo desde la consola de Firebase (paso a paso en el README).
+    match /autores/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    function autor() {
+      return get(/databases/$(database)/documents/autores/$(request.auth.uid)).data;
+    }
+    function esAutor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/autores/$(request.auth.uid));
+    }
+    function ensayoValido(d) {
+      return d.author == autor().usuario
+        && d.authorName == autor().nombre
+        && d.title is string && d.title.size() <= 300
+        && d.text is string
+        && d.imageUrl is string
+        && d.updatedAt == request.time;
+    }
+
+    // Los ensayos los lee cualquiera (el sitio se arma con ellos). Cada autor
+    // crea, edita y borra solo los que llevan su usuario en "author".
+    match /ensayos/{id} {
+      allow read: if true;
+      allow create: if esAutor()
+        && ensayoValido(request.resource.data)
+        && request.resource.data.keys().hasOnly(['title', 'text', 'author', 'authorName', 'imageUrl', 'createdAt', 'updatedAt'])
+        && request.resource.data.createdAt == request.time;
+      allow update: if esAutor()
+        && resource.data.author == autor().usuario
+        && ensayoValido(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['title', 'text', 'authorName', 'imageUrl', 'updatedAt']);
+      allow delete: if esAutor() && resource.data.author == autor().usuario;
+    }
+
+    // Todo lo demás queda cerrado.
+  }
+}
